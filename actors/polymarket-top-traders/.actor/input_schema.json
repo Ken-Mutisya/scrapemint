@@ -1,0 +1,119 @@
+{
+    "title": "Polymarket Top Traders",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "timePeriod": {
+            "title": "Leaderboard period",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "day",
+                "week",
+                "month",
+                "all"
+            ],
+            "enumTitles": [
+                "Today",
+                "This week",
+                "This month",
+                "All time"
+            ],
+            "default": "month",
+            "description": "Which leaderboard to read."
+        },
+        "rankBy": {
+            "title": "Rank by",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "profit",
+                "volume"
+            ],
+            "enumTitles": [
+                "Profit (PnL)",
+                "Volume traded"
+            ],
+            "default": "profit",
+            "description": "Order of the leaderboard."
+        },
+        "category": {
+            "title": "Category",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "all",
+                "politics",
+                "sports",
+                "crypto",
+                "culture",
+                "economics",
+                "tech",
+                "finance",
+                "weather",
+                "mentions"
+            ],
+            "default": "all",
+            "description": "Top traders in one market category, or across all."
+        },
+        "topN": {
+            "title": "Number of traders",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 25,
+            "description": "How many traders from the top of the leaderboard."
+        },
+        "wallets": {
+            "title": "Or: specific wallets",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional. Polymarket wallet addresses (0x...). When set, the leaderboard is skipped and these wallets are read instead.",
+            "default": []
+        },
+        "includePositions": {
+            "title": "Include open positions",
+            "type": "boolean",
+            "default": true,
+            "description": "Each trader's largest open positions with entry price, current price, value and PnL. Needed for consensus rows."
+        },
+        "positionsPerTrader": {
+            "title": "Positions per trader",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "Largest open positions to return per trader."
+        },
+        "minPositionValueUsd": {
+            "title": "Minimum position value (USD)",
+            "type": "integer",
+            "minimum": 0,
+            "default": 100,
+            "description": "Skip dust positions worth less than this."
+        },
+        "includeTrades": {
+            "title": "Include latest trades",
+            "type": "boolean",
+            "default": false,
+            "description": "Each trader's most recent buys and sells."
+        },
+        "tradesPerTrader": {
+            "title": "Trades per trader",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "Latest trades to return per trader."
+        },
+        "consensusRows": {
+            "title": "Consensus rows",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200,
+            "default": 20,
+            "description": "Markets (and side) held by the most of these traders, with their combined value. 0 to turn off."
+        }
+    },
+    "required": []
+}

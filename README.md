@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **328** actors live right now, and a new one ships every few days.
+There are **330** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -201,6 +201,7 @@ There are **328** actors live right now, and a new one ships every few days.
 - [Polymarket Whale Tracker: Big Bets and Smart Money](https://apify.com/scrapemint/polymarket-whale-tracker)
 - [Polymarket Prediction Market Tracker by Category](https://apify.com/scrapemint/polymarket-market-monitor)
 - [Polymarket Trade Intelligence: Order Book and Prices](https://apify.com/scrapemint/polymarket-scraper)
+- [Polymarket Top Traders: Leaderboard, Positions & Trades](https://apify.com/scrapemint/polymarket-top-traders)
 - [Kalshi Prediction Market Scraper: Live Event Odds](https://apify.com/scrapemint/kalshi-prediction-market-scraper)
 - [Kalshi Weather Markets: Prices vs Forecast Odds](https://apify.com/scrapemint/kalshi-weather-markets)
 - [Kalshi Trades: Live Tape, Whale Trades and Price History](https://apify.com/scrapemint/kalshi-trades-tracker)
@@ -225,6 +226,7 @@ There are **328** actors live right now, and a new one ships every few days.
 - [Public Betting Splits: % of Bets vs % of Money by Game](https://apify.com/scrapemint/public-betting-splits)
 - [Transfermarkt Player Values: Market Value, Transfers, Contracts](https://apify.com/scrapemint/transfermarkt-player-values)
 - [MLB Stats & Statcast: Exit Velocity, Barrels, xBA by Player](https://apify.com/scrapemint/mlb-stats-statcast)
+- [Player Prop Hit Rates: Last 10 Games vs the Line](https://apify.com/scrapemint/player-prop-hit-rates)
 - [Lottery Results Scraper: Powerball, Mega Millions & More](https://apify.com/scrapemint/lottery-results-scraper)
 
 ### Jobs & hiring

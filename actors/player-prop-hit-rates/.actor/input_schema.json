@@ -1,0 +1,43 @@
+{
+    "title": "Player Prop Hit Rates",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "props": {
+            "title": "Props",
+            "type": "array",
+            "editor": "stringList",
+            "description": "One per line: player, stat, line (league optional). Examples: \"Nikola Jokic, points, 26.5\" \u00b7 \"Josh Allen, passing yards, 245.5\" \u00b7 \"Aaron Judge, total bases, 1.5\" \u00b7 \"Connor McDavid, shots, 3.5\" \u00b7 \"LeBron James, pra, 40.5\". Leave the line out to get averages only.",
+            "prefill": [
+                "Nikola Jokic, points, 26.5",
+                "Josh Allen, passing yards, 245.5",
+                "Connor McDavid, shots, 3.5"
+            ],
+            "default": []
+        },
+        "lastN": {
+            "title": "Last N games",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 82,
+            "default": 10,
+            "description": "How many of the player's most recent games to grade (the season-wide numbers are returned too)."
+        },
+        "season": {
+            "title": "Season",
+            "type": "integer",
+            "minimum": 2005,
+            "maximum": 2100,
+            "description": "Optional. ESPN season year, e.g. 2026. Leave empty for the current or most recent season."
+        },
+        "maxRows": {
+            "title": "Max props",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 500,
+            "description": "Stop after this many props."
+        }
+    },
+    "required": []
+}

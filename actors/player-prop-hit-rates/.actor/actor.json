@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "player-prop-hit-rates",
+    "title": "Player Prop Hit Rates: Last 10 Games vs the Line",
+    "description": "Grade any NBA, NFL, MLB, NHL, WNBA or college player prop against the line: hit rate over the last N games, average, median, home/away splits, streak and every game's value. Points, PRA, passing yards, total bases, shots and 50+ stats.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

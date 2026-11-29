@@ -83,14 +83,14 @@ SECTIONS = [
     ]),
     ("Prediction markets, sports & betting", [
         "pinnacle-odds-scraper",
-        "polymarket-whale-tracker", "polymarket-market-monitor", "polymarket-scraper", "kalshi-prediction-market-scraper", "kalshi-weather-markets", "kalshi-trades-tracker",
+        "polymarket-whale-tracker", "polymarket-market-monitor", "polymarket-scraper", "polymarket-top-traders", "kalshi-prediction-market-scraper", "kalshi-weather-markets", "kalshi-trades-tracker",
         "prediction-market-odds-comparison", "sports-odds-scraper", "tennis-scraper", "draftkings-odds-tracker",
         "sports-injury-tracker",
         "sports-odds-movement-tracker",
         "sportsbook-odds-tracker", "sportsbook-player-props", "underdog-sleeper-player-props", "sports-futures-odds",
         "sports-betting-results", "sports-scores-scraper", "sports-player-stats-scraper",
         "flashscore-scraper", "horse-racing-racecards-results", "football-xg-stats", "historical-football-odds",
-        "espn-sports-data", "public-betting-splits", "transfermarkt-player-values", "mlb-stats-statcast",
+        "espn-sports-data", "public-betting-splits", "transfermarkt-player-values", "mlb-stats-statcast", "player-prop-hit-rates",
         "lottery-results-scraper",
     ]),
     ("Jobs & hiring", [

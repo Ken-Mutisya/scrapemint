@@ -1,0 +1,16 @@
+{
+    "name": "polymarket-top-traders",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Polymarket top traders: leaderboard by profit or volume, their open positions and latest trades, and the markets most top traders hold.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

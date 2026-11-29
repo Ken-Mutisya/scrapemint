@@ -1,0 +1,15 @@
+{
+    "_note": "New actor 2026-11-29. Market: props cluster (zen-studio prizepicks u30 64, draftkings 58, lergassy dfs-props 36, datawright nba-stats 25 at ~$0.001-0.005/item). No direct hit-rate actor. Cost: 1 search + 1 game-log call per player (cached), no proxy. 1 free prop per run.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "prop": {
+                "eventTitle": "Graded prop",
+                "eventDescription": "One player and stat graded over the last N games: hit rate vs your line, last-5 hit rate, average, median, range, home/away splits, current streak, season numbers and each game's value. The first prop of every run is free. Notes are free.",
+                "eventPriceUsd": 0.003,
+                "isPrimaryEvent": true
+            }
+        }
+    },
+    "startedAt": "2026-12-14T00:00:00.000Z"
+}

@@ -1,0 +1,16 @@
+{
+    "name": "player-prop-hit-rates",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Player prop hit rates for NBA, NFL, MLB, NHL, WNBA and college: last N games vs your line, averages, home/away splits and streaks.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

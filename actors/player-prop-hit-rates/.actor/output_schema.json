@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Prop hit rates",
+    "description": "One row per player and stat graded against the line.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Props",
+            "description": "Hit rates, averages, splits, streaks and the game-by-game values.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Props requested and returned.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

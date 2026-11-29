@@ -1190,5 +1190,13 @@
  "mlb-stats-statcast": {
   "seoTitle": "MLB Stats & Statcast Scraper: xBA, Barrels, EV",
   "seoDescription": "MLB season stats for every hitter and pitcher joined with Statcast exit velocity, barrels, hard-hit %, xBA, xwOBA and xERA, plus games and lookups."
+ },
+ "player-prop-hit-rates": {
+  "seoTitle": "Player Prop Hit Rates: Last 10 Games vs Line",
+  "seoDescription": "Grade NBA, NFL, MLB and NHL player props: hit rate over the last N games vs your line, average, home/away splits, streaks and game-by-game values."
+ },
+ "polymarket-top-traders": {
+  "seoTitle": "Polymarket Top Traders: Leaderboard & Positions",
+  "seoDescription": "Polymarket leaderboard by profit or volume and category, with each top trader's open positions, PnL, latest trades and the markets most of them hold."
  }
 }

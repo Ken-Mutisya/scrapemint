@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "polymarket-top-traders",
+    "title": "Polymarket Top Traders: Leaderboard, Positions & Trades",
+    "description": "Polymarket's most profitable traders by day, week, month or all time and by category, with each wallet's open positions, PnL, latest trades and portfolio value, plus the markets most top traders hold. No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

@@ -1,0 +1,20 @@
+{
+    "_note": "New actor 2026-11-29. Market: muhammetakkurtt/gmgn-copytrade-wallet-scraper u30 22, polymarket leaderboard actors ~1 user. Cost: 1 leaderboard call per 100 traders + 1-3 calls per trader, no proxy. 1 free trader per run.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "trader": {
+                "eventTitle": "Trader",
+                "eventDescription": "One trader with leaderboard rank, profit, volume and portfolio value. The first trader of every run is free.",
+                "eventPriceUsd": 0.002,
+                "isPrimaryEvent": true
+            },
+            "position": {
+                "eventTitle": "Position, trade or consensus row",
+                "eventDescription": "Each open position or latest trade returned for a trader, and each consensus row (a market held by several top traders).",
+                "eventPriceUsd": 0.001
+            }
+        }
+    },
+    "startedAt": "2026-12-14T00:00:00.000Z"
+}
