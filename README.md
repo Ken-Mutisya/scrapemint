@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **330** actors live right now, and a new one ships every few days.
+There are **332** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -207,7 +207,7 @@ There are **330** actors live right now, and a new one ships every few days.
 - [Kalshi Trades: Live Tape, Whale Trades and Price History](https://apify.com/scrapemint/kalshi-trades-tracker)
 - [Prediction Market Arbitrage: Kalshi vs Polymarket vs PredictIt](https://apify.com/scrapemint/prediction-market-odds-comparison)
 - [Sports Odds Scraper: DraftKings, Pinnacle & Bovada](https://apify.com/scrapemint/sports-odds-scraper)
-- [Tennis Scraper: Live Scores, Results, Odds & Stats](https://apify.com/scrapemint/tennis-scraper)
+- [Tennis Results & Odds: ATP, WTA, ITF Matches Since 2005](https://apify.com/scrapemint/tennis-scraper)
 - [DraftKings Odds: Line Movement, Spreads and Totals](https://apify.com/scrapemint/draftkings-odds-tracker)
 - [Sports Injury Report: Who Is Out and What Just Changed](https://apify.com/scrapemint/sports-injury-tracker)
 - [Sports Odds Movement and Arbitrage Tracker](https://apify.com/scrapemint/sports-odds-movement-tracker)
@@ -227,6 +227,8 @@ There are **330** actors live right now, and a new one ships every few days.
 - [Transfermarkt Player Values: Market Value, Transfers, Contracts](https://apify.com/scrapemint/transfermarkt-player-values)
 - [MLB Stats & Statcast: Exit Velocity, Barrels, xBA by Player](https://apify.com/scrapemint/mlb-stats-statcast)
 - [Player Prop Hit Rates: Last 10 Games vs the Line](https://apify.com/scrapemint/player-prop-hit-rates)
+- [Tennis Rankings & Elo: ATP, WTA, Surface Elo, Players](https://apify.com/scrapemint/tennis-rankings-elo)
+- [US Sportsbook Odds: DraftKings, FanDuel, BetMGM + Kalshi](https://apify.com/scrapemint/us-sportsbook-odds-comparison)
 - [Lottery Results Scraper: Powerball, Mega Millions & More](https://apify.com/scrapemint/lottery-results-scraper)
 
 ### Jobs & hiring

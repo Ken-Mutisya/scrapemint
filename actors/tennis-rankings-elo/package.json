@@ -1,0 +1,16 @@
+{
+    "name": "tennis-rankings-elo",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "ATP and WTA rankings with points and movement, Elo and surface Elo (hard, clay, grass) for every player, and player profiles.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Odds by game",
+    "description": "Every book's price per game, market and side, with best price, consensus, opening line and arbitrage.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Games",
+            "description": "Odds comparison rows.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "State, books and games.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

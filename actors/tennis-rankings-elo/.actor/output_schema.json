@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Tennis rows",
+    "description": "Ranking, Elo or profile rows (dataType field).",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Rows",
+            "description": "Rankings with Elo, the Elo leaderboard, or player profiles.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Mode, tours and depth.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

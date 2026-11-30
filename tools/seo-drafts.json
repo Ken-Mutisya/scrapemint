@@ -1198,5 +1198,17 @@
  "polymarket-top-traders": {
   "seoTitle": "Polymarket Top Traders: Leaderboard & Positions",
   "seoDescription": "Polymarket leaderboard by profit or volume and category, with each top trader's open positions, PnL, latest trades and the markets most of them hold."
+ },
+ "tennis-scraper": {
+  "seoTitle": "Tennis Results & Odds Scraper: ATP, WTA, ITF",
+  "seoDescription": "Tennis results with closing odds for every ATP, WTA, Challenger and ITF match: set scores, live scores, serve stats, H2H. Flashscore + TennisExplorer."
+ },
+ "tennis-rankings-elo": {
+  "seoTitle": "Tennis Rankings & Elo: ATP, WTA, Surface Elo",
+  "seoDescription": "ATP and WTA rankings with points and movement, each player's Elo and hard, clay and grass Elo, the full Elo leaderboard and player profiles. No API key."
+ },
+ "us-sportsbook-odds-comparison": {
+  "seoTitle": "US Sportsbook Odds: DraftKings, FanDuel, BetMGM",
+  "seoDescription": "Compare DraftKings, FanDuel, BetMGM, Caesars, bet365, BetRivers, Fanatics, Kalshi and Polymarket odds by state: best price, no-vig line and arbitrage."
  }
 }

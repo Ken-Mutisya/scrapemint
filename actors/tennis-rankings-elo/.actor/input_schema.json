@@ -1,0 +1,72 @@
+{
+    "title": "Tennis Rankings & Elo",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "mode": {
+            "title": "What to return",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "rankings",
+                "elo",
+                "players"
+            ],
+            "enumTitles": [
+                "Official rankings (with Elo added)",
+                "Elo leaderboard (overall, hard, clay, grass)",
+                "Player profiles"
+            ],
+            "default": "rankings",
+            "description": "Rankings: official ATP/WTA ranking with points and movement, each player matched to their Elo and surface Elo. Elo: the full Elo leaderboard. Players: profiles for the names you give."
+        },
+        "tours": {
+            "title": "Tours",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "atp",
+                    "wta"
+                ],
+                "enumTitles": [
+                    "ATP (men)",
+                    "WTA (women)"
+                ]
+            },
+            "default": [
+                "atp",
+                "wta"
+            ],
+            "description": "Rankings and Elo modes."
+        },
+        "depth": {
+            "title": "How many players per tour",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2500,
+            "default": 100,
+            "description": "Rankings: up to 2,500 deep. Elo: the leaderboard has about 550 players."
+        },
+        "country": {
+            "title": "Only this country",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Rankings mode. Optional, e.g. USA, Spain, Italy."
+        },
+        "players": {
+            "title": "Players",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Players mode. Full names, e.g. Jannik Sinner, Aryna Sabalenka.",
+            "prefill": [
+                "Jannik Sinner",
+                "Carlos Alcaraz",
+                "Aryna Sabalenka"
+            ],
+            "default": []
+        }
+    },
+    "required": []
+}

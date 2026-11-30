@@ -1,4 +1,4 @@
-# Tennis Scraper: Live Scores, Results, Odds & Stats
+# Tennis Results & Odds: ATP, WTA, ITF Matches Since 2005
 
 Every tennis match for the dates you pick, as clean rows: **live scores**, **results** with set and tiebreak scores, **fixtures**, **average bookmaker odds** with implied probability, **head-to-head** counts, and optional **match stats** (aces, double faults, serve and return points won, break points, winners, unforced errors). ATP, WTA, Challenger and ITF, singles and doubles.
 
@@ -108,3 +108,9 @@ Tomorrow's Challenger and ITF fixtures:
 - Live scores, statuses and serve stats cover 7 days back to 7 days ahead. Older dates return results, scores and closing odds, without surface or stats.
 - Odds are average bookmaker odds. For finished matches they are closing odds. Some small ITF matches have none, and their `odds` is `null`.
 - `startTime` is UTC. Older matches carry `localDate` and `localTime` in Central European time instead.
+
+## Related actors
+
+- [Tennis Rankings & Elo: ATP, WTA, Surface Elo, Players](https://apify.com/scrapemint/tennis-rankings-elo): official rankings, Elo and hard/clay/grass Elo for every player
+- [US Sportsbook Odds: DraftKings, FanDuel, BetMGM + Kalshi](https://apify.com/scrapemint/us-sportsbook-odds-comparison)
+- [Flashscore Scraper: Live Scores, Odds, xG & Match Stats](https://apify.com/scrapemint/flashscore-scraper)

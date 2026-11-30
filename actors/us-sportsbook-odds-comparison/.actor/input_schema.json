@@ -1,0 +1,119 @@
+{
+    "title": "US Sportsbook Odds Comparison",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "leagues": {
+            "title": "Leagues",
+            "type": "array",
+            "editor": "stringList",
+            "description": "nfl, nba, mlb, nhl, wnba, ncaaf (college football), ncaab (college basketball), soccer.",
+            "prefill": [
+                "nfl",
+                "nba",
+                "nhl"
+            ],
+            "default": [
+                "nfl",
+                "nba"
+            ]
+        },
+        "state": {
+            "title": "State",
+            "type": "string",
+            "editor": "textfield",
+            "default": "NJ",
+            "description": "US state whose sportsbook prices you want (prices differ by state), e.g. NJ, NY, PA, OH, MI, IL, AZ, CO, VA, MA, NC."
+        },
+        "includePredictionMarkets": {
+            "title": "Include Kalshi and Polymarket",
+            "type": "boolean",
+            "default": true,
+            "description": "Add Kalshi and Polymarket prices next to the sportsbooks, in American odds."
+        },
+        "markets": {
+            "title": "Markets",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "moneyline",
+                    "spread",
+                    "total"
+                ]
+            },
+            "default": [
+                "moneyline",
+                "spread",
+                "total"
+            ],
+            "description": "Which markets to compare."
+        },
+        "date": {
+            "title": "Date",
+            "type": "string",
+            "editor": "textfield",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+            "description": "Daily leagues (NBA, MLB, NHL, WNBA, college basketball, soccer): YYYY-MM-DD. Leave empty for today."
+        },
+        "days": {
+            "title": "Number of days",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14,
+            "default": 1,
+            "description": "Daily leagues: how many days from the date."
+        },
+        "week": {
+            "title": "NFL / college football week",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Football boards are weekly. Leave empty for the current week."
+        },
+        "season": {
+            "title": "Football season",
+            "type": "integer",
+            "minimum": 2015,
+            "maximum": 2100,
+            "description": "Season year for the week above. Leave empty for the current season."
+        },
+        "includeStarted": {
+            "title": "Include live and finished games",
+            "type": "boolean",
+            "default": false,
+            "description": "Off: only games that have not started."
+        },
+        "onlyArbitrage": {
+            "title": "Only games with an arbitrage",
+            "type": "boolean",
+            "default": false,
+            "description": "Return only games where the best prices on each side add up to less than 100% implied."
+        },
+        "outputFormat": {
+            "title": "Output format",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "game",
+                "flat"
+            ],
+            "enumTitles": [
+                "One row per game (nested)",
+                "One row per game, market, side and book (spreadsheet)"
+            ],
+            "default": "game",
+            "description": "Flat format is easiest in Excel or Google Sheets. Charged per game either way."
+        },
+        "maxGames": {
+            "title": "Max games",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 500,
+            "description": "Stop after this many games."
+        }
+    },
+    "required": []
+}

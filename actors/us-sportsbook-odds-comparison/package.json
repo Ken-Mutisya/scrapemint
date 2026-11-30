@@ -1,0 +1,16 @@
+{
+    "name": "us-sportsbook-odds-comparison",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "US sportsbook odds comparison: DraftKings, FanDuel, BetMGM, Caesars, bet365, BetRivers, Fanatics, Unibet plus Kalshi and Polymarket, with best price, no-vig line, opening line and arbitrage.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "_note": "New actor 2026-12-01. Market: seemuapps/sports-odds-scraper u30 65 ($0.003/odds row), zen-studio/draftkings-odds 63 (~$0.009/request), scrapesage 47 ($0.0025/row + $0.008/event), lergassy 42 ($0.003/row, $0.008/game), zen-studio/action-network-odds 18 ($0.004/game + $0.005 start). Cost: 1 books call + 1 call per league per day, no proxy. 1 free game per run.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "game": {
+                "eventTitle": "Game odds comparison",
+                "eventDescription": "One game with every book's moneyline, spread and total for your state plus Kalshi and Polymarket, best price per side, no-vig consensus probability, opening line and arbitrage check. The first game of every run is free. Notes are free.",
+                "eventPriceUsd": 0.004,
+                "isPrimaryEvent": true
+            }
+        }
+    },
+    "startedAt": "2026-12-15T00:00:00.000Z"
+}

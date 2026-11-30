@@ -91,6 +91,7 @@ SECTIONS = [
         "sports-betting-results", "sports-scores-scraper", "sports-player-stats-scraper",
         "flashscore-scraper", "horse-racing-racecards-results", "football-xg-stats", "historical-football-odds",
         "espn-sports-data", "public-betting-splits", "transfermarkt-player-values", "mlb-stats-statcast", "player-prop-hit-rates",
+        "tennis-rankings-elo", "us-sportsbook-odds-comparison",
         "lottery-results-scraper",
     ]),
     ("Jobs & hiring", [

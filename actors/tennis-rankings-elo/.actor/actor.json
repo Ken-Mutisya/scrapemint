@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "tennis-rankings-elo",
+    "title": "Tennis Rankings & Elo: ATP, WTA, Surface Elo, Players",
+    "description": "Official ATP and WTA rankings with points and movement, matched to each player's Elo and hard, clay and grass Elo, the full Elo leaderboard, and player profiles (career-high, age, height, plays, backhand). No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

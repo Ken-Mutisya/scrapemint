@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "us-sportsbook-odds-comparison",
+    "title": "US Sportsbook Odds: DraftKings, FanDuel, BetMGM + Kalshi",
+    "description": "Compare moneyline, spread and total odds across DraftKings, FanDuel, BetMGM, Caesars, bet365, BetRivers, Fanatics and Unibet plus Kalshi and Polymarket, by state: best price, no-vig line, opening line and arbitrage. NFL, NBA, MLB, NHL, college, soccer.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

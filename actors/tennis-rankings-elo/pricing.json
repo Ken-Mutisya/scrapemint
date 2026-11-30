@@ -1,0 +1,20 @@
+{
+    "_note": "New actor 2026-12-01. Market: crawlstone/tennis-scraper u30 645 ($0.008/result: SofaScore + Tennis Abstract rankings, player stats, live, point-by-point), parseforge/tennisexplorer u30 94 ($0.0075). Cost: 1 page per 50 ranking rows + 1 Elo page per tour, 1 page per profile, no proxy. 1 free row per run.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "row": {
+                "eventTitle": "Ranking or Elo row",
+                "eventDescription": "One player in the official ranking (with Elo and surface Elo) or in the Elo leaderboard. The first row of every run is free.",
+                "eventPriceUsd": 0.002,
+                "isPrimaryEvent": true
+            },
+            "profile": {
+                "eventTitle": "Player profile",
+                "eventDescription": "One player profile: ranks, career high, age, height, plays, backhand, Elo and hard/clay/grass Elo.",
+                "eventPriceUsd": 0.003
+            }
+        }
+    },
+    "startedAt": "2026-12-15T00:00:00.000Z"
+}
