@@ -124,25 +124,58 @@ function compare(g, market) {
     }
     const sides = Object.keys(offers);
     if (!sides.length) return null;
+    // no-vig from consensus (computed first: it is the yardstick for outliers)
+    const cons = sides.map((sd) => imp(offers[sd].consensus?.odds ?? null));
+    if (cons.every((x) => x !== null)) {
+        const tot = cons.reduce((x, y) => x + y, 0);
+        sides.forEach((sd, i) => { offers[sd].noVigProb = r4(cons[i] / tot); });
+    }
     // Best price and arbitrage use sportsbooks only. Kalshi and Polymarket are
     // quoted as zero-margin midpoints (e.g. -174 / +174), which would win "best
     // price" on both sides and fake arbitrages; they get their own best field.
+    // Outlier guard: a book whose implied probability sits more than 12 points
+    // from the no-vig consensus (same line), or whose two sides are swapped, is
+    // flagged and skipped on every side of that market. The feed
+    // sometimes swaps a book's home and away prices (BetMGM, 2026-12-01: Rangers
+    // -210 while every other book had +165), which faked a 35% "arbitrage".
     const PM_NAMES = new Set(Object.values(PM));
+    // A book flagged on any side is dropped from the whole market.
+    const bad = new Set();
+    const onConsLine = (sd, off) => market === 'moneyline' || off.line === (offers[sd].consensus?.line ?? null);
+    for (const sd of sides) {
+        const nv = offers[sd].noVigProb ?? null;
+        for (const [book, off] of Object.entries(offers[sd].books)) {
+            if (!PM_NAMES.has(book) && nv !== null && onConsLine(sd, off) && Math.abs(imp(off.odds) - nv) > 0.12) bad.add(book);
+        }
+    }
+    // Swapped sides (e.g. Unibet over +105 / under -133 against a consensus of
+    // over -120 / under -100): the book's two prices fit the consensus better
+    // the other way round.
+    if (sides.length === 2 && sides.every((sd) => offers[sd].noVigProb !== undefined)) {
+        const [s1, s2] = sides; const n1 = offers[s1].noVigProb; const n2 = offers[s2].noVigProb;
+        if (Math.abs(n1 - n2) >= 0.02) {
+            for (const book of Object.keys(offers[s1].books)) {
+                const o1 = offers[s1].books[book]; const o2 = offers[s2].books[book];
+                if (PM_NAMES.has(book) || !o2 || !onConsLine(s1, o1) || !onConsLine(s2, o2)) continue;
+                const p1 = imp(o1.odds); const p2 = imp(o2.odds);
+                const straight = Math.abs(p1 - n1) + Math.abs(p2 - n2);
+                const swapped = Math.abs(p1 - n2) + Math.abs(p2 - n1);
+                if (swapped + 0.02 < straight) bad.add(book);
+            }
+        }
+    }
     for (const side of sides) {
         let best = null; let bestBook = null; let pm = null; let pmBook = null;
+        const outliers = [];
         for (const [book, off] of Object.entries(offers[side].books)) {
             if (PM_NAMES.has(book)) { if (better(market, side, off, pm)) { pm = off; pmBook = book; } continue; }
+            if (bad.has(book)) { outliers.push(book); continue; }
             if (better(market, side, off, best)) { best = off; bestBook = book; }
         }
         offers[side].best = best ? { book: bestBook, ...best } : null;
         offers[side].bestPredictionMarket = pm ? { market: pmBook, ...pm } : null;
-        offers[side].sportsbooksQuoting = Object.keys(offers[side].books).filter((b) => !PM_NAMES.has(b)).length;
-    }
-    // no-vig from consensus
-    const cons = sides.map((s) => imp(offers[s].consensus?.odds ?? null));
-    if (cons.every((x) => x !== null)) {
-        const tot = cons.reduce((a, b) => a + b, 0);
-        sides.forEach((s, i) => { offers[s].noVigProb = r4(cons[i] / tot); });
+        offers[side].sportsbooksQuoting = Object.keys(offers[side].books).filter((bk) => !PM_NAMES.has(bk)).length;
+        if (outliers.length) offers[side].outlierBooks = outliers;
     }
     // arbitrage on the best prices (same line only for spread/total)
     let arb = null;

@@ -19,6 +19,7 @@ For each market (`moneyline`, `spread`, `total`) and side (`home`/`away`/`draw`,
 | `noVigProb` | win probability from the consensus with the bookmaker margin removed |
 | `sportsbooksQuoting` | how many books post the market |
 | `arbitrage` | `impliedSum` of the best prices on all sides, `isArbitrage`, `profitPct` |
+| `outlierBooks` | books whose price is more than 12 points of probability away from the consensus (a stale or swapped line); they are left out of `best` and the arbitrage check |
 
 ## Example (moneyline, NY)
 
