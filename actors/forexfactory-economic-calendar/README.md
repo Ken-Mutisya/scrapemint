@@ -1,5 +1,7 @@
 # ForexFactory Economic Calendar Scraper (No Login Required)
 
+> **Price cut, Dec 4 2026:** high-impact events now cost $0.005 (was $0.035), medium $0.002 (was $0.015), low and holiday rows $0.001 (was $0.005). About 85% less. Same data.
+
 Pull the public ForexFactory economic calendar by any date range. No cookies. No login. No ForexFactory account. Each row ships the event date and UTC timestamp, currency, impact rating (high, medium, low, holiday), event title, actual release (on month and custom ranges, see the FAQ), market forecast (consensus), previous reading, revised previous, unit, source agency, and the link to the event detail page. Pay per event.
 
 **Built for** FX traders pricing in NFP and CPI prints, equity desks tracking earnings season alongside macro releases, fixed income analysts modelling rate decisions, fintech newsletter writers shipping a daily macro brief, sentiment quants joining release surprises to candle moves, and crypto desks watching FOMC and SPR data for risk regime shifts.
@@ -166,7 +168,7 @@ curl -X POST \
 
 ## Pricing
 
-The first 2 event rows per run are free so you can validate output before paying. After that, each event row is charged. No surprise add on charges.
+The first 2 event rows per run are free so you can validate output before paying. After that, each event row is charged by impact: **$0.005** per high-impact event, **$0.002** per medium-impact event, **$0.001** per low-impact or holiday row. No add-on charges.
 
 ---
 

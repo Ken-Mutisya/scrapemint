@@ -1,5 +1,7 @@
 # LinkedIn Jobs Intelligence Pro , Company Enrichment & Recruiter Contacts
 
+> **Price cut, Dec 4 2026:** each job now costs $0.004, down from $0.015 (about 73% less). Same enriched rows.
+
 Pull LinkedIn jobs from search URLs, keywords, or company pages without a cookie or login. Each row ships parsed salary, skill array, seniority tier, Easy Apply flag, recruiter contact, and direct apply URL. Optional company enrichment pulls industry, size, headcount range, founded year, and headquarters. City splitting breaks past LinkedIn's 1000 result cap. Pay per row.
 
 **Built for** technical recruiters, sales teams selling to tech buyers, M&A scouts watching hiring velocity, comp researchers benchmarking pay bands, and founders vetting competitor hiring pipelines.
@@ -237,7 +239,7 @@ curl -X POST \
 
 ## Pricing
 
-The first few rows per run are free so you can validate output. After that, each job row is charged. Company rows and recruiter rows are billed separately and only when those toggles are on, so the base cost stays low when you only need job data.
+**$0.004 per job.** The first job of every run is free so you can validate output. Company enrichment and recruiter contacts are included on the job row at no extra charge. 1,000 jobs cost about $4.
 
 ---
 
