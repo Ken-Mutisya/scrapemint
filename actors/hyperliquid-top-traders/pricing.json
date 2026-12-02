@@ -1,0 +1,20 @@
+{
+    "_note": "New actor 2026-12-02. Market: Hyperliquid leaderboard/whale actors u30 1-3 (gochujang, saswave), copy-trade wallet actors up to 22 (gmgn). Cost: 1 leaderboard download (~39 MB) + 1-2 POSTs per trader, no proxy. 1 free trader per run. Same prices as polymarket-top-traders.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "trader": {
+                "eventTitle": "Trader",
+                "eventDescription": "One trader with rank, account value, and PnL, ROI and volume by period. The first trader of every run is free.",
+                "eventPriceUsd": 0.002,
+                "isPrimaryEvent": true
+            },
+            "position": {
+                "eventTitle": "Position, fill or consensus row",
+                "eventDescription": "Each open position or latest fill returned for a trader, and each consensus row (a coin with how many top traders are long vs short).",
+                "eventPriceUsd": 0.001
+            }
+        }
+    },
+    "startedAt": "2026-12-16T00:00:00.000Z"
+}

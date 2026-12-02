@@ -1,0 +1,16 @@
+{
+    "name": "ufc-mma-fight-odds",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "UFC, MMA and boxing fight odds for every upcoming fight across DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Unibet, BetWay, Kalshi and Polymarket, with best price and no-vig probabilities.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

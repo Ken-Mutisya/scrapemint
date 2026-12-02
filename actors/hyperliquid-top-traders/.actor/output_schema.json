@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Traders and consensus",
+    "description": "Trader rows and consensus rows (dataType field).",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Rows",
+            "description": "Top traders with positions and fills, and the coins most of them hold.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Window, ranking and traders read.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

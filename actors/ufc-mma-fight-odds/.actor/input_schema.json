@@ -1,0 +1,66 @@
+{
+    "title": "UFC, MMA & Boxing Fight Odds",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sports": {
+            "title": "Sports",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "mma",
+                    "boxing"
+                ],
+                "enumTitles": [
+                    "MMA (UFC, ONE, PFL...)",
+                    "Boxing"
+                ]
+            },
+            "default": [
+                "mma",
+                "boxing"
+            ],
+            "description": "MMA, boxing or both."
+        },
+        "promotions": {
+            "title": "Only these promotions",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional. e.g. UFC, ONE, PFL, Cage Warriors, Oktagon (MMA). Boxing events are listed by date; use the fighters filter for boxing. Empty = every upcoming event.",
+            "prefill": [
+                "UFC"
+            ],
+            "default": []
+        },
+        "fighters": {
+            "title": "Only fights with these fighters",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional. Fighter names, e.g. Adesanya.",
+            "default": []
+        },
+        "includeFutureEvents": {
+            "title": "Include 'Future Events'",
+            "type": "boolean",
+            "default": false,
+            "description": "Also return the early lines for fights not yet on a dated card."
+        },
+        "includePredictionMarkets": {
+            "title": "Include Kalshi and Polymarket",
+            "type": "boolean",
+            "default": true,
+            "description": "Show Kalshi and Polymarket prices next to the sportsbooks (never used for best price or arbitrage)."
+        },
+        "maxFights": {
+            "title": "Max fights",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000,
+            "default": 500,
+            "description": "Stop after this many fights."
+        }
+    },
+    "required": []
+}

@@ -1,0 +1,66 @@
+{
+    "title": "Bloomberg Headlines Feed",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional. Return only headlines containing any of these words, e.g. Fed, Nvidia, oil, China. Leave empty for every headline.",
+            "prefill": [
+                "Fed",
+                "Nvidia",
+                "oil"
+            ],
+            "default": []
+        },
+        "excludeKeywords": {
+            "title": "Exclude keywords",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional. Drop headlines containing any of these words.",
+            "default": []
+        },
+        "sections": {
+            "title": "Sections",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "news",
+                    "opinion",
+                    "newsletter",
+                    "feature",
+                    "live blog"
+                ]
+            },
+            "description": "Optional. Only these sections. Empty = all.",
+            "default": []
+        },
+        "hoursBack": {
+            "title": "Hours back",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 168,
+            "default": 24,
+            "description": "Only headlines published in the last N hours. 0 = everything in the feed (about the last 2 days)."
+        },
+        "onlyNew": {
+            "title": "Only headlines new since my last run",
+            "type": "boolean",
+            "default": false,
+            "description": "For alerts on a schedule: remember what was returned and skip it next time."
+        },
+        "maxHeadlines": {
+            "title": "Max headlines",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 500,
+            "description": "Stop after this many headlines."
+        }
+    },
+    "required": []
+}

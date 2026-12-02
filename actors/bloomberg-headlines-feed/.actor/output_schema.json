@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Headlines",
+    "description": "One row per Bloomberg headline.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Headlines",
+            "description": "Headline, publish time, section and link.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Headlines in the feed and returned.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

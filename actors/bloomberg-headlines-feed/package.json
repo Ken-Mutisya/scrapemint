@@ -1,0 +1,16 @@
+{
+    "name": "bloomberg-headlines-feed",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Latest Bloomberg headlines with publish time, section and link, filtered by keyword, with an only-new mode for alerts.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

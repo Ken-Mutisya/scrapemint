@@ -64,7 +64,7 @@ SECTIONS = [
         "crypto-funding-rates-tracker", "crypto-futures-basis-tracker", "crypto-liquidations-tracker", "crypto-long-short-ratio",
         "crypto-order-book-depth", "crypto-token-security-check", "crypto-whale-token-launch-tracker",
         "dexscreener-token-scraper",
-        "defi-tvl-tracker", "deribit-options-tracker", "dex-pool-price-tracker", "hyperliquid-data", "crypto-liquidation-map",
+        "defi-tvl-tracker", "deribit-options-tracker", "dex-pool-price-tracker", "hyperliquid-data", "hyperliquid-top-traders", "crypto-liquidation-map",
         "bitcoin-network-data", "gas-fees-by-chain",
     ]),
     ("Economy, rates & energy", [
@@ -91,7 +91,7 @@ SECTIONS = [
         "sports-betting-results", "sports-scores-scraper", "sports-player-stats-scraper",
         "flashscore-scraper", "horse-racing-racecards-results", "football-xg-stats", "historical-football-odds",
         "espn-sports-data", "public-betting-splits", "transfermarkt-player-values", "mlb-stats-statcast", "player-prop-hit-rates",
-        "tennis-rankings-elo", "us-sportsbook-odds-comparison",
+        "tennis-rankings-elo", "us-sportsbook-odds-comparison", "ufc-mma-fight-odds",
         "lottery-results-scraper",
     ]),
     ("Jobs & hiring", [
@@ -109,7 +109,7 @@ SECTIONS = [
         "instagram-scraper", "youtube-scraper", "youtube-video-scraper", "bluesky-scraper",
         "telegram-channel-scraper",
         "substack-newsletter-intelligence", "medium-scraper", "twitch-scraper", "username-checker", "producthunt-launch-tracker", "hacker-news-scraper",
-        "google-news-scraper", "global-news-media-monitor", "rss-feed-scraper",
+        "google-news-scraper", "bloomberg-headlines-feed", "global-news-media-monitor", "rss-feed-scraper",
         "wikipedia-trends-scraper", "wikipedia-article-data", "music-charts-tracker", "spotify-scraper", "snapchat-profile-scraper", "x-twitter-trends-scraper",
         "threads-scraper", "truth-social-monitor",
         "podcast-charts-tracker", "streaming-availability-scraper", "tv-schedule-scraper",

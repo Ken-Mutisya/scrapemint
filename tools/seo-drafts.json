@@ -1209,5 +1209,17 @@
  "us-sportsbook-odds-comparison": {
   "seoTitle": "US Sportsbook Odds: DraftKings, FanDuel, BetMGM",
   "seoDescription": "Compare DraftKings, FanDuel, BetMGM, Caesars, bet365, BetRivers, Fanatics, Kalshi and Polymarket odds by state: best price, no-vig line and arbitrage."
+ },
+ "hyperliquid-top-traders": {
+  "seoTitle": "Hyperliquid Top Traders: Leaderboard & Positions",
+  "seoDescription": "Hyperliquid's top traders by PnL, ROI or volume with open positions, leverage, liquidation prices, fills, and which coins they are long or short."
+ },
+ "bloomberg-headlines-feed": {
+  "seoTitle": "Bloomberg Headlines Feed: Latest News by Keyword",
+  "seoDescription": "The latest 500 Bloomberg headlines with publish time, section and link, filtered by keyword, with an only-new mode for news alerts. No API key."
+ },
+ "ufc-mma-fight-odds": {
+  "seoTitle": "UFC, MMA & Boxing Odds: Every Sportsbook",
+  "seoDescription": "UFC, MMA and boxing odds for every upcoming fight at DraftKings, FanDuel, BetMGM, Caesars and more, plus Kalshi: best price, line moves, win odds."
  }
 }

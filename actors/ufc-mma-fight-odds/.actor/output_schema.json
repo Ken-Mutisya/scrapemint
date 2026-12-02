@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Fights",
+    "description": "One row per fight with both fighters' prices at every book.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Fights",
+            "description": "Fight odds by sportsbook with best price and no-vig probabilities.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Events and fights returned.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

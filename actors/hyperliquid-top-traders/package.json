@@ -1,0 +1,16 @@
+{
+    "name": "hyperliquid-top-traders",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Hyperliquid top traders: leaderboard by PnL, ROI or volume with open perp positions, leverage, liquidation prices, latest fills and what top traders are long or short.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.7.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

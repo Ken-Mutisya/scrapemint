@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "hyperliquid-top-traders",
+    "title": "Hyperliquid Top Traders: Leaderboard, Positions & Fills",
+    "description": "Hyperliquid's best traders by PnL, ROI or volume (day, week, month, all time) with their open perp positions, leverage, liquidation prices and latest fills, plus which coins top traders are long or short. No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

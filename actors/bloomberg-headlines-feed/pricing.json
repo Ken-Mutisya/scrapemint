@@ -1,0 +1,15 @@
+{
+    "_note": "New actor 2026-12-02. Market: xtracto/bloomberg-news-article-scraper u30 42, piotrv1001 bloomberg category news 18, data_api cheap 7. Ours is headlines only (no paywalled text) from the news sitemap: 1 request per run, no proxy. 1 free headline per run.",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "headline": {
+                "eventTitle": "Headline",
+                "eventDescription": "One Bloomberg headline with publish time, section and link (no article text). The first headline of every run is free.",
+                "eventPriceUsd": 0.001,
+                "isPrimaryEvent": true
+            }
+        }
+    },
+    "startedAt": "2026-12-16T00:00:00.000Z"
+}

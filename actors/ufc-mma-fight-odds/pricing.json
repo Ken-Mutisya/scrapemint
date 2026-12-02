@@ -1,0 +1,15 @@
+{
+    "_note": "New actor 2026-12-02. Market: neverempty/bestfightodds-scraper u30 5, solidcode/ufc-scraper 8, jenko ufc-historical-stats 7; UFC searches surface general odds actors (70). Cost: 1 page per run (~2.7 MB), no proxy. 1 free fight per run. Boxing added same day from sister site proboxingodds.com (same markup).",
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+        "actorChargeEvents": {
+            "fight": {
+                "eventTitle": "Fight with odds",
+                "eventDescription": "One upcoming MMA or boxing fight with both fighters' moneyline at every sportsbook (plus Kalshi and Polymarket), line movement, best price, average and no-vig win probability. The first fight of every run is free.",
+                "eventPriceUsd": 0.002,
+                "isPrimaryEvent": true
+            }
+        }
+    },
+    "startedAt": "2026-12-16T00:00:00.000Z"
+}

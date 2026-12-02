@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "ufc-mma-fight-odds",
+    "title": "UFC, MMA & Boxing Odds: Every Fight, Every Sportsbook",
+    "description": "Moneyline odds for every upcoming UFC, ONE, PFL, MMA and boxing fight at DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Unibet and BetWay, plus Kalshi and Polymarket: best price, line movement and no-vig win probability. No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "AUTOMATION",
+        "OTHER"
+    ],
+    "readme": "../README.md"
+}

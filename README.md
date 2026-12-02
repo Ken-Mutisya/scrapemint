@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **332** actors live right now, and a new one ships every few days.
+There are **335** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -156,6 +156,7 @@ There are **332** actors live right now, and a new one ships every few days.
 - [Deribit Crypto Options & Derivatives Tracker](https://apify.com/scrapemint/deribit-options-tracker)
 - [DEX Pool Prices: History, Liquidity and Trade Flow](https://apify.com/scrapemint/dex-pool-price-tracker)
 - [Hyperliquid Data: Futures Prices, Funding Rates and Positions](https://apify.com/scrapemint/hyperliquid-data)
+- [Hyperliquid Top Traders: Leaderboard, Positions & Fills](https://apify.com/scrapemint/hyperliquid-top-traders)
 - [Liquidation Heatmap: CoinGlass Alternative (Hyperliquid)](https://apify.com/scrapemint/crypto-liquidation-map)
 - [Bitcoin Network Data: Fees, Hashrate, Mining Pools and Blocks](https://apify.com/scrapemint/bitcoin-network-data)
 - [Ethereum & Layer 2 Gas Fees: Transaction Cost by Chain](https://apify.com/scrapemint/gas-fees-by-chain)
@@ -229,6 +230,7 @@ There are **332** actors live right now, and a new one ships every few days.
 - [Player Prop Hit Rates: Last 10 Games vs the Line](https://apify.com/scrapemint/player-prop-hit-rates)
 - [Tennis Rankings & Elo: ATP, WTA, Surface Elo, Players](https://apify.com/scrapemint/tennis-rankings-elo)
 - [US Sportsbook Odds: DraftKings, FanDuel, BetMGM + Kalshi](https://apify.com/scrapemint/us-sportsbook-odds-comparison)
+- [UFC, MMA & Boxing Odds: Every Fight, Every Sportsbook](https://apify.com/scrapemint/ufc-mma-fight-odds)
 - [Lottery Results Scraper: Powerball, Mega Millions & More](https://apify.com/scrapemint/lottery-results-scraper)
 
 ### Jobs & hiring
@@ -274,6 +276,7 @@ There are **332** actors live right now, and a new one ships every few days.
 - [Product Hunt Launch Tracker: New Launches and Topic Alerts](https://apify.com/scrapemint/producthunt-launch-tracker)
 - [Hacker News Scraper: Stories, Comments & Search](https://apify.com/scrapemint/hacker-news-scraper)
 - [Google News Scraper (No Login)](https://apify.com/scrapemint/google-news-scraper)
+- [Bloomberg Headlines Feed: Latest News by Keyword](https://apify.com/scrapemint/bloomberg-headlines-feed)
 - [Global News & Media Monitor (GDELT)](https://apify.com/scrapemint/global-news-media-monitor)
 - [RSS Feed Scraper](https://apify.com/scrapemint/rss-feed-scraper)
 - [Wikipedia Trends Scraper: Top Articles by Country](https://apify.com/scrapemint/wikipedia-trends-scraper)

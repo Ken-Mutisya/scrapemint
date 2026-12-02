@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "bloomberg-headlines-feed",
+    "title": "Bloomberg Headlines Feed: Latest News by Keyword",
+    "description": "The latest 500 Bloomberg headlines with publish time, section and link, filtered by keyword or section, with an only-new mode for news alerts. Headlines and links only, no article text. No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "NEWS",
+        "BUSINESS"
+    ],
+    "readme": "../README.md"
+}
