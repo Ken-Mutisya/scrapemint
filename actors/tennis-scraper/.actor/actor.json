@@ -1,7 +1,7 @@
 {
     "actorSpecification": 1,
     "name": "tennis-scraper",
-    "title": "Tennis Results & Odds: ATP, WTA, ITF Matches Since 2005",
+    "title": "Flashscore Tennis Scraper: Results, Odds & Stats Since 2005",
     "description": "Every tennis match for any date: results with set and tiebreak scores, average closing odds with implied probability, live scores, fixtures, head-to-head and serve stats. ATP, WTA, Challenger, ITF. From Flashscore and TennisExplorer, back to 2005.",
     "version": "0.1",
     "buildTag": "latest",

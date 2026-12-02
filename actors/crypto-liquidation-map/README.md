@@ -1,4 +1,4 @@
-# Crypto Liquidation Map: Real Liquidation Levels (Hyperliquid)
+# Liquidation Heatmap: CoinGlass Alternative (Hyperliquid)
 
 A **crypto liquidation heatmap built from real positions**, not estimates.
 

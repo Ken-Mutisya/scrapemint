@@ -177,8 +177,8 @@
   "seoTitle": "Crypto Futures Basis API: Premium and Annual Yield"
  },
  "crypto-liquidation-map": {
-  "seoDescription": "Real liquidation levels from on-chain Hyperliquid positions: BTC, ETH, SOL price bands and whale positions near liquidation. CoinGlass alternative.",
-  "seoTitle": "Crypto Liquidation Map & Heatmap (Hyperliquid)"
+  "seoTitle": "Crypto Liquidation Heatmap: CoinGlass Alternative",
+  "seoDescription": "Crypto liquidation heatmap from real Hyperliquid positions: price levels where longs and shorts get liquidated, with size, for BTC, ETH, SOL and more."
  },
  "crypto-liquidations-tracker": {
   "seoDescription": "How much was liquidated long versus short in USD per coin on OKX and Gate.io, every forced closeout with its dollar size. Keyless.",
@@ -755,9 +755,8 @@
   "seoTitle": "Futures Betting Odds API: Title and Award Markets"
  },
  "sports-injury-tracker": {
-  "_note": "trim of existing over-length SEO",
-  "seoDescription": "NFL, MLB, NBA, NHL and WNBA injury reports with player, position, status and analyst note. Remembers the last run, so you get the changes.",
-  "seoTitle": "Sports Injury API: Status Changes and Who Is Out"
+  "seoTitle": "NFL, NBA, MLB, NHL Injury Report API",
+  "seoDescription": "Injury reports for the NFL, NBA, MLB and NHL: who is out, questionable or on IR, expected return dates, and what changed since your last run."
  },
  "sports-odds-movement-tracker": {
   "seoDescription": "Every betting price that moved since your last run, with prior line, new line and the delta in implied probability points. Moneyline and more.",
@@ -1172,8 +1171,8 @@
   "seoTitle": "Forex Sentiment API: Retail Long/Short Ratio"
  },
  "espn-sports-data": {
-  "seoTitle": "ESPN API Scraper: Scores, Injuries, Standings",
-  "seoDescription": "ESPN data for NFL, NBA, MLB, NHL, college and soccer: live scores with betting lines, standings, injury reports, rosters and news. No API key."
+  "seoTitle": "ESPN API & MCP: Scores, Odds, Injuries, Rosters",
+  "seoDescription": "ESPN data as an API or MCP tool: live scores with betting lines, standings, injury reports, rosters and news for NFL, NBA, MLB, NHL, college and soccer."
  },
  "public-betting-splits": {
   "seoTitle": "Public Betting Splits: % of Bets vs % of Money",
@@ -1200,8 +1199,8 @@
   "seoDescription": "Polymarket leaderboard by profit or volume and category, with each top trader's open positions, PnL, latest trades and the markets most of them hold."
  },
  "tennis-scraper": {
-  "seoTitle": "Tennis Results & Odds Scraper: ATP, WTA, ITF",
-  "seoDescription": "Tennis results with closing odds for every ATP, WTA, Challenger and ITF match: set scores, live scores, serve stats, H2H. Flashscore + TennisExplorer."
+  "seoTitle": "Flashscore Tennis Scraper: Results, Odds, Stats",
+  "seoDescription": "Flashscore tennis data for every ATP, WTA, Challenger and ITF match: results, set scores, live scores, closing odds, serve stats and H2H, since 2005."
  },
  "tennis-rankings-elo": {
   "seoTitle": "Tennis Rankings & Elo: ATP, WTA, Surface Elo",

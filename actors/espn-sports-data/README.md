@@ -1,4 +1,4 @@
-# ESPN Sports Data: Scores, Standings, Injuries & Rosters
+# ESPN API & MCP: Scores, Odds, Injuries & Rosters
 
 Pull ESPN data for the NFL, NBA, MLB, NHL, WNBA, college football and basketball, Premier League, LaLiga, MLS, Champions League and 20+ more leagues. One actor returns **live scores with the betting line**, **standings**, **injury reports**, **team rosters**, **news** and **teams**. No ESPN account, no API key, no browser.
 
@@ -46,6 +46,10 @@ Leave the dates empty for the current slate (today's games, or this week's games
   "broadcast": "CBS"
 }
 ```
+
+## Use it as an MCP tool
+
+AI agents (Claude, Cursor, any MCP client) can call this actor through Apify's MCP server: add `https://mcp.apify.com?tools=scrapemint/espn-sports-data` to your client, or use our betting data server on the MCP Registry (`io.github.Ken-Mutisya/scrapemint-betting-data`). One tool call answers "who plays tonight, who is hurt, and what is the spread".
 
 ## Supported leagues
 

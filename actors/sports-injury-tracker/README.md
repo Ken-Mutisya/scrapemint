@@ -1,4 +1,4 @@
-# Sports Injury Report: Who Is Out and What Just Changed
+# NFL, NBA, MLB, NHL Injury Report: Status Changes
 
 Injury reports for **NFL, MLB, NBA, NHL, WNBA and college football** — player, team, position, status, and the analyst note explaining the injury and expected return.
 
