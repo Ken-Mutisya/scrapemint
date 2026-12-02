@@ -143,7 +143,9 @@ for (const sport of (wanted.length ? wanted : ['mma', 'boxing'])) {
                 fighter1Odds: pair[0].prices, fighter2Odds: pair[1].prices,
                 fighter1Best: s1.best, fighter2Best: s2.best, fighter1AvgOdds: s1.avgOdds, fighter2AvgOdds: s2.avgOdds,
                 fighter1WinProb: p1, fighter2WinProb: p2, sportsbooksQuoting: Math.max(s1.booksQuoting, s2.booksQuoting),
-                arbitrage: arbSum === null ? null : { impliedSum: r4(arbSum), isArbitrage: arbSum < 1 },
+                // lowConfidence: fewer than 3 sportsbooks quote both sides, or an undated
+                // future fight. Those "arbs" are usually one stale line.
+                arbitrage: arbSum === null ? null : { impliedSum: r4(arbSum), isArbitrage: arbSum < 1, booksCompared: both.length, lowConfidence: both.length < 3 || isFuture },
                 outlierBooks: [...outliers],
                 fighter1Url: pair[0].url, fighter2Url: pair[1].url, source: sport === 'boxing' ? 'ProBoxingOdds' : 'BestFightOdds', scrapedAt: new Date().toISOString(),
             });

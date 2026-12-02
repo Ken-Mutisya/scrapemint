@@ -4,7 +4,7 @@ See who is making money on **Hyperliquid** and what they hold right now. Rank al
 
 ## Why the minimum account value matters
 
-Many of the biggest PnL numbers belong to wallets that have since **withdrawn everything**. This month's No. 1 by profit had an account value of $0 when we checked. The `minAccountValueUsd` filter (default $10,000) keeps the list to traders who still have money on the exchange, so their positions are worth following.
+Many of the biggest PnL numbers belong to wallets that have since **withdrawn everything**. On 2026-12-02, this month's No. 1 and No. 2 by profit had made $101 million and $84 million, and held about $5,000 and $4,000. The `minAccountValueUsd` filter (default $10,000) keeps the list to traders who still have money on the exchange, so their positions are worth following.
 
 ## What you get
 

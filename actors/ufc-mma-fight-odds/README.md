@@ -15,7 +15,7 @@ Moneyline odds for **every upcoming UFC, ONE, PFL, Cage Warriors, Oktagon and ot
 | `fighter1AvgOdds`, `fighter2AvgOdds` | average across sportsbooks |
 | `fighter1WinProb`, `fighter2WinProb` | 0.5993, 0.4007 (no-vig, from the average line) |
 | `sportsbooksQuoting` | 5 |
-| `arbitrage` | `{ "impliedSum": 1.0308, "isArbitrage": false }` |
+| `arbitrage` | `{ "impliedSum": 1.0308, "isArbitrage": false, "booksCompared": 5, "lowConfidence": false }`; `lowConfidence` is true when fewer than 3 sportsbooks quote both fighters or the fight has no date yet |
 | `outlierBooks` | books left out of best price and arbitrage because their line is more than 12 points from the other books (stale or swapped) |
 | `eventUrl`, `fighter1Url`, `fighter2Url` | links to the event and fighter pages |
 
