@@ -14,6 +14,7 @@
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
+import { loadLeaderboard, fetchTopHolders } from './top-holders.js';
 
 const FREE_TIER_ITEMS = 2;
 const RATE_SLEEP_MS = 200;
@@ -59,6 +60,8 @@ const {
     recentTradesLimit = 25,
     includePriceHistory = false,
     priceHistoryInterval = '1d',
+    includeTopHolders = false,
+    topHoldersPerOutcome = 10,
     maxItemsPerSource = 100,
     maxItemsTotal = 200,
     // Defaults to false. This is a search tool, not a monitor: a buyer who
@@ -105,6 +108,11 @@ if (
     log.warning('No input. Provide at least one of: searchQueries[], categories[], tagIds[], marketSlugs[], conditionIds[].');
     await Actor.exit();
 }
+
+// Smart-money view: one leaderboard read per run (5 requests), then one
+// holders request per market. No extra charge.
+const board = includeTopHolders ? await loadLeaderboard(getJson, { log }) : null;
+const holdersLimit = Math.max(1, Math.min(50, Number(topHoldersPerOutcome) || 10));
 
 const collected = new Map(); // conditionId -> raw market
 
@@ -387,6 +395,17 @@ async function buildRow(m) {
             log.warning(`Trades ${row.conditionId} failed: ${err?.message}`);
             return null;
         });
+    }
+
+    if (includeTopHolders && row.conditionId) {
+        const th = await fetchTopHolders(getJson, { conditionId: row.conditionId, outcomes, prices, limit: holdersLimit, board }).catch((err) => {
+            log.warning(`Holders ${row.conditionId} failed: ${err?.message}`);
+            return null;
+        });
+        row.topHolders = th?.holders ?? null;
+        row.topTradersHolding = th?.topTradersHolding ?? null;
+        row.topTraderValueUsd = th?.topTraderValueUsd ?? null;
+        row.smartMoneySide = th?.smartMoneySide ?? null;
     }
 
     if (includePriceHistory && tokenIds.length > 0) {

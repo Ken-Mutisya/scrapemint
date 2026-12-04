@@ -15,6 +15,7 @@
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
+import { loadLeaderboard, fetchTopHolders } from './top-holders.js';
 
 const FREE_TIER_ITEMS = 0;
 const RATE_SLEEP_MS = 200;
@@ -58,6 +59,8 @@ const {
     maxItemsPerSource = 100,
     maxItemsTotal = 200,
     dedupe = true,
+    includeTopHolders = false,
+    topHoldersPerOutcome = 10,
     proxyConfiguration: proxyInput,
 } = input;
 
@@ -86,6 +89,11 @@ let totalPushed = 0;
 let totalSeen = 0;
 let filteredOut = 0;
 let deduped = 0;
+
+// Smart-money view (markets only): one leaderboard read per run, then one
+// holders request per pushed market. No extra charge.
+const board = includeTopHolders && itemTypeNorm === 'markets' ? await loadLeaderboard(getJson, { log }) : null;
+const holdersLimit = Math.max(1, Math.min(50, Number(topHoldersPerOutcome) || 10));
 
 const statusParams = buildStatusParams(status);
 const tagIdList = resolvedTagIds.size > 0 ? [...resolvedTagIds] : [null];
@@ -148,6 +156,17 @@ async function fetchAndPush(tagId) {
             if (!passesFilters(row)) { filteredOut += 1; continue; }
 
             if (dedupe && seen.has(row.id)) { deduped += 1; continue; }
+
+            if (board && row.kind === 'market' && row.conditionId) {
+                const th = await fetchTopHolders(getJson, {
+                    conditionId: row.conditionId, outcomes: row.outcomes.map((o) => o.name),
+                    prices: row.outcomes.map((o) => o.price), limit: holdersLimit, board,
+                }).catch((err) => { log.warning(`Holders ${row.conditionId} failed: ${err?.message}`); return null; });
+                row.topHolders = th?.holders ?? null;
+                row.topTradersHolding = th?.topTradersHolding ?? null;
+                row.topTraderValueUsd = th?.topTraderValueUsd ?? null;
+                row.smartMoneySide = th?.smartMoneySide ?? null;
+            }
 
             await Actor.pushData(row);
             totalPushed += 1;
@@ -295,6 +314,12 @@ function parseJsonArr(v) {
     if (!v) return [];
     if (Array.isArray(v)) return v;
     try { return JSON.parse(v); } catch { return []; }
+}
+
+async function getJson(url) {
+    const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${url.slice(0, 100)}`);
+    return res.json();
 }
 
 function toNumber(v) {

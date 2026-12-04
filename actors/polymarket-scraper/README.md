@@ -2,6 +2,8 @@
 
 Bulk pull Polymarket prediction markets at scale. Filter by category, keyword, tag, or fetch direct slugs and condition IDs. Each row ships with the full market metadata: question, outcomes, current YES and NO prices, 24h and lifetime volume, on book liquidity, end date, plus optional CLOB order book depth, recent trades, and a YES price history time series. JSON, CSV, or Excel. No third party API key. Pay per row.
 
+> **New, Dec 4 2026: smart money per market.** Turn on `includeTopHolders` and each market lists its biggest holders on every side, flags which of them are among Polymarket's **500 most profitable traders this month**, and names the side those traders back with real money (`smartMoneySide`). No extra charge.
+
 **Built for** quant teams modeling event probabilities, hedge funds piping prediction signals into trading models, sports analytics shops correlating Polymarket prices with sportsbook lines, political research desks tracking election odds, crypto traders watching token launch markets, content teams powering odds widgets, and AI builders training event probability models on a clean cross market dataset.
 
 **Keywords this actor ranks for:** polymarket scraper, polymarket api, prediction market data, polymarket order book, polymarket trades, polymarket price history, prediction market dataset, polymarket json, polymarket csv, polymarket condition id, polymarket gamma api, polymarket clob api, election odds api, sports prediction markets, crypto prediction markets, event probabilities api.
@@ -62,9 +64,25 @@ flowchart LR
     R --> R7[orderbook<br/>bids and asks per outcome]
     R --> R8[recentTrades<br/>side size price trader]
     R --> R9[priceHistory<br/>time series]
+    R --> R10[topHolders<br/>biggest wallets + leaderboard rank]
 ```
 
 Toggle `includeOrderbook` and every outcome ships a `bids` and `asks` array trimmed to `orderbookDepth` levels. Toggle `includeRecentTrades` and each row carries up to `recentTradesLimit` of the most recent fills with side, size, price, timestamp, and trader wallet. Toggle `includePriceHistory` and the YES outcome gets a time series at the chosen interval.
+
+### Top holders and smart money (`includeTopHolders`)
+
+Each row gets the largest holders of every outcome, matched by wallet against Polymarket's monthly profit leaderboard:
+
+```json
+"topHolders": { "No": [ { "wallet": "0x850960d94806a358c51fcb658c67e4068543e981", "name": "NoCryInCasino",
+                          "shares": 599916.8, "valueUsd": 540525.04, "leaderboardRank": 186, "monthProfitUsd": 152978.78,
+                          "profileUrl": "https://polymarket.com/profile/0x850960d94806a358c51fcb658c67e4068543e981" } ] },
+"topTradersHolding": { "Yes": 0, "No": 13 },
+"topTraderValueUsd": { "Yes": 0, "No": 1359918.57 },
+"smartMoneySide": "No"
+```
+
+`topTradersHolding` counts how many of the month's top 500 traders are among the 50 largest holders of each side, and `topTraderValueUsd` adds up their position value. `smartMoneySide` is set only when top traders hold at least $1,000 on one side and at least twice the dollars on every other side; otherwise it is `null` (split or no signal). It is weighted by dollars, not heads, so 9 small holders can lose to 3 big ones. On 2026-12-04, 13 top-500 traders held $1.36M of No on "Will Benjamin Netanyahu be the next Prime Minister of Israel" and none held Yes.
 
 ---
 
@@ -174,14 +192,14 @@ Toggle `includeOrderbook` and every outcome ships a `bids` and `asks` array trim
 
 ## Pricing
 
-Pay per row, no subscription. First 2 rows per run are free so you can verify the schema before scaling up. After that you pay per market row delivered to the dataset, regardless of which enrichment fields are attached.
+**$0.005 per market row**, no subscription. The first 2 rows of every run are free so you can verify the schema. After that you pay per market row delivered, whatever enrichment is attached (order book, trades, price history and top holders cost nothing extra).
 
 | Run shape | Free rows | Paid rows | Cost |
 |---|---|---|---|
-| 20 row dry run | 20 | 0 | $0.00 |
-| 100 row research pull | 20 | 80 | $0.40 |
-| 500 row category sweep | 20 | 480 | $2.40 |
-| 2000 row dataset build | 20 | 1980 | $9.90 |
+| 2 row dry run | 2 | 0 | $0.00 |
+| 100 row research pull | 2 | 98 | $0.49 |
+| 500 row category sweep | 2 | 498 | $2.49 |
+| 2000 row dataset build | 2 | 1998 | $9.99 |
 
 Apify platform usage (proxy + compute) is billed separately and charged at cost.
 
@@ -204,6 +222,9 @@ Yes. The CLOB book is the live order book the Polymarket front end uses. The `ti
 **How fresh is the data?**
 Gamma metadata is real time. Order book is real time. Trades are within a second of execution. Price history is sampled by Polymarket within the requested window.
 
+**Who counts as a top trader?**
+The 500 wallets with the highest profit this month on Polymarket's own leaderboard, read once per run. A wallet's rank and month profit are attached to every holder entry, so you can apply your own cut (for example top 50 only).
+
 **Can I pull every market in one run?**
 Yes, set `maxItemsTotal` to 0 (unlimited) and pick one or more categories. Expect a few minutes per thousand rows when no enrichment is enabled.
 
@@ -218,6 +239,7 @@ This actor uses the public Polymarket Gamma, CLOB, and data APIs. Polymarket may
 
 - [Prediction Market Arbitrage: Kalshi vs Polymarket vs PredictIt](https://apify.com/scrapemint/prediction-market-odds-comparison): Polymarket against Kalshi and PredictIt, with locked-in arbitrage
 - [Polymarket Prediction Market Tracker by Category](https://apify.com/scrapemint/polymarket-market-monitor): watchlists and alerts on price moves and volume
+- [Polymarket Top Traders: Leaderboard, Positions and Consensus](https://apify.com/scrapemint/polymarket-top-traders): start from the traders instead of the markets
 - [Polymarket Whale Tracker: Big Bets and Smart Money](https://apify.com/scrapemint/polymarket-whale-tracker): large bets and the wallets behind them
 - [Kalshi Trades: Live Tape, Whale Trades and Price History](https://apify.com/scrapemint/kalshi-trades-tracker): the Kalshi side of the same questions
 - [Betting Odds Comparison: Best Price & Arbitrage Finder](https://apify.com/scrapemint/sports-odds-scraper): sportsbook lines to compare with sports markets
