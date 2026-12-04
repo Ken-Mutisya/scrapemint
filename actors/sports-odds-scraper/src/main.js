@@ -35,6 +35,7 @@
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
 import { fetchPinnacleLeague } from './pinnacle-book.js';
+import { fetchFights } from './fight-odds.js';
 
 // The actor addresses leagues by ESPN path; Pinnacle is keyed on the Bovada
 // style path, and the two disagree for college and soccer. Mapped explicitly
@@ -77,8 +78,19 @@ const SPORT_PATHS = {
     ucl: 'soccer/uefa.champions',
     uel: 'soccer/uefa.europa',
 };
+// Fight sports come from BestFightOdds / ProBoxingOdds (src/fight-odds.js):
+// seven US sportsbooks per fight. ESPN's UFC feed carries no odds and neither
+// Pinnacle nor Bovada paths cover it, so before 2026-12-04 "ufc" returned
+// nothing at all.
+// Names no prefix rule can join. Keys are teamKey() output.
+const TEAM_ALIASES = { uconn: 'connecticut', uconnhuskies: 'connecticuthuskies' };
+
+const FIGHT_SPORTS = {
+    ufc: { kind: 'mma', onlyUfc: true },
+    mma: { kind: 'mma', onlyUfc: false },
+    boxing: { kind: 'boxing', onlyUfc: false },
+};
 const UNSUPPORTED_NOTE = {
-    boxing: 'boxing odds are not available from the current source',
     golf_pga: 'golf odds are not available from the current source (matchup odds are not in the scoreboard feed)',
     f1: 'F1 odds are not available from the current source',
     tennis_atp: 'tennis odds are not available from the current source',
@@ -120,6 +132,7 @@ const {
     includeStartedEvents = false,
     lookAheadHours = 0,
     dedupe = false,
+    includeBettingSplits = false,
 } = input;
 
 const sportList = (Array.isArray(sports) ? sports : String(sports || '').split(/[\n,;]+/))
@@ -508,6 +521,11 @@ for (const sport of sportList) {
     if (pushedRows >= cap) break;
     if (pastDeadline()) { log.warning('Approaching timeout; stopping early.'); break; }
 
+    if (FIGHT_SPORTS[sport]) {
+        await sweepFights(sport, FIGHT_SPORTS[sport]);
+        continue;
+    }
+
     let path = SPORT_PATHS[sport];
     if (!path) {
         const m = sport.match(/^([a-z-]+)\/([a-z0-9.-]+)$/);
@@ -606,7 +624,12 @@ if (Array.isArray(eventUrls) && eventUrls.length > 0) {
 const now = Date.now();
 const merged = [...eventBucket.values()];
 const filtered = merged.filter((ev) => {
-    if (!ev.commenceTime) return true;
+    // Fight cards often have a date but no start time: the lookahead window
+    // uses the date, the "already started" test only a real start time.
+    if (!ev.commenceTime) {
+        const d = Date.parse(ev.extra?.eventDate ?? '');
+        return !(lookAheadMs > 0 && Number.isFinite(d) && d > now + lookAheadMs);
+    }
     const ts = Date.parse(ev.commenceTime);
     if (Number.isNaN(ts)) return true;
     if (!includeStartedEvents && ts < now) return false;
@@ -614,7 +637,12 @@ const filtered = merged.filter((ev) => {
     return true;
 });
 
-filtered.sort((a, b) => Date.parse(a.commenceTime || 0) - Date.parse(b.commenceTime || 0));
+const sortTime = (ev) => Date.parse(ev.commenceTime || (ev.extra?.eventDate ? `${ev.extra.eventDate}T23:59:00Z` : 0)) || 0;
+filtered.sort((a, b) => sortTime(a) - sortTime(b));
+
+// Public betting splits (% of bets vs % of money) from Action Network,
+// attached to game rows at no extra charge when includeBettingSplits is on.
+const splitsIndex = includeBettingSplits ? await loadBettingSplits(filtered) : null;
 
 for (const ev of filtered) {
     if (pushedRows >= cap) break;
@@ -623,6 +651,7 @@ for (const ev of filtered) {
 
     const row = finalizeEvent(ev);
     if (row.markets.length === 0) continue;
+    if (splitsIndex) row.bettingSplits = findSplits(splitsIndex, row);
 
     if (computeBestPrice || computeArbitrage) attachEdges(row);
     if (computeArbitrage && minArbPct > 0) {
@@ -669,7 +698,18 @@ function findBucketKey(ev) {
         if (!key.startsWith(`${teams}|`)) continue;
         if (Math.abs(Date.parse(b.commenceTime) - t) <= JOIN_SLACK_MS) return key;
     }
-    return null;
+    // Books spell teams differently: "Duke Blue Devils" (ESPN) vs "Duke (#13)"
+    // (Bovada), "AFC Bournemouth" vs "Bournemouth" (Pinnacle). Exact keys left
+    // 6 games of one 2026-12-04 run split in two rows, billed twice and never
+    // compared across books. Join only when BOTH teams are compatible, the
+    // start is within the slack, and exactly one game qualifies.
+    const hits = [];
+    for (const [key, b] of eventBucket) {
+        if (b.sport !== ev.sport || !b.commenceTime) continue;
+        if (Math.abs(Date.parse(b.commenceTime) - t) > JOIN_SLACK_MS) continue;
+        if (sameTeam(b.home, ev.home) && sameTeam(b.away, ev.away)) hits.push(key);
+    }
+    return hits.length === 1 ? hits[0] : null;
 }
 
 function mergeEvent(ev) {
@@ -719,6 +759,7 @@ function finalizeEvent(bucket) {
         home: bucket.home,
         away: bucket.away,
         commenceTime: bucket.commenceTime,
+        ...(bucket.extra || {}),
         eventKey: bucket.eventKey,
         books: bucket.books,
         sources: bucket.sources,
@@ -862,4 +903,176 @@ function convertOdds(decimal, format) {
     }
     if (format === 'implied_probability') return Number((1 / decimal).toFixed(4));
     return Number(decimal.toFixed(3));
+}
+
+// ---------- Fights: UFC, MMA, boxing (src/fight-odds.js) ----------
+
+async function sweepFights(sport, { kind, onlyUfc }) {
+    if (!marketSet.has('h2h')) {
+        await Actor.pushData({ sport, found: false, note: 'fights only have moneyline odds; add "h2h" to markets; not charged' });
+        return;
+    }
+    const fights = await fetchFights(kind, { onlyUfc, log }).catch((err) => {
+        log.warning(`${sport}: fight odds unavailable (${err?.message}).`);
+        return [];
+    });
+    const norm = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '');
+    let added = 0;
+    for (const f of fights) {
+        if (added >= perSportCap) break;
+        const [a, b] = f.fighters;
+        // One key for every fight sport, so picking both "ufc" and "mma" returns
+        // (and bills) a UFC fight once.
+        const eventKey = `fight|${norm(a.name)}|${norm(b.name)}|${f.eventDate}`;
+        // Stale-line guard: with 3+ books pricing both fighters, a book whose
+        // no-vig odds sit far from the median of the others (log-odds gap > 0.5,
+        // e.g. +550/-910 when three books say +300/-500) is left out, because a
+        // stale price at one book shows up as a fake arbitrage.
+        const outlierBooks = fightOutliers(a.prices, b.prices);
+        const books = new Set([...Object.keys(a.prices), ...Object.keys(b.prices)].filter((k) => !outlierBooks.includes(k)));
+        for (const book of books) {
+            const outcomes = [
+                a.prices[book] != null ? outcome(a.name, a.prices[book], null, 'fighter1') : null,
+                b.prices[book] != null ? outcome(b.name, b.prices[book], null, 'fighter2') : null,
+            ].filter((o) => o && o.priceDecimal != null);
+            if (!outcomes.length) continue;
+            mergeEvent({
+                sport, home: a.name, away: b.name, commenceTime: f.startTimeUtc, eventKey,
+                sourceUrl: f.eventUrl, book, bookMarkets: [{ key: 'h2h', label: 'Moneyline', outcomes }],
+            });
+        }
+        const bucket = eventBucket.get(eventKey);
+        if (!bucket || bucket.extra) continue; // already added by another fight sport
+        // home/away mean nothing in a fight: home = fighter 1, away = fighter 2.
+        bucket.extra = { event: f.event, eventDate: f.eventDate, fighter1Url: a.url, fighter2Url: b.url, ...(outlierBooks.length ? { outlierBooks } : {}) };
+        added += 1;
+    }
+    log.info(`${sport}: ${added} fight(s) with odds from ${kind === 'boxing' ? 'ProBoxingOdds' : 'BestFightOdds'}.`);
+    if (!added) await Actor.pushData({ sport, found: false, note: `no upcoming ${sport === 'ufc' ? 'UFC' : kind} fights with odds right now; not charged` });
+}
+
+// ---------- Public betting splits (Action Network consensus) ----------
+
+function splitsLeague(sport) {
+    const path = SPORT_PATHS[sport] || (/^[a-z-]+\/[a-z0-9.-]+$/.test(sport) ? sport : null);
+    if (!path) return null;
+    if (path.startsWith('soccer/')) return 'soccer';
+    return {
+        'football/nfl': 'nfl', 'football/college-football': 'ncaaf', 'basketball/nba': 'nba',
+        'basketball/wnba': 'wnba', 'basketball/mens-college-basketball': 'ncaab', 'baseball/mlb': 'mlb', 'hockey/nhl': 'nhl',
+    }[path] ?? null;
+}
+// Helpers below are function declarations (hoisted): top-level code above
+// calls them before a const at the bottom of the module would be initialised.
+
+async function loadBettingSplits(events) {
+    const byLeague = new Map(); // league -> Set(yyyymmdd) ; weekly leagues use one call
+    for (const ev of events) {
+        const lg = splitsLeague(ev.sport);
+        if (!lg || !ev.commenceTime) continue;
+        const days = byLeague.get(lg) ?? new Set();
+        const t = Date.parse(ev.commenceTime);
+        // Action Network dates are US days: an evening game is 00:00-05:00 UTC
+        // on the next calendar day, so ask for the UTC day and the day before.
+        days.add(yyyymmdd(new Date(t)));
+        days.add(yyyymmdd(new Date(t - 86400_000)));
+        byLeague.set(lg, days);
+    }
+    const games = [];
+    const seenGames = new Set();
+    for (const [lg, days] of byLeague) {
+        const slots = (lg === 'nfl' || lg === 'ncaaf') ? [''] : [...days].sort().slice(0, 8).map((d) => `&date=${d}`);
+        for (const when of slots) {
+            if (pastDeadline()) break;
+            const data = await getJson(`https://api.actionnetwork.com/web/v2/scoreboard/publicbetting/${lg}?bookIds=15&periods=event${when}`).catch(() => null);
+            // Neighbouring dates overlap (an evening game shows on both), and a
+            // game listed twice would fail the one-match rule in findSplits.
+            for (const g of data?.games ?? []) if (!seenGames.has(`${lg}|${g.id}`)) { seenGames.add(`${lg}|${g.id}`); games.push({ ...g, _league: lg }); }
+            await sleep(300);
+        }
+    }
+    const index = [];
+    const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
+    const side = (o) => {
+        if (!o) return null;
+        const bets = num(o.bet_info?.tickets?.percent);
+        const money = num(o.bet_info?.money?.percent);
+        if (bets === null && money === null) return null;
+        return { betsPct: bets, moneyPct: money, moneyMinusBets: bets !== null && money !== null ? money - bets : null };
+    };
+    for (const g of games) {
+        const teams = Object.fromEntries((g.teams ?? []).map((t) => [t.id, t]));
+        const home = teams[g.home_team_id]?.full_name;
+        const away = teams[g.away_team_id]?.full_name;
+        if (!home || !away) continue;
+        const ev = g.markets?.['15']?.event ?? {};
+        const pick = (type, pred) => side((ev[type] ?? []).find(pred));
+        const isHome = (o) => o.side === 'home' || o.team_id === g.home_team_id;
+        const isAway = (o) => o.side === 'away' || o.team_id === g.away_team_id;
+        const s = {
+            moneyline: { home: pick('moneyline', isHome), away: pick('moneyline', isAway), draw: pick('moneyline', (o) => o.side === 'draw') },
+            spread: { home: pick('spread', isHome), away: pick('spread', isAway) },
+            total: { over: pick('total', (o) => o.side === 'over'), under: pick('total', (o) => o.side === 'under') },
+            totalBets: num(g.num_bets),
+            source: 'Action Network public betting (consensus)',
+        };
+        if (![s.moneyline.home, s.spread.home, s.total.over].some(Boolean)) continue;
+        if (!s.moneyline.draw) delete s.moneyline.draw;
+        index.push({ league: g._league, start: Date.parse(g.start_time), home: teams[g.home_team_id], away: teams[g.away_team_id], splits: s });
+    }
+    log.info(`Betting splits: ${games.length} game(s) read, ${index.length} with splits.`);
+    return index;
+}
+
+function findSplits(index, row) {
+    const league = splitsLeague(row.sport);
+    if (!league) return null;
+    const t = Date.parse(row.commenceTime);
+    if (!Number.isFinite(t)) return null;
+    // Action Network names a team three ways ("Bryant Bulldogs", "Bryant",
+    // "Bryant"); match on any, both teams, start within 12 hours, one game only.
+    const names = (tm) => [tm?.full_name, tm?.display_name, tm?.location].filter(Boolean);
+    const fits = (rowTeam, tm) => names(tm).some((n) => sameTeam(rowTeam, n));
+    // Same league only: college "Boston" vs "Detroit" also fits the Celtics at Pistons.
+    const hits = index.filter((g) => g.league === league && Math.abs(g.start - t) <= 12 * 3600_000
+        && ((fits(row.home, g.home) && fits(row.away, g.away)) || (fits(row.home, g.away) && fits(row.away, g.home))));
+    if (hits.length !== 1) return null;
+    const hit = hits[0];
+    const s = JSON.parse(JSON.stringify(hit.splits));
+    if (!fits(row.home, hit.home)) { // feeds disagree on home/away: swap sides
+        s.moneyline = { ...s.moneyline, home: hit.splits.moneyline.away, away: hit.splits.moneyline.home };
+        s.spread = { home: hit.splits.spread.away, away: hit.splits.spread.home };
+    }
+    return s;
+}
+
+function fightOutliers(pa, pb) {
+    const dec = (am) => (am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am));
+    const both = Object.keys(pa).filter((k) => pb[k] != null);
+    if (both.length < 3) return [];
+    const logit = Object.fromEntries(both.map((k) => {
+        const x = 1 / dec(pa[k]); const y = 1 / dec(pb[k]); const p = x / (x + y);
+        return [k, Math.log(p / (1 - p))];
+    }));
+    return both.filter((k) => {
+        const others = both.filter((o) => o !== k).map((o) => logit[o]).sort((u, v) => u - v);
+        const n = others.length;
+        const med = n % 2 ? others[(n - 1) / 2] : (others[n / 2 - 1] + others[n / 2]) / 2;
+        return Math.abs(logit[k] - med) > 0.5;
+    });
+}
+
+// Team-name compatibility for joins: rank marks dropped ("Duke (#13)"),
+// then equal, or one name the start or end of the other (4+ letters):
+// "Harvard" ~ "Harvard Crimson", "Bournemouth" ~ "AFC Bournemouth".
+function teamKey(s) {
+    const k = String(s ?? '').toLowerCase().replace(/\(#\d+\)|^#\d+\s+/g, '').replace(/^la\s+/, 'los angeles ').replace(/[^a-z0-9]+/g, '');
+    return TEAM_ALIASES[k] ?? k;
+}
+function sameTeam(a, b) {
+    const x = teamKey(a); const y = teamKey(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    const [short, long] = x.length <= y.length ? [x, y] : [y, x];
+    return short.length >= 4 && (long.startsWith(short) || long.endsWith(short));
 }

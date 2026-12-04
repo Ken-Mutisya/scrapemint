@@ -2,7 +2,7 @@
     "actorSpecification": 1,
     "name": "sports-odds-scraper",
     "title": "Sports Odds Scraper: DraftKings, Pinnacle & Bovada",
-    "description": "Sports betting odds from DraftKings, Pinnacle and Bovada on one line per game, with the best price per outcome and arbitrage. Moneyline, spread and totals for NFL, NBA, WNBA, MLB, NHL, UFC, college and soccer. American or decimal. Keyless, no login, no browser. One row per game, pay per row.",
+    "description": "Sports betting odds from DraftKings, Pinnacle and Bovada on one line per game, with best price and arbitrage, plus UFC, MMA and boxing at 7 sportsbooks and optional public betting splits. NFL, NBA, WNBA, MLB, NHL, college and soccer. Keyless. One row per game, pay per row.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

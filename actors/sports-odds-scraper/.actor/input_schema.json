@@ -7,7 +7,7 @@
         "sports": {
             "title": "Sports + leagues",
             "type": "array",
-            "description": "Sports/leagues to sweep: nfl, ncaaf, nba, wnba, ncaab, mlb, nhl, ufc, soccer_epl, soccer_laliga, soccer_bundesliga, soccer_seriea, soccer_ligue1, soccer_mls, soccer_uefa_cl, soccer_uefa_el (or short forms like epl, mls, ucl). Any ESPN sport/league path like soccer/bra.1 also works.",
+            "description": "Sports/leagues to sweep: nfl, ncaaf, nba, wnba, ncaab, mlb, nhl, soccer_epl, soccer_laliga, soccer_bundesliga, soccer_seriea, soccer_ligue1, soccer_mls, soccer_uefa_cl, soccer_uefa_el (or short forms like epl, mls, ucl), plus ufc, mma and boxing (moneyline at DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Unibet and BetWay). Any ESPN sport/league path like soccer/bra.1 also works.",
             "editor": "select",
             "items": {
                 "type": "string",
@@ -20,6 +20,7 @@
                     "mlb",
                     "nhl",
                     "ufc",
+                    "mma",
                     "boxing",
                     "soccer_epl",
                     "soccer_laliga",
@@ -45,7 +46,8 @@
                     "NCAA Basketball",
                     "MLB",
                     "NHL",
-                    "UFC / MMA",
+                    "UFC",
+                    "MMA - every promotion (UFC, ONE, PFL, Cage Warriors...)",
                     "Boxing",
                     "Soccer - Premier League",
                     "Soccer - La Liga",
@@ -185,6 +187,12 @@
             "default": 0,
             "minimum": 0,
             "maximum": 100
+        },
+        "includeBettingSplits": {
+            "title": "Add public betting splits (% of bets vs % of money)",
+            "type": "boolean",
+            "default": false,
+            "description": "Attach Action Network's public betting splits to each NFL, college football, NBA, WNBA, college basketball, MLB, NHL and soccer game: share of bets and share of money on each side of the moneyline, spread and total, plus the number of bets. No extra charge. Games without published splits get null."
         },
         "totalMaxEvents": {
             "title": "Total maximum events",
