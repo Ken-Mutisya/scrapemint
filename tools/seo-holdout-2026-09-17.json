@@ -430,5 +430,23 @@
   "wikipedia-trends-scraper": 2,
   "wordpress-plugin-developer-leads": 2,
   "youtube-video-scraper": 2
+ },
+ "result": {
+  "readOn": "2026-12-07",
+  "totalUsersDelta": {
+   "treated": {
+    "n": 123,
+    "mean": 0.36,
+    "median": 0,
+    "grew": 49
+   },
+   "control": {
+    "n": 40,
+    "mean": 0.4,
+    "median": 0,
+    "grew": 14
+   }
+  },
+  "conclusion": "No measurable effect of seoTitle/seoDescription on users. Experiment closed; SEO re-applied to the control actors on 2026-12-07."
  }
 }

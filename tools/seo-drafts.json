@@ -1221,5 +1221,25 @@
  "ufc-mma-fight-odds": {
   "seoTitle": "UFC, MMA & Boxing Odds: Every Sportsbook",
   "seoDescription": "UFC, MMA and boxing odds for every upcoming fight at DraftKings, FanDuel, BetMGM, Caesars and more, plus Kalshi: best price, line moves, win odds."
+ },
+ "underdog-sleeper-player-props": {
+  "seoDescription": "Every live Underdog Fantasy and Sleeper Picks player prop: line, higher and lower payout multipliers and hit rates for NFL, NBA, MLB, NHL and more.",
+  "seoTitle": "Underdog & Sleeper Player Props: Lines & Payouts"
+ },
+ "kalshi-weather-markets": {
+  "seoDescription": "Every open Kalshi temperature, rain and snow market with bid, ask and implied odds next to an ECMWF and GFS ensemble forecast probability, for edge.",
+  "seoTitle": "Kalshi Weather Markets vs Forecast Probability"
+ },
+ "yahoo-finance-scraper": {
+  "seoDescription": "Yahoo Finance data for any stock, ETF, index or crypto: price, valuation, margins, debt, analyst targets and ratings, earnings dates and top movers.",
+  "seoTitle": "Yahoo Finance Scraper: Stock Quotes & Fundamentals"
+ },
+ "stocktwits-scraper": {
+  "seoDescription": "Stocktwits messages for any ticker or user with the Bullish or Bearish tag and likes, daily bullish percent history and trending tickers.",
+  "seoTitle": "Stocktwits Scraper: Sentiment & Trending Tickers"
+ },
+ "company-email-finder": {
+  "seoDescription": "Find a company's people and emails from its own website: names and titles from team pages, published emails, the email pattern and a guessed email each.",
+  "seoTitle": "Company Email Finder: Staff Emails & Pattern"
  }
 }
