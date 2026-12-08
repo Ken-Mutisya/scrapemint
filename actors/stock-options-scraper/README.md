@@ -2,6 +2,8 @@
 
 Keyless **US stock and index option chains** from **Cboe**. No API key, no account, no broker login. Three modes:
 
+> **Price cut, Dec 10 2026:** option rows now cost $0.002, down from $0.004 (50% less). Same data.
+
 - **Unusual activity** — contracts where today's volume dwarfs the open interest that existed going in. This is the scan options traders run every morning to see where new positioning is being built.
 - **Chain** — the option chain filtered to what you actually want: expiry, a strike window around spot, minimum volume and open interest, calls or puts. Every row carries implied volatility, delta, gamma, theta, vega, rho, bid/ask, and Cboe's theoretical price.
 - **Summary** — one row per symbol: put/call ratios on both volume and open interest, totals, the most active contract, and 30 day implied volatility.
@@ -54,7 +56,7 @@ This is a live snapshot feed. Schedule it to build your own history.
 
 ## Pricing
 
-Pay per event: **$0.004 per row**, charged from the first row.
+Pay per event: **$0.002 per row** since Dec 10 2026 (was $0.004), charged from the first row.
 
 Data source: Cboe delayed quotes (`cdn.cboe.com`).
 

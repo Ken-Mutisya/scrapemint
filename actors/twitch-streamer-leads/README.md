@@ -2,6 +2,8 @@
 
 Build streamer outreach lists straight from Twitch's public data. Give it games or categories (live streamers), free-text searches (any channel), or specific logins, filter by follower band, and get one JSON row per streamer: follower count, the business email extracted from their bio, social links (YouTube, Instagram, X, TikTok, Discord), partner and affiliate status, language, live viewers, and when they last streamed. Keyless public endpoint, no login, no browser.
 
+> **Price cut, Dec 10 2026:** streamers with a business email now cost $0.01 (was $0.015), other streamers $0.003 (was $0.005).
+
 Built for influencer marketing agencies, game studios planning launch campaigns, esports orgs scouting talent, sponsors hunting micro influencers, and anyone selling tools or services to streamers.
 
 ## What you get
@@ -68,7 +70,7 @@ One row per streamer, with:
 
 ## Pricing
 
-Pay per streamer row: a higher rate for rows with a business email in the bio, a lower rate for the rest. Turn on `requireEmail` to pay mostly the contact rate for a pure outreach list. Searches that match nothing cost nothing, and the first 2 rows of every run are free.
+Pay per streamer row: **$0.01** for a streamer with a business email in the bio, **$0.003** for the rest (since Dec 10 2026; was $0.015 and $0.005). Turn on `requireEmail` to pay mostly the contact rate for a pure outreach list. Searches that match nothing cost nothing, and the first 2 rows of every run are free.
 
 ## Notes
 

@@ -31,7 +31,7 @@
 //
 // Pay per event
 // -------------
-//   option_row ($0.004) charged per row pushed. First 2 rows per run free.
+//   option_row ($0.002 since 2026-12-10) charged per row pushed, from the first row.
 
 import { Actor, log } from 'apify';
 import { cboeFetch } from './cboe-fetch.js';

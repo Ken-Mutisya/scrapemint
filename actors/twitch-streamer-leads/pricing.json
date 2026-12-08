@@ -1,5 +1,5 @@
 {
-    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin.",
+    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin. | 2026-12-09 price CUT (user-approved): competitors charge $0.002-0.005 per channel (none with emails) and users were slipping. Decrease, so no 14-day notice needed.",
     "_endpoint": "PUT https://api.apify.com/v2/acts/scrapemint~twitch-streamer-leads?token=CLI_TOKEN",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
@@ -7,14 +7,14 @@
             "streamer_contact_row": {
                 "eventTitle": "Streamer lead with business email",
                 "eventDescription": "One streamer whose bio contains a business email, with followers, social links, partner status, language, and last stream. First 2 rows per run are free.",
-                "eventPriceUsd": 0.015
+                "eventPriceUsd": 0.01
             },
             "streamer_row": {
                 "eventTitle": "Streamer row",
                 "eventDescription": "One streamer with followers, bio, social links, partner status, language, and last stream, without an email in the bio. First 2 rows per run are free.",
-                "eventPriceUsd": 0.005
+                "eventPriceUsd": 0.003
             }
         }
     },
-    "startedAt": "2026-07-23T00:00:00.000Z"
+    "startedAt": "2026-12-10T00:00:00.000Z"
 }

@@ -2,6 +2,8 @@
 
 Bulk pull Polymarket prediction markets at scale. Filter by category, keyword, tag, or fetch direct slugs and condition IDs. Each row ships with the full market metadata: question, outcomes, current YES and NO prices, 24h and lifetime volume, on book liquidity, end date, plus optional CLOB order book depth, recent trades, and a YES price history time series. JSON, CSV, or Excel. No third party API key. Pay per row.
 
+> **Price cut, Dec 10 2026:** market rows now cost $0.002, down from $0.005 (60% less). Order book, trades, price history and top holders still cost nothing extra.
+
 > **New, Dec 4 2026: smart money per market.** Turn on `includeTopHolders` and each market lists its biggest holders on every side, flags which of them are among Polymarket's **500 most profitable traders this month**, and names the side those traders back with real money (`smartMoneySide`). No extra charge.
 
 **Built for** quant teams modeling event probabilities, hedge funds piping prediction signals into trading models, sports analytics shops correlating Polymarket prices with sportsbook lines, political research desks tracking election odds, crypto traders watching token launch markets, content teams powering odds widgets, and AI builders training event probability models on a clean cross market dataset.
@@ -192,14 +194,14 @@ Each row gets the largest holders of every outcome, matched by wallet against Po
 
 ## Pricing
 
-**$0.005 per market row**, no subscription. The first 2 rows of every run are free so you can verify the schema. After that you pay per market row delivered, whatever enrichment is attached (order book, trades, price history and top holders cost nothing extra).
+**$0.002 per market row** since Dec 10 2026 (was $0.005), no subscription. The first 2 rows of every run are free so you can verify the schema. After that you pay per market row delivered, whatever enrichment is attached (order book, trades, price history and top holders cost nothing extra).
 
 | Run shape | Free rows | Paid rows | Cost |
 |---|---|---|---|
 | 2 row dry run | 2 | 0 | $0.00 |
-| 100 row research pull | 2 | 98 | $0.49 |
-| 500 row category sweep | 2 | 498 | $2.49 |
-| 2000 row dataset build | 2 | 1998 | $9.99 |
+| 100 row research pull | 2 | 98 | $0.20 |
+| 500 row category sweep | 2 | 498 | $1.00 |
+| 2000 row dataset build | 2 | 1998 | $4.00 |
 
 Apify platform usage (proxy + compute) is billed separately and charged at cost.
 

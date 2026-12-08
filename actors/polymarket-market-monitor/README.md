@@ -2,6 +2,8 @@
 
 Track Polymarket prediction markets by category, keyword, volume, liquidity and price move. One row per market (or per event) with the question, every outcome and its price, best bid and ask, spread, 24h / 1-week / 1-month volume, liquidity, 1-week and 1-month price change and end date. Run it on a schedule and it returns **only markets it has not returned before**, so it works as a new-markets feed.
 
+> **Price cut, Dec 10 2026:** market rows now cost $0.005, down from $0.012 (58% less). Scheduled runs that find nothing new stay free.
+
 > **New, Dec 4 2026: smart money per market.** Turn on `includeTopHolders` and each market lists its biggest holders on every side, flags which of them are among Polymarket's **500 most profitable traders this month**, and names the side those traders back with real money (`smartMoneySide`). No extra charge.
 
 Uses Polymarket's public Gamma and Data APIs: no key, no login, no browser.
@@ -55,7 +57,7 @@ With `includeTopHolders` on, the run reads Polymarket's monthly profit leaderboa
 
 ## Pricing
 
-**$0.012 per market row returned.** A scheduled run that finds nothing new returns no rows and costs nothing. Top holders add no charge. Apify platform usage is billed separately at cost.
+**$0.005 per market row returned** since Dec 10 2026 (was $0.012). A scheduled run that finds nothing new returns no rows and costs nothing. Top holders add no charge. Apify platform usage is billed separately at cost.
 
 ## FAQ
 

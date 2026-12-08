@@ -1,5 +1,5 @@
 {
-    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. Per playbook: PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin. | 2026-09-14 poller pass: these actors are monitors and feeds whose buyers re-run on a schedule, so the per-run free allowance reset on every poll and most polls billed nothing (sports-odds-scraper charged on 14% of its rows while serving 32 paying users). Allowance cut to 0; a run that returns no rows is still free. Price unchanged. Effective 10-01, the mandatory 14-day notice from 09-14. Code change (FREE_TIER_* -> 0) must NOT ship before 10-01: see automation/OCT-1-RUNBOOK.md. | 2026-12-04: same price; description corrected (it claimed change-vs-prior-run and outlier flags the code never had) and covers includeTopHolders.",
+    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. Per playbook: PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin. | 2026-09-14 poller pass: these actors are monitors and feeds whose buyers re-run on a schedule, so the per-run free allowance reset on every poll and most polls billed nothing (sports-odds-scraper charged on 14% of its rows while serving 32 paying users). Allowance cut to 0; a run that returns no rows is still free. Price unchanged. Effective 10-01, the mandatory 14-day notice from 09-14. Code change (FREE_TIER_* -> 0) must NOT ship before 10-01: see automation/OCT-1-RUNBOOK.md. | 2026-12-04: same price; description corrected (it claimed change-vs-prior-run and outlier flags the code never had) and covers includeTopHolders. | 2026-12-09 price CUT (user-approved): competitors charge $0.0015 per market and users were slipping. Decrease, so no 14-day notice needed.",
     "_endpoint": "PUT https://api.apify.com/v2/acts/scrapemint~polymarket-market-monitor?token=APIFY_TOKEN",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
@@ -7,10 +7,9 @@
             "market_signal": {
                 "eventTitle": "Polymarket market signal",
                 "eventDescription": "One Polymarket market (or event) with outcomes and prices, bid/ask, 24h/1w/1m volume, liquidity, 1-week and 1-month price change and end date; optional top holders and smart-money flags at no extra cost. A run returning no rows is free.",
-                "eventPriceUsd": 0.012
+                "eventPriceUsd": 0.005
             }
         }
     },
-    "startedAt": "2026-12-05T00:00:00.000Z",
-    "_supersedes": "Supersedes the 2026-09-01 entry, which promised a per-run free allowance. Existing entries are immutable, so this is appended as a new entry with the 14-day lead."
+    "startedAt": "2026-12-10T00:00:00.000Z"
 }

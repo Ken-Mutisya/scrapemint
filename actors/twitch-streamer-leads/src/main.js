@@ -11,8 +11,8 @@
 //
 // Pay per event
 // -------------
-//   streamer_contact_row ($0.015) per streamer pushed WITH a business
-//   email found in the bio. streamer_row ($0.005) for all other rows.
+//   streamer_contact_row ($0.01) per streamer pushed WITH a business
+//   email found in the bio. streamer_row ($0.003) for all other rows.
 //   First 2 rows per run are free.
 
 import { Actor, log } from 'apify';
