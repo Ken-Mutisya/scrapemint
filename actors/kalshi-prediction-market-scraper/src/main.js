@@ -18,6 +18,8 @@
 // -------------
 //   market_row ($0.004) charged per market pushed. Not-found tickers and
 //   empty searches produce free note rows. First 2 rows per run are free.
+//   includeOrderbook / includePriceHistory add depth to traded markets at no
+//   extra charge (two extra requests per market).
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
@@ -46,6 +48,11 @@ const {
     onlyPriced = true,
     minVolume = 0,
     maxRows = 100,
+    includeOrderbook = false,
+    orderbookDepth = 10,
+    includePriceHistory = false,
+    priceHistoryInterval = 'day',
+    priceHistoryDays = 7,
 } = input;
 
 const asList = (v) => (Array.isArray(v) ? v : String(v || '').split(/[\n,]/))
@@ -143,6 +150,71 @@ function marketOk(m) {
     return true;
 }
 
+// ---------- optional depth: order book + price history (no extra charge) ----------
+// GET /markets/{ticker}/orderbook returns resting BIDS only, for each side, as
+// [price_dollars, size] ascending, so the best bid is the LAST entry. A YES ask
+// is the complement of the best NO bid (1 - no bid), which is how Kalshi's own
+// UI derives it. Candlesticks need the series ticker in the path.
+const obDepth = Math.max(1, Math.min(50, Number(orderbookDepth) || 10));
+const histInterval = String(priceHistoryInterval).toLowerCase() === 'hour' ? 60 : 1440;
+const histDays = Math.max(1, Math.min(histInterval === 60 ? 14 : 365, Number(priceHistoryDays) || 7));
+const r4 = (v) => (v == null ? null : Math.round(v * 10000) / 10000);
+
+async function fetchOrderbook(ticker) {
+    await sleep(REQUEST_GAP_MS);
+    const d = await getJson(`${API}/markets/${encodeURIComponent(ticker)}/orderbook?depth=${obDepth}`);
+    const ob = d?.orderbook_fp;
+    if (!ob) return null;
+    const side = (arr) => (Array.isArray(arr) ? arr : [])
+        .map(([p, q]) => ({ price: num(p), size: num(q) }))
+        .filter((l) => l.price != null)
+        .sort((a, b) => b.price - a.price);
+    const yesBids = side(ob.yes_dollars);
+    const noBids = side(ob.no_dollars);
+    const sum = (l) => Math.round(l.reduce((a, x) => a + (x.size || 0), 0) * 100) / 100;
+    return {
+        yesBids,
+        noBids,
+        bestYesBid: yesBids[0]?.price ?? null,
+        bestYesAsk: noBids[0] ? r4(1 - noBids[0].price) : null,
+        yesBidDepth: sum(yesBids),
+        noBidDepth: sum(noBids),
+    };
+}
+
+async function fetchHistory(seriesTicker, ticker) {
+    if (!seriesTicker) return null;
+    await sleep(REQUEST_GAP_MS);
+    const end = Math.floor(Date.now() / 1000);
+    const start = end - histDays * 86400;
+    const d = await getJson(`${API}/series/${encodeURIComponent(seriesTicker)}/markets/${encodeURIComponent(ticker)}/candlesticks?start_ts=${start}&end_ts=${end}&period_interval=${histInterval}`);
+    if (!Array.isArray(d?.candlesticks)) return null;
+    return d.candlesticks.map((c) => ({
+        time: new Date(c.end_period_ts * 1000).toISOString(),
+        open: num(c.price?.open_dollars),
+        high: num(c.price?.high_dollars),
+        low: num(c.price?.low_dollars),
+        close: num(c.price?.close_dollars),
+        yesBidClose: num(c.yes_bid?.close_dollars),
+        yesAskClose: num(c.yes_ask?.close_dollars),
+        volume: num(c.volume_fp),
+        openInterest: num(c.open_interest_fp),
+    }));
+}
+
+async function addDepth(row) {
+    const traded = (row.volume ?? 0) > 0 || (row.openInterest ?? 0) > 0;
+    if (includeOrderbook) row.orderbook = traded ? await fetchOrderbook(row.ticker) : null;
+    if (includePriceHistory) {
+        const h = traded ? await fetchHistory(row.seriesTicker, row.ticker) : null;
+        row.priceHistory = h;
+        // Change over the window, from the first candle that traded or quoted.
+        const pts = (h || []).map((c) => c.close ?? c.yesBidClose).filter((v) => v != null);
+        row.priceChangeOverHistory = pts.length >= 2 ? r4(pts[pts.length - 1] - pts[0]) : null;
+    }
+    return row;
+}
+
 let rowsPushed = 0;
 // pushData and charge are awaited so a fast exit cannot drop the write/charge.
 async function flushRow(row, chargeable = true) {
@@ -189,7 +261,9 @@ async function emitMarkets(markets, event) {
             const hay = `${ev.title} ${m.title || ''} ${m.yes_sub_title || ''}`.toLowerCase();
             if (!kws.some((k) => hay.includes(k))) continue;
         }
-        await flushRow({ ...toRow(m, ev), scrapedAt: new Date().toISOString() });
+        const row = toRow(m, ev);
+        if (includeOrderbook || includePriceHistory) await addDepth(row);
+        await flushRow({ ...row, scrapedAt: new Date().toISOString() });
         n += 1;
     }
     return n;

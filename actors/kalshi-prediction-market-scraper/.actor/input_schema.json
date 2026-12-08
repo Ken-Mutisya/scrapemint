@@ -55,6 +55,43 @@
             "default": 0,
             "minimum": 0
         },
+        "includeOrderbook": {
+            "title": "Add order book depth",
+            "type": "boolean",
+            "default": false,
+            "description": "For each traded market, attach the resting order book: YES and NO bids with size, best bid and ask, and total depth per side. No extra charge."
+        },
+        "orderbookDepth": {
+            "title": "Order book levels per side",
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many price levels to return on each side."
+        },
+        "includePriceHistory": {
+            "title": "Add price history",
+            "type": "boolean",
+            "default": false,
+            "description": "For each traded market, attach OHLC price candles with bid/ask, volume and open interest, plus the price change over the window. No extra charge."
+        },
+        "priceHistoryInterval": {
+            "title": "Price history interval",
+            "type": "string",
+            "editor": "select",
+            "enum": ["day", "hour"],
+            "enumTitles": ["Daily candles", "Hourly candles"],
+            "default": "day",
+            "description": "Daily candles (up to 365 days back) or hourly candles (up to 14 days back)."
+        },
+        "priceHistoryDays": {
+            "title": "Price history days",
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 365,
+            "description": "How many days of history to return."
+        },
         "maxRows": {
             "title": "Max market rows per run",
             "type": "integer",
