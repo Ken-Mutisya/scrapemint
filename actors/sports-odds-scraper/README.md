@@ -2,6 +2,8 @@
 
 Sports betting odds from **DraftKings, Pinnacle and Bovada** on a single line per game, with the best available price per outcome and arbitrage where the books disagree. Pregame odds for the major leagues in one clean, normalized schema. Pick your sports and get one row per upcoming game with **moneyline, point spread and total (over/under)**, in American, decimal, fractional or implied probability format, with team names and start time — from a keyless public feed, no login and no API key.
 
+> **New, Dec 10 2026: player props on every game.** Turn on `includePlayerProps` and each NFL, NBA, MLB, NHL and college game carries every open player prop: points, rebounds, passing yards, touchdowns, strikeouts, shots, with the main line, over and under prices, alternate lines, milestone ladders (10+ points) and anytime scorer odds. Still one row and $0.005 per game.
+>
 > **New, Dec 4 2026:** **UFC, every MMA promotion and boxing** now come with moneylines from **seven sportsbooks** (DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Unibet, BetWay), and every NFL, NBA, MLB, NHL, college and soccer game can carry **public betting splits** (% of bets vs % of money). Same $0.005 per row.
 >
 > **Price cut, Nov 28 2026:** game rows now cost $0.005, down from $0.012 (about 58% less).
@@ -17,6 +19,7 @@ Built for **odds trackers and alert bots, sports content sites, model builders a
 - Soccer moneylines include the **Draw** outcome
 - **books** with per-outcome price attribution: up to three books per game (DraftKings, Pinnacle, Bovada); up to seven for fights
 - **bettingSplits** (optional, `includeBettingSplits: true`, no extra charge): % of bets and % of money on each side of the moneyline, spread and total, plus the number of bets, from Action Network's public consensus
+- **playerProps** (optional, `includePlayerProps: true`, no extra charge): one entry per player per prop market from Bovada with `player`, `team`, `stat`, `line`, `over`, `under`, `altLines`, `type` (`over_under`, `threshold_ladder`, `player_to_do`) and every `selection` with its implied probability. Cap per game with `maxPropsPerGame` (default 150)
 - **Fights** (`ufc`, `mma`, `boxing`): one row per fight with fighter 1 as `home` and fighter 2 as `away`, plus `event`, `eventDate` and fighter links. Boxing rows also carry the start time
 - **dedupe** (off by default): when on, scheduled runs only emit games they have not seen before, so a cron run works as a new-games feed
 
@@ -58,6 +61,21 @@ Built for **odds trackers and alert bots, sports content sites, model builders a
 ```
 
 When the money share on a side is well above its bet share, fewer but bigger bets are on it: the usual "sharp money" read.
+
+## Example: player props on a game
+
+```json
+"playerProps": [
+  { "player": "Aaron Wiggins", "team": "ATL", "stat": "Total Points", "group": "Player Points",
+    "type": "over_under", "line": 14.5, "over": -115, "under": -115, "altLines": 7,
+    "selections": [ { "label": "Over", "line": 11.5, "price": -275, "impliedProbabilityPercent": 73.33 }, "..." ] },
+  { "player": "Kirk Cousins", "team": "MIN", "stat": "Total Passing Touchdowns",
+    "type": "over_under", "line": 1.5, "over": 120, "under": -160 }
+],
+"playerPropsCount": 579
+```
+
+`line`, `over` and `under` are the main line (the pair priced closest to even). Props usually appear 1-2 days before a game; until then `playerProps` is empty with a `playerPropsNote`.
 
 ## How to run it via API
 

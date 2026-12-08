@@ -194,6 +194,21 @@
             "default": false,
             "description": "Attach Action Network's public betting splits to each NFL, college football, NBA, WNBA, college basketball, MLB, NHL and soccer game: share of bets and share of money on each side of the moneyline, spread and total, plus the number of bets. No extra charge. Games without published splits get null."
         },
+        "includePlayerProps": {
+            "title": "Add player props (points, yards, strikeouts, goals...)",
+            "type": "boolean",
+            "default": false,
+            "description": "Attach every open player prop Bovada prices on the game: player, team, stat, line, over and under prices, threshold ladders (6+ strikeouts) and anytime scorer markets. Works for NFL, college football, NBA, WNBA, college basketball, MLB and NHL games that Bovada lists. No extra charge: still one row per game. Props usually appear 1-2 days before start.",
+            "editor": "checkbox"
+        },
+        "maxPropsPerGame": {
+            "title": "Max player props per game",
+            "type": "integer",
+            "default": 150,
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Cap on prop entries attached to each game when player props are on."
+        },
         "totalMaxEvents": {
             "title": "Total maximum events",
             "type": "integer",

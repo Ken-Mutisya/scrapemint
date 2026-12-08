@@ -36,6 +36,7 @@ import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
 import { fetchPinnacleLeague } from './pinnacle-book.js';
 import { fetchFights } from './fight-odds.js';
+import { fetchGameProps, bovadaLinkFromSources } from './player-props.js';
 
 // The actor addresses leagues by ESPN path; Pinnacle is keyed on the Bovada
 // style path, and the two disagree for college and soccer. Mapped explicitly
@@ -133,6 +134,8 @@ const {
     lookAheadHours = 0,
     dedupe = false,
     includeBettingSplits = false,
+    includePlayerProps = false,
+    maxPropsPerGame = 150,
 } = input;
 
 const sportList = (Array.isArray(sports) ? sports : String(sports || '').split(/[\n,;]+/))
@@ -643,6 +646,7 @@ filtered.sort((a, b) => sortTime(a) - sortTime(b));
 // Public betting splits (% of bets vs % of money) from Action Network,
 // attached to game rows at no extra charge when includeBettingSplits is on.
 const splitsIndex = includeBettingSplits ? await loadBettingSplits(filtered) : null;
+let propsFetched = 0;
 
 for (const ev of filtered) {
     if (pushedRows >= cap) break;
@@ -652,6 +656,27 @@ for (const ev of filtered) {
     const row = finalizeEvent(ev);
     if (row.markets.length === 0) continue;
     if (splitsIndex) row.bettingSplits = findSplits(splitsIndex, row);
+    // Player props from the game's Bovada event, no extra charge. Only games
+    // Bovada priced have a link; the rest get null with the reason.
+    if (includePlayerProps) {
+        const link = bovadaLinkFromSources(row.sources);
+        if (!link) {
+            row.playerProps = null;
+            row.playerPropsNote = 'no Bovada event for this game, so no props';
+        } else if (pastDeadline()) {
+            row.playerProps = null;
+            row.playerPropsNote = 'skipped: run near its timeout';
+        } else {
+            if (propsFetched > 0) await sleep(BOVADA_GAP_MS);
+            propsFetched += 1;
+            const cap = Math.min(Math.max(Number(maxPropsPerGame) || 150, 1), 1000);
+            const res = await fetchGameProps(link, getJson, { maxProps: cap });
+            row.playerProps = res.props;
+            row.playerPropsCount = res.total ?? res.props.length;
+            if (res.error) row.playerPropsNote = `props unavailable: ${res.error}`;
+            else if (!res.props.length) row.playerPropsNote = 'Bovada has not posted player props for this game yet (they usually appear 1-2 days before start)';
+        }
+    }
 
     if (computeBestPrice || computeArbitrage) attachEdges(row);
     if (computeArbitrage && minArbPct > 0) {
