@@ -25,6 +25,12 @@
                 "glossier.com"
             ]
         },
+        "includeContacts": {
+            "title": "Include contacts (emails, phones, socials)",
+            "type": "boolean",
+            "description": "Also return each site's emails, best email, phone numbers (from tel: links) and social profile links (LinkedIn, X, Facebook, Instagram, YouTube, TikTok, GitHub), read from the homepage plus up to 2 contact or about pages. No extra charge: still one tech row per site.",
+            "default": false
+        },
         "proxyConfiguration": {
             "title": "Proxy configuration",
             "type": "object",

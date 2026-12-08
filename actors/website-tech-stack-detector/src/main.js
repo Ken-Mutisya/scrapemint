@@ -15,10 +15,13 @@
 //   tech_row ($0.01) charged only when a site yields at least one detected
 //   technology. Unreachable or zero-detection sites are free.
 //   First 1 tech row per run is free so buyers can validate output.
+//   includeContacts (off by default) adds emails, phones and social links
+//   from the homepage plus up to 2 contact/about pages, at no extra charge.
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
 import { SIGNATURES } from './signatures.js';
+import { findContacts } from './contacts.js';
 
 const FREE_TIER_ROWS = 1;
 const HARD_CAP_SITES = 5000;
@@ -35,6 +38,7 @@ await installResume(Actor);
 const input = (await Actor.getInput()) ?? {};
 const {
     websites = [],
+    includeContacts = false,
     proxyConfiguration: proxyInput,
 } = input;
 
@@ -138,6 +142,15 @@ async function processSite(raw) {
     }
     let domain = null;
     try { domain = new URL(res.finalUrl).hostname.replace(/^www\./, ''); } catch {}
+    // Contacts ride along in the same tech_row price: no extra event.
+    let contacts = {};
+    if (includeContacts && res.html) {
+        try {
+            contacts = await findContacts(res.html, res.finalUrl, domain, fetchSite);
+        } catch (err) {
+            log.debug(`contacts failed for ${domain}: ${err?.message}`);
+        }
+    }
     return {
         website: raw,
         finalUrl: res.finalUrl,
@@ -149,6 +162,7 @@ async function processSite(raw) {
         ecommerce: byCategory.ecommerce?.[0] || null,
         byCategory: Object.keys(byCategory).length ? byCategory : null,
         technologies,
+        ...contacts,
     };
 }
 
