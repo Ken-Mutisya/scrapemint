@@ -1,5 +1,7 @@
 # YouTube Channel Intelligence Pro: Videos, Comments, Transcripts
 
+> **Price cut, Dec 12 2026:** videos now cost $0.004 each (was $0.025), and partial rows $0.002 (was $0.008). Same data, same output.
+
 Pull YouTube videos, channels, playlists, shorts, and live streams. Each row ships video metadata, channel intelligence, engagement metrics, transcripts in multiple languages, top comments with replies, chapters, most replayed heatmap, related videos, and music credits. 16 regions, 16 languages, no API quota. Pay per video.
 
 **Built for** content marketers tracking competitor performance, brand teams monitoring mentions across creators, AI researchers harvesting transcripts for training data, journalists investigating viral content, sponsorship platforms benchmarking creator audiences, social listening tools, and BI teams piping YouTube catalog data into a warehouse.

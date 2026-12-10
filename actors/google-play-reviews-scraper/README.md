@@ -1,5 +1,7 @@
 # Google Play Reviews Scraper
 
+> **Price cut, Dec 12 2026:** reviews now cost $0.0002 each (was $0.002), so 1,000 reviews are $0.20. Same data, same output.
+
 Pull Google Play app reviews at scale, for your own app or any competitor's. One clean row per review with the rating, full text, date, thumbs up count, the app version it was written on, and the developer reply if there is one. Sort by newest for monitoring or filter to 1 star rows to read the churn reasons. No login, no API key, no browser.
 
 ## What you get
@@ -50,7 +52,7 @@ Bug and churn mining, 1 star rows only:
 
 ## Pricing
 
-Pay per row. The first 2 rows of every run are free so you can validate output. 500 reviews cost $1.00; a full 200 review default run per app costs about 40 cents.
+Pay per row. The first 2 rows of every run are free so you can validate output. 500 reviews cost $0.10; a full 200 review default run per app costs about 4 cents.
 
 ## Notes
 

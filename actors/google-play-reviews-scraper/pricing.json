@@ -1,5 +1,5 @@
 {
-    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. Per playbook: PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds margin.",
+    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. Per playbook: PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds margin. | 2026-12-11 price CUT (user-approved, big-market pass): store scan showed this market's leaders charge 2-12x less per row and we had 0-4 users; new price is at the leader's level and above our measured cost per row on a 12-11 platform test. Decrease, so no 14-day notice needed.",
     "_endpoint": "PUT https://api.apify.com/v2/acts/scrapemint~google-play-reviews-scraper?token=APIFY_TOKEN",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
@@ -7,9 +7,9 @@
             "review_row": {
                 "eventTitle": "Review row",
                 "eventDescription": "One app review with rating, full text, date, thumbs up count, app version and developer reply. First 2 rows per run are free so you can validate output.",
-                "eventPriceUsd": 0.002
+                "eventPriceUsd": 0.0002
             }
         }
     },
-    "startedAt": "2026-07-25T00:00:00.000Z"
+    "startedAt": "2026-12-12T00:00:00.000Z"
 }

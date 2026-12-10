@@ -1,5 +1,5 @@
 {
-    "_note": "2026-09-15 partial-row pass: YouTube serves Apify exits a watch page with no player data, so every video was being dropped and the actor returned 0 rows on a SUCCEEDED run. It now degrades to the listing card. A card-only row is real data but not the row video_row describes, so it gets its own cheaper event rather than being billed as a full row or given away. Full-row price unchanged at $0.025. Effective 10-01, the 14-day notice from 09-15.",
+    "_note": "2026-09-15 partial-row pass: YouTube serves Apify exits a watch page with no player data, so every video was being dropped and the actor returned 0 rows on a SUCCEEDED run. It now degrades to the listing card. A card-only row is real data but not the row video_row describes, so it gets its own cheaper event rather than being billed as a full row or given away. Full-row price unchanged at $0.025. Effective 10-01, the 14-day notice from 09-15. | 2026-12-11 price CUT (user-approved, big-market pass): store scan showed this market's leaders charge 2-12x less per row and we had 0-4 users; new price is at the leader's level and above our measured cost per row on a 12-11 platform test. Decrease, so no 14-day notice needed.",
     "_endpoint": "PUT https://api.apify.com/v2/acts/scrapemint~youtube-scraper?token=APIFY_TOKEN",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
@@ -7,15 +7,15 @@
             "video_row": {
                 "eventTitle": "YouTube video row",
                 "eventDescription": "One YouTube video parsed from its watch page and returned with title, channel, channel subscribers, posted date, duration, views, likes, comment count, description, tags, and video URL. The first result per run is free so you can validate output.",
-                "eventPriceUsd": 0.025
+                "eventPriceUsd": 0.004
             },
             "video_row_partial": {
                 "eventTitle": "Video row from the listing card only",
                 "eventDescription": "One video returned from its listing card because the watch page served no player data. Carries title, channel, view count, duration, published date, description snippet and thumbnail; likes, comment count, full description, tags and transcript are null. Marked partial=\"card-only\" in the output so you can filter or discard it. Priced well below a full row because it is less data.",
-                "eventPriceUsd": 0.008
+                "eventPriceUsd": 0.002
             }
         }
     },
-    "startedAt": "2026-10-01T00:00:00.000Z",
+    "startedAt": "2026-12-12T00:00:00.000Z",
     "_supersedes": "Supersedes the 2026-09-01 entry, which had only video_row at $0.025. That price is unchanged."
 }

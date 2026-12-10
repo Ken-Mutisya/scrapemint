@@ -1,5 +1,7 @@
 # Google Ads Transparency Scraper (No Login)
 
+> **Price cut, Dec 12 2026:** ad creatives now cost $0.002 each (was $0.004). Same data, same output.
+
 See every Google ad any brand is running right now. This actor pulls ad creatives straight from the Google Ads Transparency Center: advertiser search by name, ad format, preview asset, first and last shown dates, and a per country filter. Covers ads served on Google Search, Display, YouTube, Shopping, and Maps.
 
 No login. No API key. No browser rendering. Just structured JSON rows, priced per ad.

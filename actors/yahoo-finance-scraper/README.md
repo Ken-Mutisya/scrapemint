@@ -1,5 +1,7 @@
 # Yahoo Finance Scraper: Quotes, Fundamentals & Movers
 
+> **Price cut, Dec 12 2026:** full quotes now cost $0.001 (was $0.004) and list rows $0.0005 (was $0.001). Same data, same output.
+
 Data from **Yahoo Finance** for any stock, ETF, index, crypto, currency or future, and Yahoo's market lists:
 
 - **Quotes:** price, change, volume, pre/post-market, 52-week range, moving averages and market cap
@@ -12,7 +14,7 @@ Data from **Yahoo Finance** for any stock, ETF, index, crypto, currency or futur
 - **Company profile:** sector, industry, employees, website, country and business description
 - **Market lists:** day gainers, losers, most active, trending, 52-week gainers and losers, top ETFs, crypto by market cap, gainers and losers, plus Yahoo's research screeners (undervalued growth, most shorted, aggressive small caps...)
 
-No Yahoo account, no API key, no proxy. $0.004 per full quote, $0.001 per list row, no start fee.
+No Yahoo account, no API key, no proxy. $0.001 per full quote, $0.0005 per list row, no start fee.
 
 ## What you get
 
@@ -83,8 +85,8 @@ A Yahoo screener:
 
 ## Pricing
 
-- **$0.004** per full quote
-- **$0.001** per list or screener row
+- **$0.001** per full quote
+- **$0.0005** per list or screener row
 - No start fee. Unknown symbols and empty runs are free.
 
 ## Notes

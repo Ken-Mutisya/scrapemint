@@ -1,12 +1,14 @@
 # Amazon Product Scraper: Search, Best Sellers & ASINs
 
+> **Price cut, Dec 12 2026:** products now cost $0.001 from a search or list (was $0.002) and $0.002 with the full product page (was $0.004). Same data, same output.
+
 Products from **Amazon.com** and **Amazon.ca** as clean rows, from any **keyword search** (with sort and price filters), any **Best Sellers, New Releases, Movers & Shakers or Most Wished For** list, or a list of **ASINs**: price, list price, rating, review count, **"bought in past month"**, Best Seller and Amazon's Choice badges, sponsored and Prime flags, coupon, image and URL.
 
 Turn on **Full product page** for brand, bullet points, the full **specs and details table**, **Best Sellers Rank** in every category, breadcrumb categories, availability, **seller and ships-from**, all images, variations and description.
 
 Amazon shows about 7 pages per search; bigger searches are **split by price range automatically**.
 
-No Amazon account, no API key, no proxy. $0.002 per product, no start fee.
+No Amazon account, no API key, no proxy. $0.001 per product, no start fee.
 
 ## What you get per product
 
@@ -96,8 +98,8 @@ Specific products by ASIN on Amazon.ca:
 
 ## Pricing
 
-- **$0.002** per product from a search or list
-- **$0.004** per product with the full product page (instead of $0.002, not on top). ASINs and product URLs are always read from the product page.
+- **$0.001** per product from a search or list
+- **$0.002** per product with the full product page (instead of $0.001, not on top). ASINs and product URLs are always read from the product page.
 - No start fee. A search with no results is free.
 
 ## Notes

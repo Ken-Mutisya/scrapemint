@@ -1,5 +1,7 @@
 # Google Maps Scraper: Places, Reviews, and Contact Data to JSON
 
+> **Price cut, Dec 12 2026:** places now cost $0.004 each (was $0.05). Same data, same output.
+
 Pull Google Maps by search query or direct place URL. Every row has business name, address, phone, website, rating, review count, category, price range, opening hours, reviews, and reviewer details. Optional website enrichment pulls email addresses and person names with job titles. Pay per place.
 
 **Ranks for:** Google Maps scraper, Google Maps API alternative, Maps business intelligence, Maps lead generation, Maps review scraper, Google Places scraper, scrape Google Maps, Google Maps to CSV.

@@ -1,5 +1,7 @@
 # Website Contact Scraper: Emails, Phones & Social Profiles
 
+> **Price cut, Dec 12 2026:** each website's contacts now cost $0.002 (was $0.01). Same data, same output.
+
 Turn a list of websites into contact data. Give this Actor domains or URLs and it fetches each site's homepage plus its contact, about, and support pages, then returns one clean row per site with every email address, phone number, and social profile link it finds. No login, no API key, no browser.
 
 Built for sales teams, marketers, and agencies who already have a list of target companies and need a way to reach them. Feed it the output of a lead source (a directory scrape, a CSV of domains, another Actor) and get back inboxes and profiles you can act on.

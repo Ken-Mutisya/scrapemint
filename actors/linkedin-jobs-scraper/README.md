@@ -1,5 +1,7 @@
 # LinkedIn Hiring Tracker & Salary Intelligence
 
+> **Price cut, Dec 12 2026:** jobs now cost $0.0025 each (was $0.008). Same data, same output.
+
 Track LinkedIn hiring in real time. Every job row ships with a parsed salary range, a tech stack array, a seniority tier, a remote type, and minimum years of experience. No LinkedIn account or cookie needed. Clean JSON. Pay only for what you keep.
 
 Built for compensation researchers, recruiters, M&A scouts, business intelligence teams, and job aggregators who need structured LinkedIn hiring data without the Talent API or Sales Navigator seat cost.

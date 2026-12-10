@@ -1,5 +1,7 @@
 # Telegram Channel Scraper (No Login)
 
+> **Price cut, Dec 12 2026:** messages now cost $0.001 each (was $0.002). Same data, same output.
+
 Export the message history of any public Telegram channel as clean JSON. No API key, no bot token, no phone number, no login. Give it channel usernames or t.me links and it returns one row per message plus a free channel info row with the subscriber count.
 
 ## What you get
