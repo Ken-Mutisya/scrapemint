@@ -209,7 +209,10 @@ async function addDepth(row) {
         const h = traded ? await fetchHistory(row.seriesTicker, row.ticker) : null;
         row.priceHistory = h;
         // Change over the window, from the first candle that traded or quoted.
-        const pts = (h || []).map((c) => c.close ?? c.yesBidClose).filter((v) => v != null);
+        // Quiet candles have no trade close, so use the bid/ask midpoint there
+        // rather than the bid alone (which would fake a drop vs traded closes).
+        const mid = (c) => (c.yesBidClose != null && c.yesAskClose != null ? (c.yesBidClose + c.yesAskClose) / 2 : null);
+        const pts = (h || []).map((c) => c.close ?? mid(c)).filter((v) => v != null);
         row.priceChangeOverHistory = pts.length >= 2 ? r4(pts[pts.length - 1] - pts[0]) : null;
     }
     return row;

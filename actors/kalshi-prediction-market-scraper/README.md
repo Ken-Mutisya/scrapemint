@@ -2,6 +2,8 @@
 
 Live market data from Kalshi, the CFTC-regulated US event contract exchange. Every market is a real-money yes/no question - who wins the game, where the Fed sets rates, how hot the summer gets - and the price is the crowd's probability. This actor reads those markets through Kalshi's public API and gives you clean rows.
 
+> **New, Dec 10 2026:** turn on `includeOrderbook` for full order book depth and `includePriceHistory` for daily or hourly price candles on every traded market. No extra charge.
+>
 > **Price cut, Nov 28 2026:** traded markets now cost $0.003 (was $0.01) and untraded markets $0.001 (was $0.004).
 
 ## What you get
@@ -18,6 +20,8 @@ One row per market:
 | `openTime`, `closeTime`, `status`, `result` | Lifecycle |
 | `rules` | Exact resolution criteria |
 | `ticker`, `eventTicker`, `seriesTicker`, `category` | Identifiers for joins |
+| `orderbook` | With `includeOrderbook`: `yesBids` and `noBids` (price, size, best first), `bestYesBid`, `bestYesAsk`, and total depth per side |
+| `priceHistory`, `priceChangeOverHistory` | With `includePriceHistory`: OHLC candles with bid/ask close, volume and open interest, plus the price change over the window |
 
 ## Three ways to query
 
@@ -47,6 +51,21 @@ Since Nov 28 2026: **$0.003 per traded market** (`liquid_market_row`, any volume
     "maxRows": 100
 }
 ```
+
+Order book and a week of daily candles for the Fed series:
+
+```json
+{
+    "seriesTickers": ["KXFED"],
+    "includeOrderbook": true,
+    "orderbookDepth": 10,
+    "includePriceHistory": true,
+    "priceHistoryInterval": "day",
+    "priceHistoryDays": 7
+}
+```
+
+Depth and history are fetched only for markets with volume or open interest. Hourly candles go back up to 14 days, daily up to 365. On a YES/NO book, the YES ask is 1 minus the best NO bid, which is how Kalshi shows it.
 
 ## Notes
 
