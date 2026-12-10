@@ -6,6 +6,8 @@ About 1,500-2,000 new Shopify stores appear in each day's list. Filter them by c
 
 No login, no API key, no browser, no proxy.
 
+> **New, Dec 10 2026:** much better WooCommerce leads. Add `woocommerce` to `platforms` and each store now comes with its product count, currency, sample prices and average discount from WooCommerce's own store data. Parked domains are skipped, so a run checks 5x more sites in the same time, and fake shops (brand-new domains with thousands of discounted products and no contact) are flagged and left out for free.
+
 ## Who uses it
 
 - **Shopify agencies and freelancers**: theme setup, store design, CRO and ads for owners who are still building
@@ -40,9 +42,29 @@ Emails come from the homepage, the store's contact-information policy page (wher
 - `minProducts`: skip stores with fewer published products.
 - `onlyLaunched`: skip stores still on the password page.
 - `requireEmail`: only stores with an email.
-- `platforms`: `shopify` (default). Add `woocommerce` or `bigcommerce` to also fingerprint up to `maxSitesToFingerprint` other new sites per run.
+- `platforms`: `shopify` (default). Add `woocommerce` or `bigcommerce` to also check up to `maxSitesToFingerprint` other new sites per run (default 8,000, about 5-8 minutes).
+- `includeLikelyFake`: keep rows flagged as likely fake shops. Off by default; skipped rows are not charged.
 - `maxStores`: default 100.
 - `dedupe`: skip stores returned in earlier runs.
+
+## WooCommerce stores
+
+About 1 in 200 live new domains is a WooCommerce store, so a default run finds roughly 15-30 WooCommerce stores per day of domains. Every hit is confirmed through the store's public WooCommerce Store API, so WordPress blogs that merely load the plugin are not returned. WooCommerce rows add:
+
+- `productsCount` and `currency` from the store itself
+- `samplePriceMin`, `samplePriceMax`, `sampleProducts`
+- `medianDiscountPct`: median sale discount across the sample products
+
+Every row (any platform) also carries `riskFlags` (`huge_catalog_on_new_domain`, `deep_discounts`, `no_contact_details`) and `likelyFakeShop`. A domain registered yesterday that already lists 30,000 products at 60% off with no email or phone is almost always a fake shop; in our December test about a third of new WooCommerce stores looked like that. They are skipped unless you set `includeLikelyFake`.
+
+```json
+{
+  "platforms": ["woocommerce"],
+  "daysBack": 1,
+  "requireEmail": true,
+  "maxStores": 50
+}
+```
 
 ## Example input
 

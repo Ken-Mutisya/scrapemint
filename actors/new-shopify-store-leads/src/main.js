@@ -18,6 +18,18 @@
 //    the email provider.
 // 4. Optional: WooCommerce and BigCommerce stores from the same list by
 //    fingerprinting the homepage of a capped number of other live domains.
+//    Domains on parking and site-builder IPs are skipped first. About 0.3% of
+//    a day's new domains are WooCommerce (~200/day, probe 2026-12-10). Woo hits
+//    are confirmed through the public Store API (/wp-json/wc/store/v1), which
+//    also gives product count, currency and sample prices; WordPress sites
+//    that only load the plugin are dropped.
+// Fake shops: a domain registered yesterday with thousands of products, deep
+// discounts and no contact is the classic fake-shop pattern (12-10 probe: 3 of
+// 7 Woo stores). These get riskFlags and are left out unless asked for.
+// GOTCHA: Node's fetch resolves hosts through dns.lookup on the libuv thread
+// pool (4 threads by default). With 100+ parallel fetches to new domains most
+// requests time out waiting for a lookup thread, so UV_THREADPOOL_SIZE is set
+// in the Dockerfile (a probe went from 16 to 909 pages loaded).
 // Streaming: DNS runs in chunks and stops once enough stores matched, so a
 // 50-store run does not resolve all 70,000 domains. No proxy, no browser,
 // no key.
@@ -39,6 +51,13 @@ const DNS_CHUNK = 3000;
 const DNS_CONCURRENCY = 150;
 const ENRICH_CONCURRENCY = 6;
 const FETCH_TIMEOUT_MS = 12000;
+const FP_TIMEOUT_MS = 8000;
+// CPU-bound: at 1 GB (1/4 vCPU) 120 parallel TLS fetches starve and most hit the
+// 8 s timeout (10 Woo stores per 8,000 sites vs 24 per 4,000 at 4 GB, 12-10).
+const MEM_MB = Number(process.env.ACTOR_MEMORY_MBYTES) || 4096;
+const FP_CONCURRENCY = Math.max(20, Math.min(120, Math.round((MEM_MB / 1024) * 30)));
+// Parking pages, registrar holding pages and site builders: never a Woo/BC store.
+const PARKED_IP = /^(13\.248\.169\.48|76\.223\.54\.146|15\.197\.148\.33|3\.33\.130\.190|64\.190\.63\.|185\.53\.17[89]\.|198\.185\.159\.|198\.49\.23\.|185\.230\.63\.|23\.227\.3[89]\.)/;
 const HTML_CAP = 600000;
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const timeoutAtMs = process.env.ACTOR_TIMEOUT_AT ? Date.parse(process.env.ACTOR_TIMEOUT_AT) : null;
@@ -59,7 +78,8 @@ const {
     onlyLaunched = false,
     requireEmail = false,
     maxStores = 100,
-    maxSitesToFingerprint = 1500,
+    maxSitesToFingerprint = 8000,
+    includeLikelyFake = false,
     dedupe = false,
 } = input;
 
@@ -199,13 +219,13 @@ async function mxProvider(domain) {
 }
 
 // ---------- HTTP + extraction ----------
-async function fetchText(url, accept = 'text/html,application/xhtml+xml') {
+async function fetchText(url, accept = 'text/html,application/xhtml+xml', timeoutMs = FETCH_TIMEOUT_MS) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
         const res = await fetch(url, { signal: controller.signal, redirect: 'follow', headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'en-US,en;q=0.9' } });
         const text = (await res.text()).slice(0, HTML_CAP);
-        return { status: res.status, ok: res.ok, finalUrl: res.url || url, text };
+        return { status: res.status, ok: res.ok, finalUrl: res.url || url, text, headers: res.headers };
     } catch {
         return { status: 0, ok: false, finalUrl: url, text: '' };
     } finally {
@@ -306,6 +326,7 @@ async function enrichShopify(domain) {
         shopPayInstallments: m?.offers_shop_pay_installments ?? null,
         myshopifyDomain: m?.myshopify_domain || null,
         shopifyShopId: m?.id ?? null,
+        medianDiscountPct: null, samplePriceMin: null, samplePriceMax: null, sampleProducts: null,
         launched: !passwordProtected,
         homepageTitle: titleOf(home.text),
         found,
@@ -317,16 +338,49 @@ const FINGERPRINTS = {
     bigcommerce: [/cdn11\.bigcommerce\.com/i, /bigcommerce\.com\/s-/i],
 };
 
+// Woo Store API: public, no key. X-WP-Total = published products. Prices are in
+// minor units. Discount = 1 - price / regular_price over the sample products.
+async function wooStore(domain) {
+    const r = await fetchText(`https://${domain}/wp-json/wc/store/v1/products?per_page=10`, 'application/json', FP_TIMEOUT_MS);
+    if (!r.ok) return null;
+    let items;
+    try { items = JSON.parse(r.text); } catch { return null; }
+    if (!Array.isArray(items)) return null;
+    const total = Number(r.headers?.get('x-wp-total'));
+    const p0 = items[0]?.prices;
+    const discounts = items.map((it) => {
+        const price = Number(it?.prices?.price);
+        const reg = Number(it?.prices?.regular_price);
+        return reg > 0 && price >= 0 && price < reg ? 1 - price / reg : 0;
+    }).sort((a, b) => a - b);
+    const median = discounts.length ? discounts[Math.floor(discounts.length / 2)] : null;
+    const unit = Number(p0?.currency_minor_unit ?? 2);
+    const toMoney = (v) => (v == null || v === '' ? null : Number(v) / 10 ** unit);
+    const prices = items.map((it) => toMoney(it?.prices?.price)).filter((v) => v != null && v > 0);
+    return {
+        productsCount: Number.isFinite(total) ? total : items.length,
+        currency: p0?.currency_code || null,
+        medianDiscountPct: median != null ? Math.round(median * 100) : null,
+        samplePriceMin: prices.length ? Math.min(...prices) : null,
+        samplePriceMax: prices.length ? Math.max(...prices) : null,
+        sampleProducts: items.slice(0, 3).map((it) => decodeEntities(it?.name || '')).filter(Boolean),
+    };
+}
+
 async function fingerprint(domain) {
-    const home = await fetchText(`https://${domain}/`);
+    const home = await fetchText(`https://${domain}/`, 'text/html,application/xhtml+xml', FP_TIMEOUT_MS);
     if (!home.ok || !home.text) return null;
     const platform = wantOther.find((p) => FINGERPRINTS[p].some((re) => re.test(home.text)));
     if (!platform) return null;
     const found = { emails: new Set(), phones: new Set(), socials: {} };
     extractContacts(home.text, found);
     let wp = null;
+    let woo = null;
     if (platform === 'woocommerce') {
-        const r = await fetchText(`https://${domain}/wp-json/`, 'application/json');
+        // No Store API = a WordPress site that loads the plugin but sells nothing.
+        woo = await wooStore(domain);
+        if (!woo) { stats.wooNotStore += 1; return null; }
+        const r = await fetchText(`https://${domain}/wp-json/`, 'application/json', FP_TIMEOUT_MS);
         try { wp = r.ok ? JSON.parse(r.text) : null; } catch { wp = null; }
     }
     if (!found.emails.size) {
@@ -345,8 +399,13 @@ async function fingerprint(domain) {
         storeName: (wp?.name && decodeEntities(wp.name)) || meta(home.text, 'og:site_name') || titleOf(home.text),
         description: (wp?.description && decodeEntities(wp.description)) || meta(home.text, 'description') || meta(home.text, 'og:description'),
         city: null, region: null, country: null,
-        currency: home.text.match(/"currency"\s*:\s*"([A-Z]{3})"/)?.[1] || null,
-        productsCount: null, collectionsCount: null, shipsToCountries: null, shipsToCountriesCount: null,
+        currency: woo?.currency || home.text.match(/"currency"\s*:\s*"([A-Z]{3})"/)?.[1] || null,
+        productsCount: woo?.productsCount ?? null,
+        medianDiscountPct: woo?.medianDiscountPct ?? null,
+        samplePriceMin: woo?.samplePriceMin ?? null,
+        samplePriceMax: woo?.samplePriceMax ?? null,
+        sampleProducts: woo?.sampleProducts?.length ? woo.sampleProducts : null,
+        collectionsCount: null, shipsToCountries: null, shipsToCountriesCount: null,
         shopPayInstallments: null, myshopifyDomain: null, shopifyShopId: null,
         launched: true,
         homepageTitle: titleOf(home.text),
@@ -356,7 +415,20 @@ async function fingerprint(domain) {
 
 // ---------- push ----------
 let rowsPushed = 0;
-const stats = { listDomains: candidates.length, resolved: 0, shopifyDetected: 0, fingerprinted: 0, otherDetected: 0, filteredOut: 0, unreachable: 0, rows: 0, withEmail: 0 };
+const stats = { listDomains: candidates.length, resolved: 0, shopifyDetected: 0, parkedSkipped: 0, fingerprinted: 0, otherDetected: 0, wooNotStore: 0, likelyFakeSkipped: 0, filteredOut: 0, unreachable: 0, rows: 0, withEmail: 0 };
+
+// Fake-shop signals. A brand-new domain cannot honestly carry 1,000+ products
+// with no way to contact anyone; deep discounts with no contact is the other
+// common pattern (copied brand catalogs at 40-85% off).
+function riskFlagsOf(s) {
+    const noContact = !s.found.emails.size && !s.found.phones.size;
+    const flags = [];
+    if (s.productsCount != null && s.productsCount >= 1000) flags.push('huge_catalog_on_new_domain');
+    if (s.medianDiscountPct != null && s.medianDiscountPct >= 35) flags.push('deep_discounts');
+    if (noContact) flags.push('no_contact_details');
+    const likelyFake = noContact && flags.length >= 2;
+    return { riskFlags: flags.length ? flags : null, likelyFakeShop: likelyFake };
+}
 
 function passesFilters(s) {
     if (countryList.length && !(s.country && countryList.includes(s.country.toLowerCase()))) return false;
@@ -371,12 +443,19 @@ async function emit(domain, s) {
     if (!passesFilters(s)) { stats.filteredOut += 1; return; }
     const emails = [...s.found.emails].slice(0, 10);
     if (requireEmail && !emails.length) { stats.filteredOut += 1; return; }
+    const risk = riskFlagsOf(s);
+    if (risk.likelyFakeShop && !includeLikelyFake) { stats.likelyFakeSkipped += 1; return; }
+    // Reserve the slot before any await: fingerprint workers emit in parallel.
+    if (rowsPushed >= cap) return;
+    rowsPushed += 1;
+    const rowIndex = rowsPushed;
     const mx = await mxProvider(domain);
     const { found, ...rest } = s;
     const row = {
         domain,
         url: `https://${domain}`,
         ...rest,
+        ...risk,
         email: bestEmail(found.emails, domain),
         emails,
         phones: [...found.phones].slice(0, 5),
@@ -387,11 +466,10 @@ async function emit(domain, s) {
         scrapedAt: new Date().toISOString(),
     };
     await Actor.pushData(row);
-    rowsPushed += 1;
     stats.rows += 1;
     seen.add(domain);
     if (emails.length) stats.withEmail += 1;
-    if (rowsPushed > FREE_TIER_ROWS) {
+    if (rowIndex > FREE_TIER_ROWS) {
         const ev = emails.length ? 'store_lead_with_email' : 'store_lead';
         try { await Actor.charge({ eventName: ev }); } catch (err) { log.warning(`charge failed: ${err?.message} (${PRICES[ev]})`); }
     }
@@ -409,6 +487,35 @@ async function enrichAll(list, fn, countMisses = false, conc = ENRICH_CONCURRENC
     }
 }
 
+// Worker pool (not fixed batches): one slow dead site must not stall the rest.
+// Hard cap per site: on Node 20 some fetches to half-configured new domains
+// never settle despite the AbortController (a run sat idle for 10 min on
+// 2026-12-10), so each site check races a timer and is dropped when it loses.
+const SITE_CAP_MS = 30000;
+function withCap(p) {
+    let t;
+    return Promise.race([p, new Promise((r) => { t = setTimeout(() => r(null), SITE_CAP_MS); })]).finally(() => clearTimeout(t));
+}
+
+async function fingerprintPool(list) {
+    const q = [...list];
+    let found = 0;
+    let done = 0;
+    const ticker = setInterval(() => log.info(`Fingerprinting: ${done}/${list.length} sites checked, ${found} store(s) found, ${rowsPushed} row(s).`), 30000);
+    await Promise.all(Array.from({ length: FP_CONCURRENCY }, async () => {
+        while (q.length && rowsPushed < cap && !pastDeadline()) {
+            const d = q.shift();
+            const s = await withCap(fingerprint(d).catch(() => null));
+            done += 1;
+            if (!s) continue;
+            found += 1;
+            await emit(d, s);
+        }
+    }));
+    clearInterval(ticker);
+    return found;
+}
+
 log.info(`${candidates.length} candidate domain(s); looking for ${[...plats].join(', ')} stores (up to ${cap}).`);
 let fpLeft = fpBudget;
 for (let i = 0; i < candidates.length && rowsPushed < cap; i += DNS_CHUNK) {
@@ -420,12 +527,13 @@ for (let i = 0; i < candidates.length && rowsPushed < cap; i += DNS_CHUNK) {
     stats.shopifyDetected += shops.length;
     if (wantShopify) await enrichAll(shops, enrichShopify, true);
     if (wantOther.length && fpLeft > 0 && rowsPushed < cap) {
-        const others = resolved.filter((r) => !r.ips.some(isShopifyIp)).map((r) => r.domain).slice(0, fpLeft);
+        const nonShopify = resolved.filter((r) => !r.ips.some(isShopifyIp));
+        const live = nonShopify.filter((r) => !r.ips.some((ip) => PARKED_IP.test(ip)));
+        stats.parkedSkipped += nonShopify.length - live.length;
+        const others = live.map((r) => r.domain).slice(0, fpLeft);
         fpLeft -= others.length;
         stats.fingerprinted += others.length;
-        const before = rowsPushed;
-        await enrichAll(others, fingerprint, false, 20);
-        stats.otherDetected += rowsPushed - before;
+        stats.otherDetected += await fingerprintPool(others);
     }
     log.info(`Scanned ${Math.min(i + DNS_CHUNK, candidates.length)}/${candidates.length} domains: ${stats.shopifyDetected} Shopify detected, ${rowsPushed} row(s) pushed.`);
 }
