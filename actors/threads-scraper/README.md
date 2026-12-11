@@ -75,7 +75,7 @@ Replies to specific posts:
 - **Brand monitoring:** what brands and creators post on Threads and how it lands
 - **Competitor tracking:** schedule it daily on competitor accounts
 - **Sentiment and replies:** collect replies to a launch or announcement post
-- **Pair it with** [Bluesky Scraper](https://apify.com/scrapemint/bluesky-scraper) and [Instagram Scraper](https://apify.com/scrapemint/instagram-scraper) for the same accounts elsewhere
+- **Pair it with** [Bluesky Scraper](https://apify.com/scrapemint/bluesky-scraper) for the same accounts elsewhere
 
 ## Notes
 

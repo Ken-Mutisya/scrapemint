@@ -100,4 +100,4 @@ Data engineering jobs in France, with full text and apply links:
 - `city` and `country` are the job's first office; `offices` lists all of them. A country or city filter matches any office.
 - Salary fields are filled when the company published a range (more common in the US and UK).
 - A job that shows up in two of your searches is kept once.
-- For other job sites, see [Indeed Jobs Scraper](https://apify.com/scrapemint/indeed-jobs-scraper), [LinkedIn Jobs Scraper](https://apify.com/scrapemint/linkedin-jobs-scraper) and [Dice Jobs Scraper](https://apify.com/scrapemint/dice-jobs-scraper).
+- For other job sites, see [Google Jobs Scraper](https://apify.com/scrapemint/google-jobs-scraper), [LinkedIn Jobs Scraper](https://apify.com/scrapemint/linkedin-jobs-scraper) and [Dice Jobs Scraper](https://apify.com/scrapemint/dice-jobs-scraper).

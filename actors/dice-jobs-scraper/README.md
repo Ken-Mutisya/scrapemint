@@ -92,4 +92,4 @@ Remote or hybrid data engineering jobs from the last 3 days, with visa sponsorsh
 - Dice stops at 10,000 jobs per search. For more, split by location or posted date.
 - Salary period is read from the text ("per year", "/hr"); when the poster left it out, ranges under 300 are marked hourly and ranges from 15,000 up yearly.
 - A job that shows up in two of your searches is kept once.
-- For other job sites, see [Indeed Jobs Scraper](https://apify.com/scrapemint/indeed-jobs-scraper), [LinkedIn Jobs Scraper](https://apify.com/scrapemint/linkedin-jobs-scraper) and [Workday Jobs Scraper](https://apify.com/scrapemint/workday-jobs-scraper).
+- For other job sites, see [Google Jobs Scraper](https://apify.com/scrapemint/google-jobs-scraper), [LinkedIn Jobs Scraper](https://apify.com/scrapemint/linkedin-jobs-scraper) and [Workday Jobs Scraper](https://apify.com/scrapemint/workday-jobs-scraper).
