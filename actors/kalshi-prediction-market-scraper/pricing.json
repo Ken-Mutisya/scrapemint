@@ -7,14 +7,52 @@
             "liquid_market_row": {
                 "eventTitle": "Traded Kalshi market",
                 "eventDescription": "One Kalshi event contract that has actually traded \u2014 non-zero volume or open interest \u2014 with yes/no bid and ask, last price, implied probability, volume, 24h volume, open interest, liquidity, close time, and resolution rules. Empty searches and unknown tickers are free. First 2 rows per run are free.",
-                "eventPriceUsd": 0.003
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.003
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0027
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00255
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0024
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0024
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0024
+                    }
+                }
             },
             "market_row": {
                 "eventTitle": "Kalshi market row",
                 "eventDescription": "One Kalshi event contract market with no trading activity yet \u2014 zero volume and zero open interest \u2014 with the same fields as a traded market. Empty searches and unknown tickers are free. First 2 rows per run are free.",
-                "eventPriceUsd": 0.001
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.001
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0009
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00085
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0008
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0008
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0008
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-11-28T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }

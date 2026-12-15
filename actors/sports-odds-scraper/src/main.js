@@ -699,6 +699,8 @@ if (seenStore && pushedRows > 0) {
 }
 log.info(`Run complete. Events pushed: ${pushedRows}.`);
 await Promise.allSettled(__chargeJobs);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (pushedRows > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/sports-odds-scraper/reviews');
 await Actor.exit();
 
 // ---------- Bucketing (unchanged row shape) ----------

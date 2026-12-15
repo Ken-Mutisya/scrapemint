@@ -307,4 +307,6 @@ if (modeNorm === 'directory') {
 
 log.info(`Done. ${rowsPushed} row(s) pushed (${Math.max(0, chargeable - FREE_TIER_ROWS)} charged; notes free)`
     + `${pastDeadline() ? ' — stopped near the run timeout' : ''}.`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (chargeable > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/asx-announcements-tracker/reviews');
 await Actor.exit();

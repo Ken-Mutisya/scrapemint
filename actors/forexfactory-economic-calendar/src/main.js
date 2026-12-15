@@ -94,6 +94,8 @@ if (!served) {
 }
 
 log.info(`Run complete. Events pushed: ${totalRowsPushed}.`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (totalRowsPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/forexfactory-economic-calendar/reviews');
 await Actor.exit();
 
 // ---------- JSON feed path ----------

@@ -7,10 +7,29 @@
             "odds_row": {
                 "eventTitle": "Game or fight odds row",
                 "eventDescription": "One upcoming game or fight with every available market and per-book prices (DraftKings, Pinnacle, Bovada; up to 7 US sportsbooks for UFC, MMA and boxing), best price, arbitrage and optional public betting splits. Games without odds are never charged.",
-                "eventPriceUsd": 0.005
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.005
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0045
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00425
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.004
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-12-05T00:00:00.000Z",
+    "startedAt": "2026-12-15T20:13:00.000Z",
     "_supersedes": "Supersedes the 2026-09-01 entry, which promised a per-run free allowance. Existing entries are immutable, so this is appended as a new entry with the 14-day lead."
 }

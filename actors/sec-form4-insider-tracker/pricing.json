@@ -7,9 +7,28 @@
             "filing_row": {
                 "eventTitle": "SEC Form 4 insider filing row",
                 "eventDescription": "One SEC Form 4 filing parsed and returned with insider name, role, issuer, CIK, ticker, transaction date, transaction code, shares, price, transaction value, shares owned after, and EDGAR URL. First 2 per run are free so you can validate output.",
-                "eventPriceUsd": 0.025
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.025
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0225
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.02125
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.02
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.02
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.02
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-09-01T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }

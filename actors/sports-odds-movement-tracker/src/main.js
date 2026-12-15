@@ -265,6 +265,8 @@ if (totalPushed === 0 && linesSeen > 0) {
 }
 log.info(`Run complete. Pushed ${totalPushed}. linesSeen=${linesSeen} moved=${movedCount} new=${newLineCount} pruned=${pruned} tracked=${Object.keys(history).length}`);
 await Promise.allSettled(__chargeJobs);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (totalPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/sports-odds-movement-tracker/reviews');
 await Actor.exit();
 
 // ---------- Bovada ----------

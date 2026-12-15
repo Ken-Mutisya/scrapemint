@@ -307,4 +307,6 @@ for (const symbol of symList) {
 }
 
 log.info(`Done. ${emitted} row(s) pushed (${Math.max(0, rowsPushed - FREE_TIER_ROWS)} chargeable).`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (rowsPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/stock-options-scraper/reviews');
 await Actor.exit();

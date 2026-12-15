@@ -7,9 +7,28 @@
             "option_row": {
                 "eventTitle": "Options data row",
                 "eventDescription": "One options row: an unusually active contract, an option-chain contract with implied volatility, greeks, open interest and volume, or a per-symbol summary with put/call ratios and 30-day implied vol. Every row returned is charged; a run that returns no rows is free.",
-                "eventPriceUsd": 0.002
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.002
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0018
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.0017
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0016
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0016
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0016
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-12-10T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }

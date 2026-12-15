@@ -142,6 +142,8 @@ if (dedupe) {
 
 log.info(`Run complete. Pushed ${totalPushed}. seen=${totalSeen} filteredOut=${filteredOut} deduped=${deduped}`);
 await Promise.allSettled(__chargeJobs);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (totalPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/sec-form4-insider-tracker/reviews');
 await Actor.exit();
 
 // ---- ticker map ----

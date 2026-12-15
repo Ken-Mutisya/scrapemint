@@ -7,21 +7,78 @@
         "actorChargeEvents": {
             "event_row_high": {
                 "eventTitle": "High-impact economic event",
-                "eventDescription": "One high-impact ForexFactory economic event — the releases that move rates and currencies — with date, time, displayTimezone, currency, impact rating, title, actual, forecast, previous, revised, unit, source agency, and detail URL. First 2 rows per run are free so you can validate output.",
-                "eventPriceUsd": 0.005
+                "eventDescription": "One high-impact ForexFactory economic event \u2014 the releases that move rates and currencies \u2014 with date, time, displayTimezone, currency, impact rating, title, actual, forecast, previous, revised, unit, source agency, and detail URL. First 2 rows per run are free so you can validate output.",
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.005
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0045
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00425
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.004
+                    }
+                }
             },
             "event_row_medium": {
                 "eventTitle": "Medium-impact economic event",
                 "eventDescription": "One medium-impact ForexFactory economic event with the same fields as a high-impact row. First 2 rows per run are free so you can validate output.",
-                "eventPriceUsd": 0.002
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.002
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0018
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.0017
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0016
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0016
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0016
+                    }
+                }
             },
             "event_row_low": {
                 "eventTitle": "Low-impact or holiday event",
                 "eventDescription": "One low-impact, holiday, or non-economic ForexFactory row with the same fields. These are excluded by default and priced at a fraction of a high-impact release. First 2 rows per run are free so you can validate output.",
-                "eventPriceUsd": 0.001
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.001
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0009
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00085
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0008
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0008
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0008
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-12-04T00:00:00.000Z",
+    "startedAt": "2026-12-15T20:13:00.000Z",
     "_supersedes": "Appended as a new entry; earlier entries are immutable."
 }

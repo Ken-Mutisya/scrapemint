@@ -7,9 +7,28 @@
             "asx_row": {
                 "eventTitle": "ASX row",
                 "eventDescription": "One listed company from the directory, one company announcement with its price sensitive flag, or one key statistics row with dividend and franking. First 2 rows per run are free. Note rows explaining an empty result are never charged.",
-                "eventPriceUsd": 0.005
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.005
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0045
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.00425
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.004
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-08-25T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }

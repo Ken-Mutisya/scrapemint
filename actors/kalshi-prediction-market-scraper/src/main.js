@@ -334,4 +334,6 @@ if (mode === 'events') {
 
 if (rateLimited) log.warning('Stopped early on a persistent Kalshi rate limit; results are partial.');
 log.info(`Done. ${rowsPushed} market row(s) pushed (${Math.max(0, rowsPushed - FREE_TIER_ROWS)} chargeable max).`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (rowsPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/kalshi-prediction-market-scraper/reviews');
 await Actor.exit();

@@ -276,6 +276,8 @@ for (const site of sites) {
 }
 
 log.info(`Done. Pushed ${totalRowsPushed} row(s); ${Math.max(0, totalRowsPushed - FREE_TIER_ROWS)} chargeable.`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (totalRowsPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/website-history-checker/reviews');
 await Actor.exit();
 
 function normalizeSite(value) {

@@ -7,9 +7,28 @@
             "odds_movement": {
                 "eventTitle": "Sports odds movement",
                 "eventDescription": "One material line move detected for a game with sport, league, home, away, kickoff, market, book, prior line, new line, delta, and timestamp. The first result per run is free so you can validate output.",
-                "eventPriceUsd": 0.004
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.004
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.0036
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.0034
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.0032
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.0032
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.0032
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-11-28T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }

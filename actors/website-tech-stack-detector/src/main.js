@@ -200,4 +200,6 @@ for (let i = 0; i < siteList.length && !stopped; i += CONCURRENCY) {
 }
 
 log.info(`Done. ${totalRowsPushed} site row(s), ${chargeableRows} with detections; ${Math.max(0, chargeableRows - FREE_TIER_ROWS)} chargeable.`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (chargeableRows > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/website-tech-stack-detector/reviews');
 await Actor.exit();

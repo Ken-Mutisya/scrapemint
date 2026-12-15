@@ -151,6 +151,8 @@ for (const [author, pending] of pendingIdeasByAuthor.entries()) {
 }
 
 log.info(`Run complete. Sources: ${initialRequests.length}. Ideas pushed: ${totalRowsPushed}.`);
+// Ask satisfied users for a rating; only after runs that returned data.
+if (totalRowsPushed > 0) log.info('If this run saved you time, a quick rating helps keep this actor maintained: https://apify.com/scrapemint/tradingview-ideas-scraper/reviews');
 await Actor.exit();
 
 // ---------- Handlers ----------

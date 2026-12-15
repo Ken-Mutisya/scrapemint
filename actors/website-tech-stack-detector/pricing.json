@@ -7,9 +7,28 @@
             "tech_row": {
                 "eventTitle": "Tech stack row",
                 "eventDescription": "One website analyzed with at least one detected technology (CMS, ecommerce, analytics, marketing, framework, hosting, payments). Unreachable or zero-detection sites are free. The first detection row per run is free so you can validate output.",
-                "eventPriceUsd": 0.01
+                "eventTieredPricingUsd": {
+                    "FREE": {
+                        "tieredEventPriceUsd": 0.01
+                    },
+                    "BRONZE": {
+                        "tieredEventPriceUsd": 0.009
+                    },
+                    "SILVER": {
+                        "tieredEventPriceUsd": 0.0085
+                    },
+                    "GOLD": {
+                        "tieredEventPriceUsd": 0.008
+                    },
+                    "PLATINUM": {
+                        "tieredEventPriceUsd": 0.008
+                    },
+                    "DIAMOND": {
+                        "tieredEventPriceUsd": 0.008
+                    }
+                }
             }
         }
     },
-    "startedAt": "2026-09-01T00:00:00.000Z"
+    "startedAt": "2026-12-15T20:13:00.000Z"
 }
