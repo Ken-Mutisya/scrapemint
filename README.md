@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **335** actors live right now, and a new one ships every few days.
+There are **325** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -54,9 +54,6 @@ There are **335** actors live right now, and a new one ships every few days.
 - [Hacker News Who is Hiring Company Leads](https://apify.com/scrapemint/hn-hiring-company-leads)
 - [Local Business Leads: Google Maps + Website Emails](https://apify.com/scrapemint/local-lead-pipeline)
 - [Lead Enrichment: Domain to Emails, Phones & Socials](https://apify.com/scrapemint/lead-enrichment-pipeline)
-- [Fast-Hiring Company Leads: Indeed Jobs + Contact Emails](https://apify.com/scrapemint/hiring-velocity-pipeline)
-- [Buyer Intent Leads: People Asking for Tools on Reddit & HN](https://apify.com/scrapemint/buyer-intent-radar-pipeline)
-- [Reddit Lead Monitor: Subreddit and Keyword Alert Feed](https://apify.com/scrapemint/reddit-lead-monitor)
 - [Hacker News Keyword Alert Monitor and Lead Feed](https://apify.com/scrapemint/hn-lead-monitor)
 - [Stack Overflow Question Monitor and Tag Alert Feed](https://apify.com/scrapemint/stackoverflow-lead-monitor)
 - [Upwork Jobs Scraper: Filter by Budget, Client & Keyword](https://apify.com/scrapemint/upwork-opportunity-alert)
@@ -100,8 +97,6 @@ There are **335** actors live right now, and a new one ships every few days.
 - [Activist Investor Alerts: 13D/13G Filings + Insider Buying](https://apify.com/scrapemint/activist-stake-catalyst-pipeline)
 - [Stock Buyback Alerts: Share Repurchases + Insider Buying](https://apify.com/scrapemint/buyback-insider-conviction-pipeline)
 - [SEC 8-K Event Alerts + Insider Buying by Stock](https://apify.com/scrapemint/corporate-catalyst-pipeline)
-- [Insider Buying + Reddit & Hacker News Buzz by Stock](https://apify.com/scrapemint/smart-money-buzz-pipeline)
-- [SEC 8-K Events + Reddit & Hacker News Buzz by Stock](https://apify.com/scrapemint/event-buzz-radar-pipeline)
 - [FDA Approvals + Insider Buying by Stock](https://apify.com/scrapemint/fda-approval-catalyst-pipeline)
 - [Biotech Stock Signals: Clinical Trials + Insider Buying](https://apify.com/scrapemint/clinical-catalyst-pipeline)
 - [Federal Contract Winners + Insider Buying by Stock](https://apify.com/scrapemint/federal-contract-momentum-pipeline)
@@ -246,7 +241,6 @@ There are **335** actors live right now, and a new one ships every few days.
 - [Layoff Tracker: WARN Notices from 7 States](https://apify.com/scrapemint/layoff-warn-tracker)
 - [Career Site Jobs Search: Workday, Greenhouse, Lever +5](https://apify.com/scrapemint/ats-jobs-search)
 - [Seek Jobs Scraper: Australia & NZ, Salary, Remote](https://apify.com/scrapemint/seek-jobs-scraper)
-- [JobStreet & JobsDB Jobs Scraper: 6 Asian Markets](https://apify.com/scrapemint/jobstreet-jobsdb-scraper)
 - [Workday Jobs Scraper: Any Company, Past the 2,000 Cap](https://apify.com/scrapemint/workday-jobs-scraper)
 - [Greenhouse, Lever & Ashby Jobs Scraper: Any Company](https://apify.com/scrapemint/company-job-openings-scraper)
 - [Remote Jobs Scraper: RemoteOK, Remotive, WeWorkRemotely](https://apify.com/scrapemint/remote-jobs-scraper)
@@ -257,8 +251,6 @@ There are **335** actors live right now, and a new one ships every few days.
 
 - [App Store and Play Store Review Intelligence](https://apify.com/scrapemint/app-review-intelligence)
 - [Google Play Reviews Scraper](https://apify.com/scrapemint/google-play-reviews-scraper)
-- [TripAdvisor Review Intelligence and Hotel Reputation Monitor](https://apify.com/scrapemint/tripadvisor-review-intelligence)
-- [Steam Reviews Scraper: Game Reviews & Store Data](https://apify.com/scrapemint/steam-game-review-intelligence)
 - [Brand Mention Monitor: News, Reddit, HN & Telegram](https://apify.com/scrapemint/brand-mention-monitor)
 
 ### Social, news & content
@@ -314,7 +306,6 @@ There are **335** actors live right now, and a new one ships every few days.
 - [Crime Data Scraper (US Cities)](https://apify.com/scrapemint/crime-data-scraper)
 - [Sanctions & Watchlist Screening Scraper: OFAC + UK](https://apify.com/scrapemint/sanctions-watchlist-scraper)
 - [Import Duty & Tariff Calculator, HS Code Lookup](https://apify.com/scrapemint/import-duty-tariff-calculator)
-- [Customs Ruling Finder, HTS Classification Precedent](https://apify.com/scrapemint/customs-ruling-finder)
 - [Antidumping Duty Checker, AD/CVD Orders & Case Status](https://apify.com/scrapemint/antidumping-duty-tracker)
 - [Consumer Complaints Scraper (CFPB)](https://apify.com/scrapemint/cfpb-complaints-scraper)
 - [Financial Advisor & Broker Check (FINRA)](https://apify.com/scrapemint/financial-advisor-check)
@@ -348,7 +339,6 @@ There are **335** actors live right now, and a new one ships every few days.
 - [Flight Price Tracker: Google Flights Fares by Route](https://apify.com/scrapemint/flight-price-tracker)
 - [Flight Delay & Cancellation Tracker](https://apify.com/scrapemint/flight-delay-tracker)
 - [Cheapest Flight Fares: Ryanair One-Way & Round-Trip Prices](https://apify.com/scrapemint/ryanair-cheapest-fares)
-- [TripAdvisor Property Rank & Competitor Benchmark Tracker](https://apify.com/scrapemint/tripadvisor-property-rank-tracker)
 - [Viator Tours Intelligence: Activities, Prices, Reviews](https://apify.com/scrapemint/viator-tours-tracker)
 - [Public Holidays Finder: 187 Countries, Any Year](https://apify.com/scrapemint/public-holidays-finder)
 
