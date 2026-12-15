@@ -8,7 +8,10 @@
             "type": "array",
             "description": "Kalshi categories to browse, e.g. Politics, Economics, Sports, Financials, Climate and Weather, Science and Technology, Culture, World, Health, Companies, Crypto. Matched loosely.",
             "editor": "stringList",
-            "prefill": ["Economics", "Politics"],
+            "prefill": [
+                "Economics",
+                "Politics"
+            ],
             "default": []
         },
         "keywords": {
@@ -37,8 +40,16 @@
             "type": "string",
             "description": "Open markets trade now; closed and settled are history.",
             "editor": "select",
-            "enum": ["open", "closed", "settled"],
-            "enumTitles": ["Open (trading)", "Closed", "Settled"],
+            "enum": [
+                "open",
+                "closed",
+                "settled"
+            ],
+            "enumTitles": [
+                "Open (trading)",
+                "Closed",
+                "Settled"
+            ],
             "default": "open"
         },
         "onlyPriced": {
@@ -79,10 +90,18 @@
             "title": "Price history interval",
             "type": "string",
             "editor": "select",
-            "enum": ["day", "hour"],
-            "enumTitles": ["Daily candles", "Hourly candles"],
+            "enum": [
+                "day",
+                "hour",
+                "minute"
+            ],
+            "enumTitles": [
+                "Daily candles",
+                "Hourly candles",
+                "Minute candles (up to 3 days)"
+            ],
             "default": "day",
-            "description": "Daily candles (up to 365 days back) or hourly candles (up to 14 days back)."
+            "description": "Daily candles (up to 365 days back), hourly candles (up to 14 days back) or minute candles (up to 3 days back). Minute candles only appear for minutes with trading or quote activity."
         },
         "priceHistoryDays": {
             "title": "Price history days",

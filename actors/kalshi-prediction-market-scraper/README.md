@@ -2,7 +2,9 @@
 
 Live market data from Kalshi, the CFTC-regulated US event contract exchange. Every market is a real-money yes/no question - who wins the game, where the Fed sets rates, how hot the summer gets - and the price is the crowd's probability. This actor reads those markets through Kalshi's public API and gives you clean rows.
 
-> **New, Dec 10 2026:** turn on `includeOrderbook` for full order book depth and `includePriceHistory` for daily or hourly price candles on every traded market. No extra charge.
+> **New, Dec 16 2026:** every row now shows the 24-hour price move (`previousPrice24h`, `priceChange24h`, `priceChange24hPct`), and price history can be minute candles (`priceHistoryInterval: "minute"`, up to 3 days back). No extra charge.
+>
+> **Dec 10 2026:** turn on `includeOrderbook` for full order book depth and `includePriceHistory` for daily or hourly price candles on every traded market. No extra charge.
 >
 > **Price cut, Nov 28 2026:** traded markets now cost $0.003 (was $0.01) and untraded markets $0.001 (was $0.004).
 
@@ -15,13 +17,14 @@ One row per market:
 | `eventTitle`, `outcome` | The question and the specific outcome this market prices |
 | `yesBid`, `yesAsk`, `noBid`, `noAsk` | Live order book, in dollars (0 to 1) |
 | `lastPrice` | Last trade price |
+| `previousPrice24h`, `priceChange24h`, `priceChange24hPct` | Last trade price 24 hours ago and the move since, for spotting markets on the move |
 | `impliedProbabilityPct` | Book midpoint (or last trade) as a percentage |
 | `volume`, `volume24h`, `openInterest` | Activity and positioning |
 | `openTime`, `closeTime`, `status`, `result` | Lifecycle |
 | `rules` | Exact resolution criteria |
 | `ticker`, `eventTicker`, `seriesTicker`, `category` | Identifiers for joins |
 | `orderbook` | With `includeOrderbook`: `yesBids` and `noBids` (price, size, best first), `bestYesBid`, `bestYesAsk`, and total depth per side |
-| `priceHistory`, `priceChangeOverHistory` | With `includePriceHistory`: OHLC candles with bid/ask close, volume and open interest, plus the price change over the window |
+| `priceHistory`, `priceChangeOverHistory` | With `includePriceHistory`: OHLC candles with bid/ask close, volume and open interest, daily, hourly or minute candles, plus the price change over the window |
 
 ## Three ways to query
 

@@ -111,6 +111,10 @@ function toRow(m, event) {
     // Best probability estimate: mid of the book, else last trade.
     const mid = yesBid != null && yesAsk != null && yesAsk > 0 ? (yesBid + yesAsk) / 2 : null;
     const prob = mid ?? last;
+    // Kalshi's previous_price_dollars is the last trade price 24 hours ago.
+    // Only report a move when both prices exist and the market has traded.
+    const prev24 = num(m.previous_price_dollars);
+    const move24 = last != null && prev24 != null && prev24 > 0 ? Math.round((last - prev24) * 10000) / 10000 : null;
     return {
         ticker: m.ticker,
         eventTicker: m.event_ticker,
@@ -123,6 +127,9 @@ function toRow(m, event) {
         noBid: num(m.no_bid_dollars),
         noAsk: num(m.no_ask_dollars),
         lastPrice: last,
+        previousPrice24h: prev24 > 0 ? prev24 : null,
+        priceChange24h: move24,
+        priceChange24hPct: move24 != null ? Math.round((move24 / prev24) * 10000) / 100 : null,
         impliedProbabilityPct: prob != null ? Math.round(prob * 10000) / 100 : null,
         volume: num(m.volume_fp),
         volume24h: num(m.volume_24h_fp),
@@ -156,8 +163,10 @@ function marketOk(m) {
 // is the complement of the best NO bid (1 - no bid), which is how Kalshi's own
 // UI derives it. Candlesticks need the series ticker in the path.
 const obDepth = Math.max(1, Math.min(50, Number(orderbookDepth) || 10));
-const histInterval = String(priceHistoryInterval).toLowerCase() === 'hour' ? 60 : 1440;
-const histDays = Math.max(1, Math.min(histInterval === 60 ? 14 : 365, Number(priceHistoryDays) || 7));
+// Kalshi serves 1-minute, 1-hour and 1-day candles and caps a request at 5,000
+// candles, so minute history is limited to 3 days and hourly to 14.
+const histInterval = { minute: 1, hour: 60 }[String(priceHistoryInterval).toLowerCase()] ?? 1440;
+const histDays = Math.max(1, Math.min({ 1: 3, 60: 14 }[histInterval] ?? 365, Number(priceHistoryDays) || 7));
 const r4 = (v) => (v == null ? null : Math.round(v * 10000) / 10000);
 
 async function fetchOrderbook(ticker) {
