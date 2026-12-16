@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "uspto-trademark-search",
+    "title": "USPTO Trademark Search & New Filings with Contacts",
+    "description": "Search USPTO trademarks by word, owner, class or filing date, or pull every new filing daily as leads: mark, status, goods and services, owner address, attorney and correspondent email. Official USPTO data, no API key. Pay per trademark.",
+    "seoTitle": "USPTO Trademark Search API & New Filings Leads",
+    "seoDescription": "Search USPTO trademarks by word, owner or class, or get every new filing daily with owner address, attorney and correspondent email. No API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
+    "categories": [
+        "LEAD_GENERATION",
+        "BUSINESS"
+    ],
+    "readme": "../README.md"
+}

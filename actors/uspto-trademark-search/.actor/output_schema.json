@@ -1,0 +1,20 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Trademarks",
+    "description": "One row per USPTO trademark application or registration.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Trademarks",
+            "description": "Mark, status, dates, classes, goods and services, owner, attorney and contacts.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Matches in the USPTO index and trademarks returned.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

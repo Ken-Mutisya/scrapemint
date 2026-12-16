@@ -1,0 +1,95 @@
+{
+    "title": "USPTO Trademark Search & New Filings",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchTerms": {
+            "title": "Words in the mark",
+            "type": "array",
+            "description": "Find trademarks whose wordmark contains these words or phrases (any of them). Leave empty to list new filings by date instead.",
+            "editor": "stringList",
+            "default": []
+        },
+        "ownerNames": {
+            "title": "Owner names",
+            "type": "array",
+            "description": "Find every trademark filed by these owners, e.g. a competitor or a client (any of them).",
+            "editor": "stringList",
+            "default": []
+        },
+        "serialNumbers": {
+            "title": "Serial numbers",
+            "type": "array",
+            "description": "Look up specific applications by USPTO serial number (8 digits).",
+            "editor": "stringList",
+            "default": []
+        },
+        "filedWithinDays": {
+            "title": "Filed in the last N days",
+            "type": "integer",
+            "description": "Only trademarks filed in the last N days. 0 = no limit. With no other criteria the actor returns filings from the last 3 days (USPTO loads a day's filings the next morning).",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 3650,
+            "prefill": 3
+        },
+        "filedFrom": {
+            "title": "Filed on or after (YYYY-MM-DD)",
+            "type": "string",
+            "description": "Start of the filing date range. Overrides 'Filed in the last N days'.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "filedTo": {
+            "title": "Filed on or before (YYYY-MM-DD)",
+            "type": "string",
+            "description": "End of the filing date range.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "internationalClasses": {
+            "title": "International classes (Nice)",
+            "type": "array",
+            "description": "Only these classes, by number: 25 clothing, 9 software and electronics, 35 business services, 41 education and entertainment, 3 cosmetics, 30 food, 42 tech services.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["25"]
+        },
+        "status": {
+            "title": "Status",
+            "type": "string",
+            "description": "Live = pending or registered. Dead = abandoned, cancelled or expired.",
+            "editor": "select",
+            "enum": ["any", "live", "dead"],
+            "enumTitles": ["Any", "Live only", "Dead only"],
+            "default": "any"
+        },
+        "includeContacts": {
+            "title": "Add owner address and correspondent contacts",
+            "type": "boolean",
+            "description": "Reads each mark's USPTO status record for the correspondent name and email, DBA and attorney of record. About 12 marks a minute. Skipped for owners filed as individuals.",
+            "default": true
+        },
+        "excludeIndividuals": {
+            "title": "Businesses only",
+            "type": "boolean",
+            "description": "Leave out trademarks owned by individuals.",
+            "default": false
+        },
+        "onlyNew": {
+            "title": "Only new since last run",
+            "type": "boolean",
+            "description": "For scheduled runs: skip trademarks this same search already returned on an earlier run.",
+            "default": false
+        },
+        "maxItems": {
+            "title": "Max trademarks",
+            "type": "integer",
+            "description": "Stop after this many trademarks.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 50000,
+            "prefill": 50
+        }
+    }
+}
