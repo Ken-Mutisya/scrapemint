@@ -36,6 +36,7 @@ import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
 import { fetchPinnacleLeague } from './pinnacle-book.js';
 import { fetchFights } from './fight-odds.js';
+import { fetchGolf, GOLF_SPORTS } from './golf-odds.js';
 import { fetchGameProps, bovadaLinkFromSources } from './player-props.js';
 
 // The actor addresses leagues by ESPN path; Pinnacle is keyed on the Bovada
@@ -92,7 +93,6 @@ const FIGHT_SPORTS = {
     boxing: { kind: 'boxing', onlyUfc: false },
 };
 const UNSUPPORTED_NOTE = {
-    golf_pga: 'golf odds are not available from the current source (matchup odds are not in the scoreboard feed)',
     f1: 'F1 odds are not available from the current source',
     tennis_atp: 'tennis odds are not available from the current source',
     tennis_wta: 'tennis odds are not available from the current source',
@@ -528,6 +528,10 @@ for (const sport of sportList) {
         await sweepFights(sport, FIGHT_SPORTS[sport]);
         continue;
     }
+    if (GOLF_SPORTS[sport]) {
+        await sweepGolf(sport, GOLF_SPORTS[sport]);
+        continue;
+    }
 
     let path = SPORT_PATHS[sport];
     if (!path) {
@@ -687,7 +691,7 @@ for (const ev of filtered) {
     if (key) seenEventKeys.add(key);
     pushedRows += 1;
     if (pushedRows > FREE_TIER_ROWS) __chargeJobs.push(Actor.charge({ eventName: 'odds_row' }).catch((err) => log.warning(`charge failed: ${err?.message}`)));
-    log.info(`Pushed ${row.sport} ${row.away} @ ${row.home} (${row.commenceTime || '?'}) | markets=${row.markets.length} (${pushedRows})`);
+    log.info(`Pushed ${row.sport} ${row.away ? `${row.away} @ ` : ''}${row.home} (${row.commenceTime || '?'}) | markets=${row.markets.length} (${pushedRows})`);
 }
 
 if (seenStore && pushedRows > 0) {
@@ -976,6 +980,53 @@ async function sweepFights(sport, { kind, onlyUfc }) {
     }
     log.info(`${sport}: ${added} fight(s) with odds from ${kind === 'boxing' ? 'ProBoxingOdds' : 'BestFightOdds'}.`);
     if (!added) await Actor.pushData({ sport, found: false, note: `no upcoming ${sport === 'ufc' ? 'UFC' : kind} fights with odds right now; not charged` });
+}
+
+// ---------- Golf: outrights + 2/3-ball matchups (src/golf-odds.js) ----------
+
+async function sweepGolf(sport, filter) {
+    if (!marketSet.has('h2h')) {
+        await Actor.pushData({ sport, found: false, note: 'golf has winner and matchup odds only; add "h2h" to markets; not charged' });
+        return;
+    }
+    const { events, error } = await fetchGolf(getJson, { filter });
+    if (error) log.warning(`${sport}: golf odds unavailable (${error}).`);
+    let added = 0;
+    let dupes = 0;
+    for (const g of events) {
+        if (added >= perSportCap) break;
+        // One key per Bovada market, so picking both "golf" and "golf_pga"
+        // returns (and bills) a tournament once.
+        const eventKey = `golf|${g.id}`;
+        if (eventBucket.has(eventKey)) { dupes += 1; continue; }
+        const outcomes = g.players.map((pl) => {
+            const decimal = Number(pl.decimal.toFixed(4));
+            return { name: pl.name, price: convertOdds(decimal, oddsFormat), priceDecimal: decimal, point: null, participant: null };
+        });
+        const isOutright = g.kind === 'outright';
+        mergeEvent({
+            sport,
+            // home/away mean little in golf: an outright row names the
+            // tournament; a matchup row names the first player and the rest.
+            home: isOutright ? g.tournament : g.players[0].name,
+            away: isOutright ? null : g.players.slice(1).map((pl) => pl.name).join(' / '),
+            commenceTime: g.startTime,
+            eventKey,
+            sourceUrl: g.url,
+            book: 'bovada',
+            bookMarkets: [{ key: isOutright ? 'outright' : 'h2h', label: g.market || (isOutright ? 'Winner' : 'Matchup'), outcomes }],
+        });
+        eventBucket.get(eventKey).extra = {
+            golfMarket: g.kind,
+            tournament: g.tournament,
+            tour: g.tour,
+            event: g.title,
+            ...(isOutright ? { favorite: g.players[0].name, fieldSize: g.players.length } : { players: g.players.map((pl) => pl.name) }),
+        };
+        added += 1;
+    }
+    log.info(`${sport}: ${added} golf market(s) from Bovada (${events.filter((e) => e.kind === 'outright').length} outright, ${events.filter((e) => e.kind === 'matchup').length} matchup in feed)${dupes ? `, ${dupes} already returned by another golf selection` : ''}.`);
+    if (!added && !dupes) await Actor.pushData({ sport, found: false, note: 'no upcoming golf odds for this selection right now (in-play tournaments need includeStartedEvents); not charged' });
 }
 
 // ---------- Public betting splits (Action Network consensus) ----------

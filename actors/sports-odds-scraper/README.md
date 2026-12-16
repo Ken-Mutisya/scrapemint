@@ -2,13 +2,15 @@
 
 Sports betting odds from **DraftKings, Pinnacle and Bovada** on a single line per game, with the best available price per outcome and arbitrage where the books disagree. Pregame odds for the major leagues in one clean, normalized schema. Pick your sports and get one row per upcoming game with **moneyline, point spread and total (over/under)**, in American, decimal, fractional or implied probability format, with team names and start time — from a keyless public feed, no login and no API key.
 
+> **New, Dec 17 2026: golf.** Add `golf` (or `golf_pga`, `golf_majors`, `golf_dpwt`, `golf_liv`, `golf_lpga`) and get tournament winner odds for every golfer (all four majors, the PGA Tour, DP World Tour, LIV, Ryder Cup) plus 2-ball and 3-ball round matchups during tournament weeks. Same $0.005 per row, and a whole tournament field is one row.
+>
 > **New, Dec 10 2026: player props on every game.** Turn on `includePlayerProps` and each NFL, NBA, MLB, NHL and college game carries every open player prop: points, rebounds, passing yards, touchdowns, strikeouts, shots, with the main line, over and under prices, alternate lines, milestone ladders (10+ points) and anytime scorer odds. Still one row and $0.005 per game.
 >
 > **New, Dec 4 2026:** **UFC, every MMA promotion and boxing** now come with moneylines from **seven sportsbooks** (DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Unibet, BetWay), and every NFL, NBA, MLB, NHL, college and soccer game can carry **public betting splits** (% of bets vs % of money). Same $0.005 per row.
 >
 > **Price cut, Nov 28 2026:** game rows now cost $0.005, down from $0.012 (about 58% less).
 
-Covers **NFL, college football, NBA, WNBA, college basketball, MLB, NHL, UFC, MMA, boxing and the top soccer leagues** (Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Champions League, Europa League) — plus any other league ESPN covers via a `sport/league` path like `soccer/bra.1`.
+Covers **NFL, college football, NBA, WNBA, college basketball, MLB, NHL, UFC, MMA, boxing, golf and the top soccer leagues** (Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Champions League, Europa League) — plus any other league ESPN covers via a `sport/league` path like `soccer/bra.1`.
 
 Built for **odds trackers and alert bots, sports content sites, model builders and bettors** who want structured pregame numbers on a schedule instead of screenshotting a sportsbook.
 
@@ -21,6 +23,7 @@ Built for **odds trackers and alert bots, sports content sites, model builders a
 - **bettingSplits** (optional, `includeBettingSplits: true`, no extra charge): % of bets and % of money on each side of the moneyline, spread and total, plus the number of bets, from Action Network's public consensus
 - **playerProps** (optional, `includePlayerProps: true`, no extra charge): one entry per player per prop market from Bovada with `player`, `team`, `stat`, `line`, `over`, `under`, `altLines`, `type` (`over_under`, `threshold_ladder`, `player_to_do`) and every `selection` with its implied probability. Cap per game with `maxPropsPerGame` (default 150)
 - **Fights** (`ufc`, `mma`, `boxing`): one row per fight with fighter 1 as `home` and fighter 2 as `away`, plus `event`, `eventDate` and fighter links. Boxing rows also carry the start time
+- **Golf** (`golf`, `golf_pga`, `golf_majors`, `golf_dpwt`, `golf_liv`, `golf_lpga`): one row per tournament winner market (`golfMarket: "outright"`, `home` = tournament, every golfer under the `outright` market, sorted favorite first, plus `favorite` and `fieldSize`) and one row per 2-ball or 3-ball group (`golfMarket: "matchup"`, `players`, market `h2h`). Golf odds come from Bovada only, so there is no cross-book best price
 - **dedupe** (off by default): when on, scheduled runs only emit games they have not seen before, so a cron run works as a new-games feed
 
 ## Example output
@@ -89,7 +92,7 @@ curl -X POST "https://api.apify.com/v2/acts/scrapemint~sports-odds-scraper/run-s
 
 **Where do the odds come from?** Three keyless public feeds. ESPN's scoreboard carries DraftKings' pregame lines, Pinnacle publishes its own prices through its guest API, and Bovada publishes its own coupon feed. All three are normalized into one schema.
 
-**Which sports get several books?** NBA, NHL, NFL, MLB, WNBA and college football and basketball can carry all three. Premier League and MLS add Pinnacle to ESPN's line. Other soccer leagues come from ESPN alone. UFC, MMA and boxing come from BestFightOdds and ProBoxingOdds with up to seven US sportsbooks per fight (`mma` includes UFC, and picking both returns each fight once). A game any one book lists is returned, even with a single price.
+**Which sports get several books?** NBA, NHL, NFL, MLB, WNBA and college football and basketball can carry all three. Premier League and MLS add Pinnacle to ESPN's line. Other soccer leagues come from ESPN alone. UFC, MMA and boxing come from BestFightOdds and ProBoxingOdds with up to seven US sportsbooks per fight (`mma` includes UFC, and picking both returns each fight once). Golf comes from Bovada alone; matchups appear only in tournament weeks, and a tournament already under way needs `includeStartedEvents: true`. A game any one book lists is returned, even with a single price.
 
 **How are the books matched?** Same sport, start times within 45 minutes (Bovada stamps the real puck drop or first pitch), and **both** team names must match. Books spell teams differently ("Duke Blue Devils" vs "Duke (#13)", "AFC Bournemouth" vs "Bournemouth"), so ranking marks are dropped and one name may be the start or end of the other; a join happens only when exactly one game qualifies. Otherwise the game stays single book, because a wrong pairing would invent a price gap that is not real. On fights, a book whose line sits far from the other books (usually a stale price) is listed in `outlierBooks` and left out of best price and arbitrage.
 
