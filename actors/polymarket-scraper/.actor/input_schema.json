@@ -204,6 +204,24 @@
             "maximum": 50,
             "description": "How many of the largest holders to list per outcome. Smart-money counts always use the top 50."
         },
+        "otherExchanges": {
+            "title": "Also search PredictIt / Manifold",
+            "type": "array",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "predictit",
+                    "manifold"
+                ],
+                "enumTitles": [
+                    "PredictIt (real money, US politics)",
+                    "Manifold (play money, any topic)"
+                ]
+            },
+            "default": [],
+            "description": "Add markets from other prediction exchanges, matched by your search queries, as extra rows with an `exchange` field. PredictIt returns every open contract when no query is set; Manifold returns the busiest markets. Billed as normal market rows."
+        },
         "maxItemsPerSource": {
             "title": "Max items per source",
             "type": "integer",

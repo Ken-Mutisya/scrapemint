@@ -15,6 +15,7 @@
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
 import { loadLeaderboard, fetchTopHolders } from './top-holders.js';
+import { fetchPredictIt, fetchManifold } from './other-exchanges.js';
 
 const FREE_TIER_ITEMS = 2;
 const RATE_SLEEP_MS = 200;
@@ -72,8 +73,13 @@ const {
     // new items only, accepting that a run finding nothing new returns no rows.
     dedupe = false,
     concurrency = 4,
+    otherExchanges = [],
     proxyConfiguration: proxyInput,
 } = input;
+
+// Extra exchanges searched with the same searchQueries (PredictIt, Manifold).
+const extraExchanges = (Array.isArray(otherExchanges) ? otherExchanges : [])
+    .map((x) => String(x).toLowerCase()).filter((x) => x === 'predictit' || x === 'manifold');
 
 const cap = Number(maxItemsTotal) > 0 ? Number(maxItemsTotal) : Infinity;
 const perSourceCap = Number(maxItemsPerSource) > 0 ? Number(maxItemsPerSource) : 100;
@@ -103,9 +109,9 @@ for (const cat of categoryList) {
 
 if (
     queries.length === 0 && resolvedTagIds.size === 0
-    && slugList.length === 0 && conditionList.length === 0
+    && slugList.length === 0 && conditionList.length === 0 && extraExchanges.length === 0
 ) {
-    log.warning('No input. Provide at least one of: searchQueries[], categories[], tagIds[], marketSlugs[], conditionIds[].');
+    log.warning('No input. Provide at least one of: searchQueries[], categories[], tagIds[], marketSlugs[], conditionIds[], otherExchanges[].');
     await Actor.exit();
 }
 
@@ -212,6 +218,32 @@ for (let i = 0; i < finalList.length; i += concurrency) {
     }
     processedCount += batch.length;
     if (pushed >= cap) break;
+}
+
+// PredictIt / Manifold rows, billed as ordinary market rows, inside the same cap.
+for (const ex of extraExchanges) {
+    if (pushed >= cap) break;
+    const limit = Math.min(perSourceCap, Number.isFinite(cap) ? cap - pushed : perSourceCap);
+    let rows = [];
+    try {
+        rows = ex === 'predictit'
+            ? await fetchPredictIt(getJson, { queries, limit })
+            : await fetchManifold(getJson, { queries, limit, status });
+    } catch (err) {
+        log.warning(`${ex} failed: ${err?.message}`);
+    }
+    log.info(`${ex}: ${rows.length} market(s) matched.`);
+    for (const row of rows) {
+        if (dedupe && seenIds.has(row.marketId)) continue;
+        await Actor.pushData(row);
+        seenIds.add(row.marketId);
+        pushed += 1;
+        if (pushed > FREE_TIER_ITEMS) {
+            await Actor.charge({ eventName: 'market_row' }).catch(() => {});
+            chargedAfterFreeTier += 1;
+        }
+        if (pushed >= cap) break;
+    }
 }
 
 if (seenStore && pushed > 0) await seenStore.setValue('seen-condition-ids', [...seenIds]);
@@ -353,6 +385,7 @@ async function buildRow(m) {
     const tokenIds = parseJsonArray(m.clobTokenIds);
 
     const row = {
+        exchange: 'polymarket',
         conditionId: m.conditionId || null,
         slug: m.slug || null,
         question: m.question || null,

@@ -2,6 +2,8 @@
 
 Bulk pull Polymarket prediction markets at scale. Filter by category, keyword, tag, or fetch direct slugs and condition IDs. Each row ships with the full market metadata: question, outcomes, current YES and NO prices, 24h and lifetime volume, on book liquidity, end date, plus optional CLOB order book depth, recent trades, and a YES price history time series. JSON, CSV, or Excel. No third party API key. Pay per row.
 
+> **New, Dec 16 2026: PredictIt and Manifold too.** Set `otherExchanges` to `["predictit", "manifold"]` and the same search queries also return matching markets from both, in the same row format with an `exchange` field, so you can compare odds across three prediction markets in one run. Same price per row.
+>
 > **Price cut, Dec 10 2026:** market rows now cost $0.002, down from $0.005 (60% less). Order book, trades, price history and top holders still cost nothing extra.
 
 > **New, Dec 4 2026: smart money per market.** Turn on `includeTopHolders` and each market lists its biggest holders on every side, flags which of them are among Polymarket's **500 most profitable traders this month**, and names the side those traders back with real money (`smartMoneySide`). No extra charge.
@@ -85,6 +87,19 @@ Each row gets the largest holders of every outcome, matched by wallet against Po
 ```
 
 `topTradersHolding` counts how many of the month's top 500 traders are among the 50 largest holders of each side, and `topTraderValueUsd` adds up their position value. `smartMoneySide` is set only when top traders hold at least $1,000 on one side and at least twice the dollars on every other side; otherwise it is `null` (split or no signal). It is weighted by dollars, not heads, so 9 small holders can lose to 3 big ones. On 2026-12-04, 13 top-500 traders held $1.36M of No on "Will Benjamin Netanyahu be the next Prime Minister of Israel" and none held Yes.
+
+### PredictIt and Manifold (`otherExchanges`)
+
+Add `"otherExchanges": ["predictit", "manifold"]` and your `searchQueries` also run against two more exchanges. Rows share the Polymarket layout (`question`, `outcomes`, `outcomePrices`, `endDate`, `url`) plus `exchange`:
+
+- **PredictIt** (`exchange: "predictit"`): real-money US political markets. One row per contract, so "Who will win the 2028 Republican nomination?" gives one row per candidate with `outcome`, the last price, and best buy and sell prices for Yes and No. PredictIt's public feed has no volume, so volume fields are `null`. With no query, every open contract is returned (about 540).
+- **Manifold** (`exchange: "manifold"`): play-money markets on almost any topic, with probability, 24h and total volume (in MANA), liquidity and unique bettors. With no query, the busiest markets of the last 24 hours. `currency` says `MANA (play money)` so it is never mistaken for dollars.
+
+```json
+{ "searchQueries": ["2028 presidential"], "otherExchanges": ["predictit", "manifold"], "maxItemsTotal": 60 }
+```
+
+Order book, trades, price history and top holders are Polymarket-only.
 
 ---
 
