@@ -116,11 +116,25 @@
             "minimum": 1,
             "maximum": 5000
         },
-        "dedupe": {
-            "title": "Deduplicate across runs",
+        "changesOnly": {
+            "title": "Only new markets and price moves",
             "type": "boolean",
-            "description": "Skip market IDs pushed on previous runs. Stored in the key value store under SEEN_IDS. Turn off to snapshot every run, useful when tracking price moves over time.",
-            "default": true
+            "default": true,
+            "description": "Monitor mode. The first run for a set of filters returns every match as a baseline. Later runs return only markets that are new, or whose Yes price moved at least the minimum move below since they were last reported, with previousPrice and priceChangeSinceLastReport. You pay only for rows returned, so a quiet poll costs nothing. Turn off to get every market on every run."
+        },
+        "minMoveSinceLastReport": {
+            "title": "Minimum move since last report (points)",
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 100,
+            "description": "With changes-only mode, a market is reported again once its Yes price has moved this many percentage points (for example 3 = 0.42 to 0.45) since it was last reported. Slow drifts add up and still trigger."
+        },
+        "dedupe": {
+            "title": "New markets only (legacy)",
+            "type": "boolean",
+            "description": "Only used when \"Only new markets and price moves\" is off: skip market IDs pushed on any previous run. Most monitors want the default changes-only mode instead.",
+            "default": false
         },
         "includeTopHolders": {
             "title": "Top holders and smart money",

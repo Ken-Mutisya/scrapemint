@@ -58,7 +58,13 @@ const {
     sortBy = 'volume24hr',
     maxItemsPerSource = 100,
     maxItemsTotal = 200,
-    dedupe = true,
+    // Default monitor mode: first run is a baseline, later runs return only new
+    // markets and markets whose Yes price moved minMoveSinceLastReport points
+    // since they were last reported. `dedupe` is the old new-markets-only mode,
+    // kept for saved tasks that turn changesOnly off.
+    changesOnly = true,
+    minMoveSinceLastReport = 3,
+    dedupe = false,
     includeTopHolders = false,
     topHoldersPerOutcome = 10,
     proxyConfiguration: proxyInput,
@@ -81,7 +87,18 @@ const endpointPath = itemTypeNorm === 'events' ? 'events' : 'markets';
 await Actor.createProxyConfiguration(proxyInput);
 
 const store = await Actor.openKeyValueStore('polymarket-monitor-state');
-const seenState = (dedupe && (await store.getValue('SEEN_IDS'))) || [];
+const useLegacyDedupe = !changesOnly && dedupe;
+const seenState = (useLegacyDedupe && (await store.getValue('SEEN_IDS'))) || [];
+// Last reported Yes price per market, kept per watch (filters hashed into the
+// key) so two schedules with different filters never share a baseline.
+const { createHash } = await import('node:crypto');
+const watchKey = 'SNAP_' + createHash('sha1').update(JSON.stringify({
+    s: [...searchList].sort(), c: [...categoryList].sort(), t: [...rawTagIds].sort(), i: itemType, st: status,
+})).digest('hex').slice(0, 16);
+const snap = (await store.getValue(watchKey)) || {};
+const hadSnapshot = Object.keys(snap).length > 0;
+const moveThreshold = Math.max(0, Number(minMoveSinceLastReport) || 0);
+let unchanged = 0;
 const seen = new Set(seenState);
 const newSeen = new Set(seen);
 
@@ -105,23 +122,31 @@ for (const tagId of tagIdList) {
     await fetchAndPush(tagId);
 }
 
-if (dedupe) {
+{
+    // Keep the 20,000 most recently reported markets.
+    const entries = Object.entries(snap).sort((a, b) => b[1][1] - a[1][1]).slice(0, 20000);
+    await store.setValue(watchKey, Object.fromEntries(entries));
+}
+if (useLegacyDedupe) {
     const trimmed = [...newSeen].slice(-50_000);
     await store.setValue('SEEN_IDS', trimmed);
 }
 
-log.info(`Run complete. Pushed ${totalPushed}. seen=${totalSeen} filteredOut=${filteredOut} deduped=${deduped}`);
+log.info(`Run complete. Pushed ${totalPushed}. seen=${totalSeen} filteredOut=${filteredOut} deduped=${deduped} unchanged=${unchanged}${hadSnapshot ? '' : ' (first run for this watch: full baseline)'}`);
+if (changesOnly && hadSnapshot && totalPushed === 0) log.info(`No new markets and no price moves of ${moveThreshold}+ points since the last report. Nothing charged.`);
 await Promise.allSettled(__chargeJobs);
 await Actor.exit();
 
 async function fetchAndPush(tagId) {
     let offset = 0;
     let pulled = 0;
+    let scanned = 0; // in changesOnly mode the cap is markets watched, not rows returned
+    const capped = () => (changesOnly ? scanned : pulled) >= maxItemsPerSource;
 
-    while (pulled < maxItemsPerSource && totalPushed < maxItemsTotal) {
+    while (!capped() && totalPushed < maxItemsTotal) {
         const url = buildUrl(endpointPath, {
             ...statusParams,
-            limit: Math.min(PAGE_SIZE, maxItemsPerSource - pulled),
+            limit: Math.min(PAGE_SIZE, maxItemsPerSource - (changesOnly ? scanned : pulled)),
             offset,
             order: sortBy,
             ascending: 'false',
@@ -148,14 +173,25 @@ async function fetchAndPush(tagId) {
         if (!Array.isArray(batch) || batch.length === 0) break;
 
         for (const item of batch) {
-            if (pulled >= maxItemsPerSource || totalPushed >= maxItemsTotal) break;
+            if (capped() || totalPushed >= maxItemsTotal) break;
             totalSeen += 1;
+            scanned += 1;
 
             const row = itemTypeNorm === 'events' ? shapeEvent(item) : shapeMarket(item);
             if (!row) { filteredOut += 1; continue; }
             if (!passesFilters(row)) { filteredOut += 1; continue; }
 
-            if (dedupe && seen.has(row.id)) { deduped += 1; continue; }
+            if (useLegacyDedupe && seen.has(row.id)) { deduped += 1; continue; }
+
+            const price = row.kind === 'market' ? (row.outcomes[0]?.price ?? row.lastTradePrice) : null;
+            const prev = snap[row.id];
+            const move = prev && price != null && prev[0] != null ? Math.round((price - prev[0]) * 10000) / 100 : null;
+            const moved = move != null && Math.abs(move) >= moveThreshold && moveThreshold > 0;
+            row.changeType = !prev ? (hadSnapshot ? 'new' : 'baseline') : (moved ? 'moved' : 'unchanged');
+            row.previousPrice = prev ? prev[0] : null;
+            row.priceChangeSinceLastReport = move;
+            row.lastReportedAt = prev ? new Date(prev[1]).toISOString() : null;
+            if (changesOnly && prev && !moved) { unchanged += 1; continue; }
 
             if (board && row.kind === 'market' && row.conditionId) {
                 const th = await fetchTopHolders(getJson, {
@@ -172,6 +208,7 @@ async function fetchAndPush(tagId) {
             totalPushed += 1;
             pulled += 1;
             newSeen.add(row.id);
+            snap[row.id] = [price, Date.now()];
             maybeCharge();
         }
 
