@@ -1,5 +1,5 @@
 {
-    "_note": "New actor 2026-12-16. PROPOSED, NOT DEPLOYED: needs user approval. Market: khadinakbar/uspto-trademark-batch-search u30 35 ($0.005/result + extras for contacts), memo23/uspto-trademark-scraper 34 ($0.007 + $0.005 start), foxlabs/uspto-trademark-leads 16 ($0.006). Ours includes correspondent contacts at one price.",
+    "_note": "New actor 2026-12-16. Price approved by user 2026-12-16. Market: khadinakbar/uspto-trademark-batch-search u30 35 ($0.005/result + extras for contacts), memo23/uspto-trademark-scraper 34 ($0.007 + $0.005 start), foxlabs/uspto-trademark-leads 16 ($0.006). Ours includes correspondent contacts at one price.",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
         "actorChargeEvents": {
