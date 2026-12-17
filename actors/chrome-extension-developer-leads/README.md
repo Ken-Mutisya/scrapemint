@@ -111,7 +111,7 @@ Pay per developer row: a higher rate for rows with a published email or phone, a
 
 ## Notes
 
-- Extensions output and review rows are free for now. A price will be announced on this page before it starts.
+- Extensions output: **$0.002 per extension** and **$0.0003 per review** from January 2, 2027 (free until then). Developer lead prices are unchanged.
 - Reviews are the 10 newest per extension; the store loads older ones through a private interface this actor does not use.
 
 - Contact data reflects what publishers filed with the Chrome Web Store. EU trader-disclosure publishers carry the most detail (email, phone, address, legal entity); other publishers usually still publish a contact email.

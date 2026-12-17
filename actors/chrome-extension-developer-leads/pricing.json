@@ -1,5 +1,5 @@
 {
-    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin.",
+    "_note": "PUT this to /v2/acts/{actorId} as pricingInfos array entry. PAY_PER_EVENT only on BRONZE plan, startedAt 14+ days out. Apify auto-adds 20% margin. | 2026-12-18: user approved extension $0.002 and extension_review $0.0003 for the new Extensions output (competitors $0.0012-0.004 per extension, $0.0001-0.0005 per review). Existing developer prices unchanged. Effective 2027-01-02.",
     "_endpoint": "PUT https://api.apify.com/v2/acts/scrapemint~chrome-extension-developer-leads?token=CLI_TOKEN",
     "pricingModel": "PAY_PER_EVENT",
     "pricingPerEvent": {
@@ -13,8 +13,18 @@
                 "eventTitle": "Developer row",
                 "eventDescription": "One Chrome Web Store developer with website, user counts, and top extensions, without a published contact. First 2 rows per run are free.",
                 "eventPriceUsd": 0.004
+            },
+            "extension": {
+                "eventTitle": "Extension",
+                "eventDescription": "One Chrome Web Store extension (Extensions output) with users, rating, version, last update, size, languages, description, permissions and publisher contact.",
+                "eventPriceUsd": 0.002
+            },
+            "extension_review": {
+                "eventTitle": "Extension review",
+                "eventDescription": "One review of an extension (Include reviews on): author, stars, text, date and extension version.",
+                "eventPriceUsd": 0.0003
             }
         }
     },
-    "startedAt": "2026-07-24T00:00:00.000Z"
+    "startedAt": "2027-01-02T00:00:00.000Z"
 }

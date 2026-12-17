@@ -82,8 +82,9 @@ Pay per app. The first `qualified_lead` per run is free so you can validate outp
 | `listing` | App data, no public email or website | $0.01 |
 | `lead` | A public support email or a company website | $0.02 |
 | `qualified_lead` | A support email and reviews at or above the bar | $0.05 |
+| `review` | One merchant review (Include reviews on) | $0.001 from Jan 2, 2027 |
 
-Review rows are free for now. A per-review price will be announced on this page before it starts.
+Reviews: **$0.001 per review** from January 2, 2027 (free until then).
 
 Discovery is the keyless sitemap and app pages are light HTML, so runs are fast and a single run can return thousands of leads.
 
