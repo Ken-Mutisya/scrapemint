@@ -1,77 +1,126 @@
 {
-  "title": "Shopify App Store Developer Leads Input",
-  "type": "object",
-  "schemaVersion": 1,
-  "description": "Find Shopify apps by keyword and extract developer leads. Pay per lead.",
-  "properties": {
-    "keywords": {
-      "title": "Search keywords",
-      "type": "array",
-      "description": "Terms matched against app handles (e.g. email, upsell, reviews, wholesale, subscription).",
-      "editor": "stringList",
-      "prefill": [
-        "email",
-        "upsell",
-        "reviews"
-      ],
-      "default": []
+    "title": "Shopify App Store Developer Leads Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "description": "Find Shopify apps by keyword and extract developer leads. Pay per lead.",
+    "properties": {
+        "appUrls": {
+            "title": "App URLs",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Specific apps, as App Store links (apps.shopify.com/klaviyo-email-marketing) or handles. Use this for reviews of known apps; keywords below find apps by name.",
+            "prefill": [
+                "https://apps.shopify.com/klaviyo-email-marketing"
+            ],
+            "default": [],
+            "sectionCaption": "Apps"
+        },
+        "keywords": {
+            "title": "Or keywords",
+            "type": "array",
+            "description": "Terms matched against app handles (e.g. email, upsell, reviews, wholesale, subscription).",
+            "editor": "stringList",
+            "prefill": [
+                "email",
+                "upsell",
+                "reviews"
+            ],
+            "default": []
+        },
+        "maxLeads": {
+            "title": "Max leads",
+            "type": "integer",
+            "description": "Cap total leads scored per run. Kept small by default so a first run is cheap; raise it for a full pull.",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 5000,
+            "prefill": 25
+        },
+        "maxPerKeyword": {
+            "title": "Max per keyword",
+            "type": "integer",
+            "description": "Cap apps taken from each keyword (exact and prefix matches first).",
+            "default": 80,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "minReviews": {
+            "title": "Minimum reviews",
+            "type": "integer",
+            "description": "Drop apps with fewer reviews than this. Zero keeps everything.",
+            "default": 0,
+            "minimum": 0
+        },
+        "qualifiedMinReviews": {
+            "title": "Qualified review bar",
+            "type": "integer",
+            "description": "Reviews at or above this, with a support email, tier a lead as qualified_lead.",
+            "default": 10,
+            "minimum": 0
+        },
+        "requireEmail": {
+            "title": "Only apps with a support email",
+            "type": "boolean",
+            "description": "Skip apps whose listing has no public developer support email.",
+            "default": false
+        },
+        "concurrency": {
+            "title": "Concurrency",
+            "type": "integer",
+            "description": "App pages fetched in parallel.",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 20
+        },
+        "proxyConfiguration": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Apify proxy. Recommended at volume so the App Store does not rate limit a single IP.",
+            "editor": "proxy",
+            "prefill": {
+                "useApifyProxy": true
+            },
+            "default": {
+                "useApifyProxy": true
+            }
+        },
+        "includeReviews": {
+            "title": "Include reviews",
+            "type": "boolean",
+            "description": "Also collect each app's merchant reviews: stars, date, text, store name and country, time using the app and the developer's reply. One row per review.",
+            "default": false,
+            "sectionCaption": "Reviews"
+        },
+        "maxReviewsPerApp": {
+            "title": "Max reviews per app",
+            "type": "integer",
+            "description": "Stop each app's reviews after this many.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 20000
+        },
+        "reviewSort": {
+            "title": "Review order",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "newest",
+                "relevance"
+            ],
+            "enumTitles": [
+                "Newest first",
+                "Most relevant"
+            ],
+            "description": "Newest first on a schedule collects new reviews.",
+            "default": "newest"
+        },
+        "reviewRatings": {
+            "title": "Only these star ratings",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Optional, e.g. 1 and 2 for complaints only. Empty = all ratings.",
+            "default": []
+        }
     },
-    "maxLeads": {
-      "title": "Max leads",
-      "type": "integer",
-      "description": "Cap total leads scored per run. Kept small by default so a first run is cheap; raise it for a full pull.",
-      "default": 25,
-      "minimum": 1,
-      "maximum": 5000,
-      "prefill": 25
-    },
-    "maxPerKeyword": {
-      "title": "Max per keyword",
-      "type": "integer",
-      "description": "Cap apps taken from each keyword (exact and prefix matches first).",
-      "default": 80,
-      "minimum": 1,
-      "maximum": 500
-    },
-    "minReviews": {
-      "title": "Minimum reviews",
-      "type": "integer",
-      "description": "Drop apps with fewer reviews than this. Zero keeps everything.",
-      "default": 0,
-      "minimum": 0
-    },
-    "qualifiedMinReviews": {
-      "title": "Qualified review bar",
-      "type": "integer",
-      "description": "Reviews at or above this, with a support email, tier a lead as qualified_lead.",
-      "default": 10,
-      "minimum": 0
-    },
-    "requireEmail": {
-      "title": "Only apps with a support email",
-      "type": "boolean",
-      "description": "Skip apps whose listing has no public developer support email.",
-      "default": false
-    },
-    "concurrency": {
-      "title": "Concurrency",
-      "type": "integer",
-      "description": "App pages fetched in parallel.",
-      "default": 8,
-      "minimum": 1,
-      "maximum": 20
-    },
-    "proxyConfiguration": {
-      "title": "Proxy configuration",
-      "type": "object",
-      "description": "Apify proxy. Recommended at volume so the App Store does not rate limit a single IP.",
-      "editor": "proxy",
-      "prefill": {
-        "useApifyProxy": true
-      },
-      "default": {
-        "useApifyProxy": true
-      }
-    }
-  }
+    "required": []
 }
