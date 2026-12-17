@@ -1,32 +1,114 @@
 {
-    "title": "Vinted Scraper input",
+    "title": "Vinted & Poshmark Scraper input",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
+        "marketplace": {
+            "title": "Marketplace",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "vinted",
+                "poshmark",
+                "both"
+            ],
+            "enumTitles": [
+                "Vinted",
+                "Poshmark (US)",
+                "Both: Vinted and Poshmark"
+            ],
+            "description": "Where the search terms run. Poshmark covers poshmark.com (US, prices in USD). URLs below always go to their own site.",
+            "default": "vinted",
+            "sectionCaption": "Search"
+        },
         "queries": {
             "title": "Search terms",
             "type": "array",
-            "description": "One Vinted search per term, e.g. nike jacket, levis 501, adidas samba, zara dress.",
+            "description": "One search per term, e.g. nike jacket, levis 501, lululemon leggings, coach bag.",
             "editor": "stringList",
             "prefill": [
                 "nike jacket"
             ],
-            "default": [],
-            "sectionCaption": "Search"
+            "default": []
+        },
+        "poshmarkStatus": {
+            "title": "Poshmark listings",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "available",
+                "sold",
+                "all"
+            ],
+            "enumTitles": [
+                "For sale",
+                "Sold (sold prices and dates)",
+                "All"
+            ],
+            "description": "Poshmark only. Sold listings give real sold prices with the sale date, for resale comps and pricing.",
+            "default": "available"
         },
         "country": {
             "title": "Vinted site",
             "type": "string",
             "editor": "select",
-            "enum": ["uk", "fr", "de", "es", "it", "nl", "be", "at", "pl", "pt", "lt", "cz", "sk", "hu", "ro", "se", "dk", "fi", "gr", "hr", "ie", "lu", "us"],
-            "enumTitles": ["United Kingdom", "France", "Germany", "Spain", "Italy", "Netherlands", "Belgium", "Austria", "Poland", "Portugal", "Lithuania", "Czechia", "Slovakia", "Hungary", "Romania", "Sweden", "Denmark", "Finland", "Greece", "Croatia", "Ireland", "Luxembourg", "United States"],
-            "description": "Which country's Vinted to search for the search terms. Prices come in that site's currency.",
+            "enum": [
+                "uk",
+                "fr",
+                "de",
+                "es",
+                "it",
+                "nl",
+                "be",
+                "at",
+                "pl",
+                "pt",
+                "lt",
+                "cz",
+                "sk",
+                "hu",
+                "ro",
+                "se",
+                "dk",
+                "fi",
+                "gr",
+                "hr",
+                "ie",
+                "lu",
+                "us"
+            ],
+            "enumTitles": [
+                "United Kingdom",
+                "France",
+                "Germany",
+                "Spain",
+                "Italy",
+                "Netherlands",
+                "Belgium",
+                "Austria",
+                "Poland",
+                "Portugal",
+                "Lithuania",
+                "Czechia",
+                "Slovakia",
+                "Hungary",
+                "Romania",
+                "Sweden",
+                "Denmark",
+                "Finland",
+                "Greece",
+                "Croatia",
+                "Ireland",
+                "Luxembourg",
+                "United States"
+            ],
+            "description": "Which country's Vinted to search. Prices come in that site's currency. Poshmark is always US.",
             "default": "uk"
         },
         "searchUrls": {
-            "title": "Or Vinted catalog URLs",
+            "title": "Or page URLs",
             "type": "array",
-            "description": "Catalog pages copied from any Vinted site with your filters set (brand, size, condition, colour, category, price), e.g. vinted.fr/catalog?search_text=...&brand_ids[]=53.",
+            "description": "Vinted catalog pages with your filters set (vinted.fr/catalog?search_text=...&brand_ids[]=53), or any poshmark.com search, brand, category or closet page (poshmark.com/closet/username).",
             "editor": "stringList",
             "default": []
         },
@@ -34,8 +116,18 @@
             "title": "Sort by",
             "type": "string",
             "editor": "select",
-            "enum": ["relevance", "newest", "price_asc", "price_desc"],
-            "enumTitles": ["Relevance", "Newest first", "Price: low to high", "Price: high to low"],
+            "enum": [
+                "relevance",
+                "newest",
+                "price_asc",
+                "price_desc"
+            ],
+            "enumTitles": [
+                "Relevance",
+                "Newest first",
+                "Price: low to high",
+                "Price: high to low"
+            ],
             "description": "Order of results for search terms. Newest first on a schedule collects new listings.",
             "default": "relevance",
             "sectionCaption": "Filters"
@@ -55,14 +147,14 @@
         "includeDetails": {
             "title": "Description and seller",
             "type": "boolean",
-            "description": "Reads each item page for the full description, category, colour, material, upload time and the seller's name, review count and rating. Costs $0.002 per item instead of $0.0008.",
+            "description": "Vinted only: reads each item page for the full description, category, colour, material, upload time and the seller's name, review count and rating. Costs $0.002 per item instead of $0.0008. Poshmark rows already include the description, category and seller.",
             "default": false,
             "sectionCaption": "Output"
         },
         "maxItemsPerSearch": {
             "title": "Max items per search",
             "type": "integer",
-            "description": "Stop each search after this many items. Vinted shows 960 per search; bigger searches are split by price automatically.",
+            "description": "Stop each search after this many items. Vinted shows 960 per search (bigger searches are split by price automatically); Poshmark shows up to 5,000.",
             "default": 200,
             "minimum": 1
         }

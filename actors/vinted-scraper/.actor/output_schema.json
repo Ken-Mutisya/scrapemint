@@ -1,13 +1,13 @@
 {
     "actorOutputSchemaVersion": 1,
-    "title": "Vinted items",
+    "title": "Vinted and Poshmark items",
     "description": "One row per listing.",
     "type": "object",
     "properties": {
         "items": {
             "type": "string",
             "title": "Items",
-            "description": "Title, brand, size, condition, price, buyer fee, total, favourites, photos, seller id, and with details on the description and seller rating.",
+            "description": "Title, brand, size, condition, price, favourites, photos and seller. Vinted adds buyer fee and total; Poshmark adds sold date, original price, likes, shares and description.",
             "template": "{{links.apiDefaultDatasetUrl}}/items"
         },
         "summary": {

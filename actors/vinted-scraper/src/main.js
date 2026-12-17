@@ -24,6 +24,10 @@
 // "value"}}) and the seller block (name, feedback_count,
 // feedback_reputation 0-1, business).
 //
+// Poshmark (US) is in src/poshmark.js: active or sold listings, charged as
+// item. marketplace = vinted | poshmark | both picks where search terms go;
+// URLs go to whichever site they belong to.
+//
 // No key, no proxy.
 //
 // Pay per event
@@ -34,6 +38,7 @@
 // No start fee. A search with no results is free.
 
 import { Actor, log } from 'apify';
+import { isPoshmarkUrl, buildPoshmarkSearches, poshmarkSearch, poshmarkRow } from './poshmark.js';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 const PER_PAGE = 96;
@@ -64,7 +69,10 @@ const {
     maxPrice = null,
     includeDetails = false,
     maxItemsPerSearch = 200,
+    marketplace = 'vinted',
+    poshmarkStatus = 'available',
 } = input;
+const market = ['vinted', 'poshmark', 'both'].includes(marketplace) ? marketplace : 'vinted';
 
 const list = (v) => (Array.isArray(v) ? v : String(v || '').split(/[\n,]/)).map((x) => (typeof x === 'object' && x ? x.url : String(x)).trim()).filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -123,18 +131,21 @@ async function catalogPage(url) {
 
 function buildSearches(qs = list(queries)) {
     const out = [];
+    const poshUrls = [];
     for (const u of list(searchUrls)) {
         let url;
         try { url = new URL(u); } catch { url = null; }
+        if (url && isPoshmarkUrl(url)) { poshUrls.push(url); continue; }
         if (!url || !/(^|\.)vinted\.[a-z.]+$/.test(url.hostname) || !url.pathname.startsWith('/catalog')) {
-            out.push({ error: `Not a Vinted catalog URL (vinted.xx/catalog?search_text=...): ${u}` });
+            out.push({ error: `Not a Vinted catalog URL (vinted.xx/catalog?search_text=...) or a poshmark.com page: ${u}` });
             continue;
         }
         url.searchParams.delete('page');
         out.push({ url, label: u });
     }
     const host = DOMAINS[String(country).toLowerCase()] || DOMAINS.uk;
-    for (const q of qs) {
+    out.push(...buildPoshmarkSearches({ urls: poshUrls, queries: market === 'vinted' ? [] : qs, sortBy, status: poshmarkStatus, minPrice, maxPrice }));
+    for (const q of market === 'poshmark' ? [] : qs) {
         const url = new URL(`https://${host}/catalog`);
         url.searchParams.set('search_text', q);
         if (SORT[sortBy] && sortBy !== 'relevance') url.searchParams.set('order', SORT[sortBy]);
@@ -228,6 +239,7 @@ function row(x, host, search) {
         imageUrl: p.photos?.[0]?.url || p.thumbnailUrl || null,
         imageUrls: (p.photos || []).map((ph) => ph.url).filter(Boolean),
         site: host.replace('www.', ''),
+        marketplace: 'vinted',
         search,
         scrapedAt: new Date().toISOString(),
     };
@@ -282,7 +294,7 @@ async function charge(eventName) {
 }
 
 const searches = buildSearches();
-if (!searches.length) searches.push(...buildSearches(['nike jacket']));
+if (!searches.length) searches.push(...buildSearches([market === 'poshmark' ? 'lululemon leggings' : 'nike jacket']));
 
 for (const s of searches) {
     if (!keepGoing) break;
@@ -293,19 +305,21 @@ for (const s of searches) {
         continue;
     }
     const host = s.url.hostname;
+    const posh = s.market === 'poshmark';
     const seen = new Set();
     let count = 0;
     const stats = {};
     try {
-        for await (const batch of search(s, stats, () => (keepGoing ? perSearch - count : 0))) {
+        const pages = posh ? poshmarkSearch(s, stats) : search(s, stats, () => (keepGoing ? perSearch - count : 0));
+        for await (const batch of pages) {
             const rows = [];
             for (const x of batch) {
                 const id = x?.productItem?.id ?? x?.id;
                 if (!id || seen.has(id) || count + rows.length >= perSearch) continue;
                 seen.add(id);
-                rows.push(row(x, host, s.label));
+                rows.push(posh ? poshmarkRow(x, s.label) : row(x, host, s.label));
             }
-            if (includeDetails) for (let i = 0; i < rows.length; i += 4) { await Promise.all(rows.slice(i, i + 4).map(addDetails)); await sleep(300); }
+            if (includeDetails && !posh) for (let i = 0; i < rows.length; i += 4) { await Promise.all(rows.slice(i, i + 4).map(addDetails)); await sleep(300); }
             for (const r of rows) {
                 await Actor.pushData(r);
                 items += 1;
@@ -318,7 +332,8 @@ for (const s of searches) {
         log.warning(`${s.label}: ${err?.message}`);
         failures.push({ search: s.label, error: String(err?.message || err) });
         const refused = /HTTP (403|429)/.test(String(err?.message));
-        await Actor.pushData({ rowType: 'error', search: s.label, error: refused ? "Vinted refused this run's server (HTTP 403), which happens to a small share of runs. Run it again. Not charged." : `${err?.message}. Not charged.` });
+        const site = posh ? 'Poshmark' : 'Vinted';
+        await Actor.pushData({ rowType: 'error', search: s.label, error: refused ? `${site} refused this run's server (HTTP 403), which happens to a small share of runs. Run it again. Not charged.` : `${err?.message}. Not charged.` });
     }
     log.info(`${s.label}: ${count} item(s).`);
     perSearchCounts.push({ search: s.label, items: count });

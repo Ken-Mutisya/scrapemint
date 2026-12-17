@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "vinted-scraper",
-    "title": "Vinted Scraper: Prices, Brands & Sellers",
-    "description": "Vinted listings from any country site for a search term or catalog URL: price, buyer fee and total, brand, size, condition, favourites, photos and seller. Optional description, colour, material, upload time and seller rating. Past the 960 cap. $0.0008 per item.",
+    "title": "Vinted & Poshmark Scraper: Prices, Sold Comps",
+    "description": "Vinted listings from any country site and Poshmark listings, including sold prices and sale dates: price, brand, size, condition, likes, photos and seller. Search, brand or closet URLs. $0.0008 per item.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",
