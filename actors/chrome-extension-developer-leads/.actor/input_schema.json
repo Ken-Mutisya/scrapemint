@@ -3,12 +3,37 @@
     "type": "object",
     "schemaVersion": 1,
     "properties": {
+        "outputMode": {
+            "title": "Output",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "developers",
+                "extensions"
+            ],
+            "enumTitles": [
+                "Developer leads (one row per publisher)",
+                "Extensions (one row per extension)"
+            ],
+            "description": "Developer leads groups extensions by publisher with contact details. Extensions gives each extension's users, rating, version, last update, size, permissions, description and publisher contact.",
+            "default": "developers",
+            "sectionCaption": "Output"
+        },
+        "extensionUrls": {
+            "title": "Extension URLs",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Specific extensions, as Chrome Web Store links or 32-letter IDs. Best with the Extensions output.",
+            "default": []
+        },
         "keywords": {
             "title": "Search keywords",
             "type": "array",
             "description": "Chrome Web Store search terms, e.g. crm, screenshot, seo. Each keyword is searched separately and results are merged per developer.",
             "editor": "stringList",
-            "prefill": ["crm"],
+            "prefill": [
+                "crm"
+            ],
             "default": []
         },
         "categories": {
@@ -43,6 +68,20 @@
             "title": "Skip developers seen in previous runs",
             "type": "boolean",
             "description": "Remember returned developers across runs and skip them. Turn on for scheduled prospecting.",
+            "default": false
+        },
+        "maxExtensions": {
+            "title": "Max extensions",
+            "type": "integer",
+            "description": "Extensions output: cap on extension rows.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 2000
+        },
+        "includeReviews": {
+            "title": "Include reviews",
+            "type": "boolean",
+            "description": "Extensions output: adds each extension's star breakdown and its 10 newest reviews (one row each: author, stars, text, date, version).",
             "default": false
         }
     },

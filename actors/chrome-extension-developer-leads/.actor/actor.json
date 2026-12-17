@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "chrome-extension-developer-leads",
-    "title": "Chrome Extension Developer Leads: Publisher Contacts",
-    "description": "Lead lists of Chrome Web Store extension developers: search by keyword or category and get one row per developer with contact email, phone and legal entity where published, website, user counts, and their top extensions. Keyless, no browser, contacts come from the store itself. Pay per developer.",
+    "title": "Chrome Web Store Scraper: Extensions, Reviews & Leads",
+    "description": "Chrome Web Store extensions by link, keyword or category: users, rating, version, last update, permissions, description and reviews, or one lead row per publisher with email, phone, address and website. No login, no proxy.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

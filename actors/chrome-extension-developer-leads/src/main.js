@@ -15,8 +15,16 @@
 // Buyers: devtool/API/SaaS vendors selling to extension builders, AI-tooling
 // companies, martech agencies, and recruiters sourcing shipped-product devs.
 //
+// Extensions mode (outputMode = extensions) returns one row per extension
+// instead: users, rating, version, last update, size, languages, category,
+// descriptions, manifest permissions and the publisher's contact. With
+// includeReviews, the extension's /reviews page adds the star histogram
+// (ds:1) and its 10 newest reviews (ds:2), one row each. Further review pages
+// need a private RPC and are not fetched.
+//
 // Pay per event
 // -------------
+//   extension ($?) / extension_review ($?) in extensions mode (pending pricing).
 //   developer_contact_row ($0.01) per developer pushed WITH an email or phone.
 //   developer_row ($0.004) for the rest. First 2 rows per run are free.
 
@@ -45,20 +53,27 @@ const {
     followRelated = true,
     concurrency = 6,
     dedupe = false,
+    outputMode = 'developers',
+    extensionUrls = [],
+    maxExtensions = 50,
+    includeReviews = false,
 } = input;
+const extMode = outputMode === 'extensions';
 
 const asList = (v) => (Array.isArray(v) ? v : String(v || '').split(/[\n,]/))
     .map((s) => String(s || '').trim()).filter(Boolean);
 const kws = [...new Set(asList(keywords))];
 const cats = [...new Set(asList(categories).map((c) => c.toLowerCase().replace(/^\/+|\/+$/g, '')))];
-if (kws.length === 0 && cats.length === 0) {
-    throw new Error('Provide at least one keyword (e.g. ["crm","screenshot"]) or category (e.g. ["productivity/workflow"]).');
+const directIds = [...new Set(asList(extensionUrls).map((u) => (String(u).match(/(?:^|\/)([a-p]{32})(?:[/?#]|$)/) || [])[1]).filter(Boolean))];
+if (kws.length === 0 && cats.length === 0 && directIds.length === 0) {
+    throw new Error('Provide extension URLs, or at least one keyword (e.g. ["crm","screenshot"]) or category (e.g. ["productivity/workflow"]).');
 }
+const extCap = Math.max(1, Math.min(2000, Number(maxExtensions) || 50));
 const minU = Math.max(0, Number(minUsers) || 0);
 const cap = Math.max(1, Math.min(HARD_CAP, Number(maxDevelopers) || 50));
 const pool = Math.max(1, Math.min(12, Number(concurrency) || 6));
 // Each detail page is one ~700KB HTTP fetch; bound total work per run.
-const detailCap = Math.min(1500, cap * 3);
+const detailCap = extMode ? Math.min(3000, Math.max(extCap + 5, Math.ceil(extCap * 1.3))) : Math.min(1500, cap * 3);
 
 const seenStore = dedupe ? await Actor.openKeyValueStore('chrome-developers-seen') : null;
 const seen = new Set();
@@ -68,6 +83,7 @@ if (seenStore) for (const id of (await seenStore.getValue('seen-developers')) ||
 const queue = []; // extension ids in discovery order (listing order ~ popularity)
 const queued = new Set();
 const enqueue = (id) => { if (id && !queued.has(id)) { queued.add(id); queue.push(id); } };
+for (const id of directIds) enqueue(id);
 
 for (const cat of cats) {
     if (pastDeadline()) break;
@@ -92,6 +108,7 @@ function harvestIds(html) {
 
 // ---------- Stage 2: fetch detail pages, aggregate per developer ----------
 const developers = new Map(); // devKey -> aggregate
+const extRows = new Map(); // extId -> extension row (extensions mode)
 let fetched = 0;
 
 async function processDetail(extId) {
@@ -99,13 +116,15 @@ async function processDetail(extId) {
     fetched += 1;
     if (!html) return;
     // One-hop fan-out: related extensions on the detail page extend discovery.
-    if (followRelated && queue.length < detailCap) harvestIds(html);
+    // Apps named directly with no search: return just those, no related fan-out.
+    if (followRelated && queue.length < detailCap && (kws.length || cats.length)) harvestIds(html);
 
     const blob = extractBlob(html);
     if (!blob) { log.debug(`no data blob for ${extId}`); return; }
     const ext = blob[0] || [];
     const dev = blob[10] || [];
     const email = cleanEmail(dev[0]);
+    if (extMode) extRows.set(extId, extensionRow(extId, blob));
     const devKey = dev[10] || email || cleanStr(dev[5]) || `ext:${extId}`;
 
     let agg = developers.get(devKey);
@@ -161,6 +180,11 @@ async function worker() {
 await Promise.all(Array.from({ length: pool }, worker));
 log.info(`Fetched ${fetched} detail pages, ${developers.size} distinct developers.`);
 
+if (extMode) {
+    await outputExtensions();
+    await Actor.exit();
+}
+
 // ---------- Stage 3: filter, rank, cap ----------
 let leads = [...developers.values()].filter((d) => d.totalUsers >= minU);
 if (seen.size) leads = leads.filter((d) => !seen.has(d.devKey));
@@ -208,6 +232,102 @@ for (const d of leads) {
 if (seenStore) await seenStore.setValue('seen-developers', [...seen].slice(-50000));
 log.info(`Done. ${rowsPushed} developer row(s) pushed: ${contactRows} with contact, ${basicRows} without (${Math.max(0, rowsPushed - FREE_TIER_ROWS)} chargeable max).`);
 await Actor.exit();
+
+// ---------- extensions mode ----------
+
+async function outputExtensions() {
+    let rows = [...extRows.values()].filter((r) => directIds.includes(r.extensionId) || r.users >= minU);
+    rows.sort((a, b) => (directIds.includes(b.extensionId) - directIds.includes(a.extensionId)) || b.users - a.users);
+    rows = rows.slice(0, extCap);
+    let pushed = 0; let reviews = 0;
+    for (const r of rows) {
+        if (pastDeadline()) break;
+        let revs = [];
+        if (includeReviews && r.ratingCount) {
+            const html = await fetchText(`${BASE}/detail/${r.extensionId}/reviews`);
+            const parsed = html ? parseReviewsPage(html) : null;
+            if (parsed) { r.ratingHistogram = parsed.histogram; revs = parsed.reviews; }
+        }
+        await Actor.pushData(r);
+        await chargeEvent('extension');
+        pushed += 1;
+        for (const v of revs) {
+            await Actor.pushData({ rowType: 'review', extensionId: r.extensionId, extensionTitle: r.title, ...v, scrapedAt: new Date().toISOString() });
+            await chargeEvent('extension_review');
+            reviews += 1;
+        }
+    }
+    log.info(`Done. ${pushed} extension row(s), ${reviews} review row(s).`);
+}
+
+async function chargeEvent(eventName) {
+    try { await Actor.charge({ eventName }); } catch (err) { log.warning(`charge failed: ${err?.message}`); }
+}
+
+function isoFromSecs(t) { return Array.isArray(t) && Number(t[0]) ? new Date(Number(t[0]) * 1000).toISOString() : null; }
+
+function extensionRow(extId, blob) {
+    const ext = blob[0] || [];
+    const dev = blob[10] || [];
+    let manifest = null;
+    try { manifest = ext[18] ? JSON.parse(String(ext[18]).replace(/,\s*([}\]])/g, '$1')) : null; } catch { manifest = null; }
+    const perms = (x) => (Array.isArray(x) ? x.filter((p) => typeof p === 'string') : []);
+    return {
+        rowType: 'extension',
+        extensionId: extId,
+        title: cleanStr(ext[2]),
+        url: `${BASE}/detail/${extId}`,
+        users: Number(ext[14]) || 0,
+        rating: typeof ext[3] === 'number' ? Math.round(ext[3] * 100) / 100 : null,
+        ratingCount: Number(ext[4]) || 0,
+        category: Array.isArray(ext[11]) ? ext[11][0] || null : null,
+        shortDescription: cleanStr(ext[6]),
+        description: blob[6] ? String(blob[6]).trim().slice(0, 20000) : null,
+        version: cleanStr(blob[13]),
+        lastUpdated: isoFromSecs(blob[14]),
+        size: cleanStr(blob[15]),
+        languages: Array.isArray(blob[16]) ? blob[16] : [],
+        manifestVersion: manifest?.manifest_version ?? null,
+        permissions: perms(manifest?.permissions),
+        hostPermissions: [...perms(manifest?.host_permissions), ...perms(manifest?.optional_host_permissions)],
+        optionalPermissions: perms(manifest?.optional_permissions),
+        website: siteUrl(ext[7]),
+        supportUrl: siteUrl(blob[26]),
+        privacyPolicyUrl: siteUrl(blob[33]),
+        developer: cleanStr(dev[5]) || cleanStr(dev[7]) || null,
+        developerLegalName: cleanStr(dev[6]) || null,
+        developerEmail: cleanEmail(dev[0]),
+        developerPhone: cleanStr(dev[9]) || null,
+        developerAddress: dev[1] ? String(dev[1]).replace(/\n/g, ', ').trim() : null,
+        isTrader: dev[3] === 1,
+        iconUrl: typeof ext[1] === 'string' ? ext[1] : null,
+        scrapedAt: new Date().toISOString(),
+    };
+}
+
+function dsBlob(html, key) {
+    const m = html.match(new RegExp(`AF_initDataCallback\\(\\{key: '${key}'.*?data:(\\[.*?\\]), sideChannel`, 's'));
+    if (!m) return null;
+    try { return JSON.parse(m[1]); } catch { return null; }
+}
+
+function parseReviewsPage(html) {
+    const hist = dsBlob(html, 'ds:1');
+    const histogram = {};
+    for (const [stars, n] of (hist?.[0]?.[0]?.[0] || [])) histogram[`${stars}`] = n;
+    const list = dsBlob(html, 'ds:2')?.[1] || [];
+    const reviews = list.filter(Array.isArray).map((r) => ({
+        reviewId: r[0] || null,
+        author: Array.isArray(r[1]) ? r[1][0] || null : null,
+        rating: Number(r[2]) || null,
+        text: r[3] ? String(r[3]).trim() : null,
+        date: isoFromSecs(r[4]),
+        updated: isoFromSecs(r[5]),
+        extensionVersion: r[11] || null,
+        language: r[13] || null,
+    }));
+    return { histogram, reviews };
+}
 
 // ---------- parsing ----------
 
