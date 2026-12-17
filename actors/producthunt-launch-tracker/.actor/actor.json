@@ -1,8 +1,8 @@
 {
     "actorSpecification": 1,
     "name": "producthunt-launch-tracker",
-    "title": "Product Hunt Launch Tracker: New Launches and Topic Alerts",
-    "description": "Track new Product Hunt launches with name, tagline, product link and hunter \u2014 no signup, works immediately. Add a free developer token for vote counts, comment counts, topics and makers. Filter by keyword and age, dedupe across runs for a clean alert feed. Pay per launch.",
+    "title": "Product Hunt Scraper: Daily Launches & Topic Alerts",
+    "description": "Track new Product Hunt launches with name, tagline, product link and hunter — no signup, works immediately. Add a free developer token for vote counts, comment counts, topics and makers. Filter by keyword and age, dedupe across runs for a clean alert feed. Pay per launch.",
     "version": "0.1",
     "buildTag": "latest",
     "input": "./input_schema.json",

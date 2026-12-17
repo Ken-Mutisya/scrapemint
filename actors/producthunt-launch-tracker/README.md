@@ -1,4 +1,4 @@
-# Product Hunt Launch Tracker: New Launches and Topic Alerts
+# Product Hunt Scraper: Daily Launches & Topic Alerts
 
 Track new Product Hunt launches and get a clean alert feed of what shipped: name, tagline, product link, outbound link and who hunted it.
 
