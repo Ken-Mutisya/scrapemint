@@ -11,6 +11,13 @@
 // (for/with/without/vs/near). Results are deduped across modifiers and
 // emitted one row per unique suggestion. No login, no API key, no browser.
 //
+// People also ask (optional, src/paa.js): the seed's Google results page,
+// fetched through Apify's GOOGLE_SERP proxy ($0.0025 per page), gives its
+// "People also ask" questions and "People also search for" related searches,
+// one row each (same suggestion_row event). paaDepth > 1 searches each
+// question found for the next layer. SERP spend is capped at 70% of charged
+// revenue by proxy-guard, so a page is only fetched while rows pay for it.
+//
 // Pay per event
 // -------------
 //   suggestion_row ($0.001) charged when a suggestion row is pushed.
@@ -18,6 +25,10 @@
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
+import { ProxyGuard } from './proxy-guard.js';
+import { parsePaa, isBlockedSerp, serpUrl } from './paa.js';
+
+const ROW_PRICE = 0.001;
 
 const FREE_TIER_ROWS = 1;
 const HARD_CAP = 20000;
@@ -46,6 +57,11 @@ const {
     maxRowsPerKeyword = 400,
     maxRows = 2000,
     proxyConfiguration: proxyInput,
+    includeAutocomplete = true,
+    includePeopleAlsoAsk = false,
+    includeRelatedSearches = true,
+    paaDepth = 1,
+    maxPaaQuestionsPerKeyword = 40,
 } = input;
 
 const seeds = (Array.isArray(keywords) ? keywords : [keywords])
@@ -100,6 +116,7 @@ async function flushRow(row) {
     if (totalRowsPushed > FREE_TIER_ROWS) {
         try {
             await Actor.charge({ eventName: 'suggestion_row' });
+            guard?.addRevenue(ROW_PRICE);
         } catch (err) {
             log.warning(`charge failed: ${err?.message}`);
         }
@@ -115,8 +132,61 @@ function buildModifierQueries(seed) {
     return queries;
 }
 
+const guard = includePeopleAlsoAsk ? new ProxyGuard({ tiers: ['serp'], share: 0.7, floorUsd: 0.01, isBlocked: isBlockedSerp }) : null;
+const depthCap = Math.max(1, Math.min(3, Number(paaDepth) || 1));
+const paaCap = Math.max(1, Math.min(500, Number(maxPaaQuestionsPerKeyword) || 40));
+
+// People also ask + related searches for one seed, breadth first.
+async function peopleAlsoAsk(seed, seen, room) {
+    let pushed = 0;
+    let questions = 0;
+    const asked = new Set();
+    let layer = [seed];
+    for (let depth = 1; depth <= depthCap && layer.length; depth++) {
+        const next = [];
+        for (const q of layer) {
+            if (room() - pushed <= 0 || questions >= paaCap) return pushed;
+            if (deadlineMs && Date.now() > deadlineMs) return pushed;
+            if (asked.has(q.toLowerCase())) continue;
+            asked.add(q.toLowerCase());
+            if (!guard.canSpend('serp')) return pushed;
+            const res = await guard.get(serpUrl(q, hl, gl), { timeoutMs: 60_000 });
+            if (!res) { log.warning(`People also ask: no Google page for "${q}" (blocked or proxy budget). Skipped.`); continue; }
+            const { questions: qs, related } = parsePaa(res.body);
+            const rows = [
+                ...qs.map((t, i) => ({ t, kind: 'people_also_ask', i })),
+                ...(includeRelatedSearches ? related.map((t, i) => ({ t, kind: 'related_search', i })) : []),
+            ];
+            for (const { t, kind, i } of rows) {
+                const key = t.toLowerCase();
+                if (key === seed || seen.has(key)) continue;
+                if (kind === 'people_also_ask') { if (questions >= paaCap) continue; questions += 1; next.push(t); }
+                if (room() - pushed <= 0) return pushed;
+                seen.add(key);
+                await flushRow({
+                    suggestion: t,
+                    seedKeyword: seed,
+                    modifier: kind,
+                    position: i + 1,
+                    wordCount: t.split(/\s+/).length,
+                    source: kind === 'people_also_ask' ? 'google_people_also_ask' : 'google_related_searches',
+                    isQuestion: kind === 'people_also_ask',
+                    depth,
+                    parentQuery: q,
+                    language: hl,
+                    country: gl,
+                    scrapedAt,
+                });
+                pushed += 1;
+            }
+        }
+        layer = next;
+    }
+    return pushed;
+}
+
 const scrapedAt = new Date().toISOString();
-log.info(`Expanding ${seeds.length} seed keyword(s) from ${source === 'youtube' ? 'YouTube' : 'Google'} autocomplete (${hl}/${gl}).`);
+log.info(`Expanding ${seeds.length} seed keyword(s)${includeAutocomplete ? ` via ${source === 'youtube' ? 'YouTube' : 'Google'} autocomplete` : ''}${guard ? ' with People also ask' : ''} (${hl}/${gl}).`);
 
 let stopped = false;
 for (const seed of seeds) {
@@ -124,7 +194,12 @@ for (const seed of seeds) {
     const seen = new Set();
     let pushedForSeed = 0;
     let failures = 0;
-    for (const { query, modifier } of buildModifierQueries(seed)) {
+    if (guard && source !== 'youtube') {
+        const n = await peopleAlsoAsk(seed, seen, () => Math.min(cap - totalRowsPushed, perSeedCap - pushedForSeed));
+        pushedForSeed += n;
+        log.info(`Seed "${seed}": ${n} People also ask / related search row(s).`);
+    }
+    for (const { query, modifier } of (includeAutocomplete ? buildModifierQueries(seed) : [])) {
         if (totalRowsPushed >= cap || pushedForSeed >= perSeedCap) break;
         if (deadlineMs && Date.now() > deadlineMs) {
             log.warning('Approaching run timeout; stopping early with results so far.');
@@ -169,6 +244,7 @@ for (const seed of seeds) {
     log.info(`Seed "${seed}": ${pushedForSeed} unique suggestion(s).`);
 }
 
+if (guard) await Actor.setValue('SUMMARY', { rows: totalRowsPushed, ...guard.report() });
 log.info(`Done. Pushed ${totalRowsPushed} suggestion row(s); ${Math.max(0, totalRowsPushed - FREE_TIER_ROWS)} chargeable.`);
 await Actor.exit();
 

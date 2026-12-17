@@ -8,16 +8,59 @@
             "type": "array",
             "description": "One or more seed keywords to expand, e.g. \"project management software\". Each seed is fanned out through the enabled modifiers.",
             "editor": "stringList",
-            "prefill": ["project management software"]
+            "prefill": [
+                "project management software"
+            ]
+        },
+        "includePeopleAlsoAsk": {
+            "title": "People also ask questions",
+            "type": "boolean",
+            "description": "Also read each seed's Google results page for its People Also Ask questions (and related searches below). One row per question, same price as a suggestion. Question layers deeper than 1 search each question found.",
+            "default": false
+        },
+        "paaDepth": {
+            "title": "People also ask depth",
+            "type": "integer",
+            "description": "1 = the questions on the seed's own page (about 4). 2 = also search each of those for the next layer (about 15). 3 = one more layer (about 50).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 3
+        },
+        "maxPaaQuestionsPerKeyword": {
+            "title": "Max questions per keyword",
+            "type": "integer",
+            "description": "Cap on People Also Ask questions per seed.",
+            "default": 40,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "includeRelatedSearches": {
+            "title": "Related searches",
+            "type": "boolean",
+            "description": "With People also ask on: also add the 'People also search for' queries from the same pages (about 8 per page).",
+            "default": true
+        },
+        "includeAutocomplete": {
+            "title": "Autocomplete suggestions",
+            "type": "boolean",
+            "description": "Expand each seed through autocomplete (the settings below). Turn off for People Also Ask and related searches only.",
+            "default": true,
+            "sectionCaption": "Autocomplete"
         },
         "source": {
             "title": "Suggestion source",
             "type": "string",
-            "description": "Where the autocomplete suggestions come from.",
+            "description": "Where the autocomplete suggestions come from. People Also Ask is Google only.",
             "editor": "select",
             "default": "google",
-            "enum": ["google", "youtube"],
-            "enumTitles": ["Google Search", "YouTube Search"]
+            "enum": [
+                "google",
+                "youtube"
+            ],
+            "enumTitles": [
+                "Google Search",
+                "YouTube Search"
+            ]
         },
         "language": {
             "title": "Language",
@@ -69,7 +112,7 @@
         "maxRows": {
             "title": "Max rows total",
             "type": "integer",
-            "description": "Maximum suggestion rows across all seeds. First 10 rows per run are free.",
+            "description": "Maximum rows across all seeds. The first row per run is free.",
             "editor": "number",
             "default": 2000
         },
@@ -80,5 +123,7 @@
             "editor": "proxy"
         }
     },
-    "required": ["keywords"]
+    "required": [
+        "keywords"
+    ]
 }
