@@ -31,6 +31,13 @@ import { PlaywrightCrawler } from 'crawlee';
 const FREE_TIER_ROWS = 2;
 const BASE = 'https://www.forexfactory.com';
 const FEED_BASE = 'https://nfs.faireconomy.media';
+// Our own archive of the weekly feed: one record { weeks: { 'YYYY-MM-DD' (Sunday): [feed entries] } }.
+// Seeded from public Wayback Machine copies (which rate-limit cloud IPs, so
+// they are not read at run time) and refreshed daily by our private
+// ff-archive-updater actor. Read through a signed, read-only record URL.
+const ARCHIVE_URL = 'https://api.apify.com/v2/key-value-stores/FI4qUpm2JbmzrOvx2/records/weeks?signature=NXGp3yopoTP2xBDZGO8J';
+const FEED_THISWEEK = `${FEED_BASE}/ff_calendar_thisweek.json`;
+let archiveCache = null;
 const MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 // Browser detail pages cost a full residential nav each; at $0.01/row anything
 // beyond this cap runs at a loss, so the detail queue is hard-capped per run.
@@ -71,6 +78,7 @@ const cleanImpacts = new Set((Array.isArray(impactLevels) ? impactLevels : [impa
 if (cleanImpacts.size === 0) { ['high', 'medium'].forEach((i) => cleanImpacts.add(i)); }
 
 let totalRowsPushed = 0;
+let calendarBlockedGlobal = false;
 
 // ---------- Path selection: cheap HTTP feed first, browser only if needed ----------
 
@@ -79,18 +87,30 @@ let totalRowsPushed = 0;
 // calendar page instead.
 const PAST_RANGES = new Set(['today', 'yesterday', 'this_week', 'last_week']);
 const wantsActuals = includeActuals && PAST_RANGES.has(String(range || 'this_week').toLowerCase());
-const feedPlan = (includeDetail || wantsActuals) ? null : planFeeds(range, startDate, endDate);
+// The calendar PAGE answers Apify datacenter IPs with 403 most of the time
+// (6 of 6 tries on 2026-12-21), and only the this-week feed exists
+// (lastweek/nextweek/thismonth feeds are 404). Past weeks are therefore read
+// from public Wayback Machine copies of that same this-week feed, which is
+// archived nearly every day. Future weeks have no published feed yet.
+const span = rangeSpan(range, startDate, endDate);
 let served = false;
-if (feedPlan) {
-    log.info(`Trying JSON feed path (range=${range}, feeds=${feedPlan.feeds.join(',')}).`);
-    served = await runFromFeed(feedPlan);
+if (!includeDetail && !wantsActuals && span) {
+    log.info(`Reading weekly feed + archive for ${span.fromYmd}..${span.toYmd} (range=${range}).`);
+    served = await runFromFeed(span);
 }
 
 if (!served) {
     if (includeDetail) log.info('includeDetail set: using browser path for detail pages.');
     else if (wantsActuals) log.info('includeActuals set: using browser path to read released actual values.');
-    else log.info(`Range "${range}" not served by JSON feed; using browser path.`);
-    await runPlaywright();
+    else log.info(`Range "${range}" not covered by the weekly feed or its archive; using browser path.`);
+    await runPlaywright({ quietIfBlocked: Boolean(span) });
+    // Page blocked and nothing returned: still give the scheduled values
+    // (forecast/previous) from the feed and archive instead of an empty run.
+    if (totalRowsPushed === 0 && calendarBlockedGlobal && span) {
+        log.info('Calendar page blocked; serving the same events from the weekly feed and archive (no actual values).');
+        served = await runFromFeed(span, { note: 'The calendar page was blocked, so these rows come from the weekly feed and its archive: forecast and previous are filled, actual is empty.' });
+        if (!served) await pushBlockedNote();
+    }
 }
 
 log.info(`Run complete. Events pushed: ${totalRowsPushed}.`);
@@ -100,22 +120,57 @@ await Actor.exit();
 
 // ---------- JSON feed path ----------
 
-// Map an input range to the faireconomy weekly feed(s) that can satisfy it.
-// `feeds` are required (a fetch failure forces the browser fallback);
-// `optional` are best-effort (skipped silently if unavailable). `fromYmd`/
-// `toYmd` apply a per-day filter for single-day ranges. Returns null for
-// ranges no single weekly feed can serve (month/custom) -> browser path.
-function planFeeds(r, sd, ed) {
+// Resolve any input range to an inclusive YYYY-MM-DD span (UTC dates).
+function rangeSpan(r, sd, ed) {
     const key = String(r || 'this_week').toLowerCase();
     const today = new Date();
     const ymd = (d) => d.toISOString().slice(0, 10);
-    if (key === 'this_week') return { feeds: ['thisweek'], optional: [] };
-    if (key === 'next_week') return { feeds: ['nextweek'], optional: [] };
-    if (key === 'last_week') return { feeds: ['lastweek'], optional: [] };
-    if (key === 'today') { const s = ymd(today); return { feeds: ['thisweek'], optional: [], fromYmd: s, toYmd: s }; }
-    if (key === 'tomorrow') { const s = ymd(addDays(today, 1)); return { feeds: ['thisweek'], optional: ['nextweek'], fromYmd: s, toYmd: s }; }
-    if (key === 'yesterday') { const s = ymd(addDays(today, -1)); return { feeds: ['thisweek'], optional: ['lastweek'], fromYmd: s, toYmd: s }; }
-    return null; // this_month, next_month, custom
+    const wk = startOfWeek(today);
+    const span = (a, b) => ({ fromYmd: ymd(a), toYmd: ymd(b) });
+    if (key === 'today') return span(today, today);
+    if (key === 'tomorrow') return span(addDays(today, 1), addDays(today, 1));
+    if (key === 'yesterday') return span(addDays(today, -1), addDays(today, -1));
+    if (key === 'this_week') return span(wk, addDays(wk, 6));
+    if (key === 'next_week') return span(addDays(wk, 7), addDays(wk, 13));
+    if (key === 'last_week') return span(addDays(wk, -7), addDays(wk, -1));
+    if (key === 'this_month' || key === 'next_month') {
+        const m = today.getUTCMonth() + (key === 'next_month' ? 1 : 0);
+        return span(new Date(Date.UTC(today.getUTCFullYear(), m, 1)), new Date(Date.UTC(today.getUTCFullYear(), m + 1, 0)));
+    }
+    if (key === 'custom') {
+        const s = parseYmd(sd);
+        const e = parseYmd(ed);
+        if (!s || !e || e < s) return null;
+        if ((e - s) > 30 * 86400000) e.setTime(s.getTime() + 30 * 86400000);
+        return span(s, e);
+    }
+    return null;
+}
+
+
+async function getJson(url, label) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+            const ac = new AbortController();
+            const timer = setTimeout(() => ac.abort(), 30000);
+            const res = await fetch(url, { signal: ac.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ScrapemintCalendar/1.0)', Accept: 'application/json' } });
+            clearTimeout(timer);
+            if (res.ok) return await res.json();
+            log.info(`${label}: HTTP ${res.status}`);
+            if (res.status !== 429 && res.status < 500) return null;
+        } catch (e) {
+            log.warning(`${label} fetch failed: ${e?.message}`);
+        }
+        await new Promise((x) => setTimeout(x, 3000 * (attempt + 1)));
+    }
+    return null;
+}
+
+async function loadArchive() {
+    if (archiveCache) return archiveCache;
+    const d = await getJson(ARCHIVE_URL, 'Archive');
+    archiveCache = (d && typeof d.weeks === 'object') ? d.weeks : {};
+    return archiveCache;
 }
 
 async function fetchFeed(name) {
@@ -176,20 +231,28 @@ function mapFeedImpact(s) {
     return null;
 }
 
-// Returns true if the feed satisfied the request, false to force browser fallback.
-async function runFromFeed(plan) {
+// Serve [fromYmd, toYmd] week by week: the live feed for the current week,
+// archived copies of it for past weeks. Returns false (browser fallback) only
+// when no week in the span could be served.
+async function runFromFeed(span, { note = null } = {}) {
+    const today = new Date();
+    const curWs = startOfWeek(today).toISOString().slice(0, 10);
+    const from = parseYmd(span.fromYmd);
+    const to = parseYmd(span.toYmd);
+    const weeks = [];
+    for (let ws = startOfWeek(from); ws <= to; ws = addDays(ws, 7)) weeks.push(new Date(ws.getTime()));
     const merged = [];
-    for (const name of plan.feeds) {
-        const rows = await fetchFeed(name);
-        if (rows == null) {
-            log.warning(`Required feed "${name}" unavailable; falling back to browser.`);
-            return false;
-        }
-        merged.push(...rows);
+    const missing = [];
+    for (const ws of weeks) {
+        const wsY = ws.toISOString().slice(0, 10);
+        let rows = null;
+        if (wsY === curWs) rows = await fetchFeed('thisweek');
+        else if (wsY < curWs) rows = (await loadArchive())[wsY] || null;
+        if (rows) merged.push(...rows); else missing.push(wsY);
     }
-    for (const name of plan.optional || []) {
-        const rows = await fetchFeed(name);
-        if (rows) merged.push(...rows);
+    if (missing.length === weeks.length) {
+        log.warning(`No feed or archive copy for week(s) ${missing.join(', ')}.`);
+        return false;
     }
 
     const seen = new Set();
@@ -198,7 +261,7 @@ async function runFromFeed(plan) {
         if (totalRowsPushed >= maxEvents) break;
         const ev = feedEntryToEvent(fe);
         if (!ev.title) continue;
-        if (plan.fromYmd && (!ev.date || ev.date < plan.fromYmd || ev.date > plan.toYmd)) continue;
+        if (!ev.date || ev.date < span.fromYmd || ev.date > span.toYmd) continue;
         if (cleanCurrencies.size > 0 && ev.currency && !cleanCurrencies.has(ev.currency)) continue;
         if (!ev.impact || !cleanImpacts.has(ev.impact)) continue;
 
@@ -211,38 +274,35 @@ async function runFromFeed(plan) {
         await flushRow(row);
         pushed += 1;
     }
-    log.info(`Feed path pushed ${pushed} events (feeds: ${plan.feeds.join(', ')}).`);
+    log.info(`Feed/archive path pushed ${pushed} events.`);
+    if (missing.length || note) {
+        const future = missing.filter((w) => w > curWs);
+        const past = missing.filter((w) => w < curWs);
+        const parts = [];
+        if (note) parts.push(note);
+        if (future.length) parts.push(`Week(s) starting ${future.join(', ')} are not published yet: ForexFactory releases each week's calendar feed at the start of that week.`);
+        if (past.length) parts.push(`No archived copy was found for week(s) starting ${past.join(', ')}.`);
+        // Free note row, never charged.
+        await Actor.pushData({ range, startDate: span.fromYmd, endDate: span.toYmd, found: pushed > 0, partial: missing.length > 0, note: parts.join(' ') });
+    }
     return true;
 }
 
 // ---------- Browser fallback path ----------
 
-async function runPlaywright() {
-// Buyer-selected RESIDENTIAL/SERP proxy groups are stripped: this source works
-// from datacenter IPs and premium groups only raise run costs (dev pays compute
-// under pay-per-event). Buyer-owned proxyUrls pass through untouched.
-// ForexFactory answers the calendar PAGE with 403 INTERMITTENTLY from
-// datacenter IPs. Observed 2026-08-06: one custom-range run exhausted all three
-// retries and finished with zero rows, while the same input minutes later
-// returned rows on the same datacenter proxy. It is flaky, not a hard wall, so
-// datacenter stays the default. The weekly JSON feed is behind no block at all,
-// so day and week ranges are never affected.
-//
-// RESIDENTIAL is allowed when the caller asks for it explicitly, as a way
-// through a bad patch, but it is never added on their behalf: it measured 2.3x
-// the run cost for the same three rows. Defaulting a browser path to
-// residential is what put this actor at -435% and then -166% margin, so the
-// cost stays an opt-in the buyer chooses with the price in front of them.
+async function runPlaywright({ quietIfBlocked = false } = {}) {
+// SERP and RESIDENTIAL proxy groups are stripped. ForexFactory answers the
+// calendar page with 403 from datacenter IPs; we do not route around that
+// block with residential IPs. Past and current weeks are served from the
+// public weekly feed and its archive instead. Buyer-owned proxyUrls pass
+// through untouched.
 function sanitizeProxyInput(p) {
     if (!p || typeof p !== 'object') return p;
     const out = { ...p };
     if (Array.isArray(out.apifyProxyGroups)) {
-        const serpStripped = out.apifyProxyGroups.filter((g) => !/SERP/i.test(String(g)));
+        const serpStripped = out.apifyProxyGroups.filter((g) => !/SERP|RESIDENTIAL/i.test(String(g)));
         if (serpStripped.length !== out.apifyProxyGroups.length) {
-            log.warning('Ignoring SERP proxy group: it does nothing for this source and only raises run costs.');
-        }
-        if (serpStripped.some((g) => /RESIDENTIAL/i.test(String(g)))) {
-            log.warning('RESIDENTIAL proxy requested. It costs more per run than datacenter, and it is only needed for month, custom and detail ranges; day and week ranges read a feed that needs no proxy at all.');
+            log.warning('Ignoring SERP/RESIDENTIAL proxy groups: this actor uses datacenter proxy or the public weekly feed only.');
         }
         if (serpStripped.length) out.apifyProxyGroups = serpStripped;
         else delete out.apifyProxyGroups;
@@ -328,21 +388,8 @@ await crawler.run();
 // A blocked calendar page and a genuinely empty week both end with zero rows,
 // which is indistinguishable to the caller. Say which one happened, and never
 // charge for it.
-if (calendarBlocked && totalRowsPushed === 0) {
-    const onResidential = /RESIDENTIAL/i.test(JSON.stringify(proxyInput?.apifyProxyGroups || []));
-    const advice = onResidential
-        ? 'The request was blocked even on a residential proxy. This block is intermittent, so retrying usually clears it. Day and week ranges are never affected: they read a JSON feed that sits behind no block.'
-        : 'ForexFactory blocks the calendar page from datacenter IPs intermittently, so retrying the same input often succeeds. If it keeps failing, re-run with proxyConfiguration.apifyProxyGroups set to ["RESIDENTIAL"], which costs more per run, or use a day or week range, which reads a JSON feed that needs no proxy.';
-    log.warning(`Calendar page blocked (403): ${advice}`);
-    await Actor.pushData({
-        range,
-        startDate: startDate || null,
-        endDate: endDate || null,
-        found: false,
-        blocked: true,
-        note: `calendar page returned 403; no rows returned and nothing charged. ${advice}`,
-    });
-}
+calendarBlockedGlobal = calendarBlocked;
+if (calendarBlocked && totalRowsPushed === 0 && !quietIfBlocked) await pushBlockedNote();
 
 // A run that stopped on its own budget used to say so only in the log, where a
 // buyer reading the dataset never sees it, and the rows it did return looked
@@ -358,6 +405,19 @@ if (pastDeadline()) {
             + 'A day or week range reads a JSON feed and finishes in seconds; month, custom and detail ranges open the calendar page and are far slower.',
     });
 }
+}
+
+async function pushBlockedNote() {
+    const advice = 'ForexFactory blocks its calendar page from cloud IPs. Past weeks and the current week are served from the public weekly feed and its archive (forecast and previous, no actual values); run without includeDetail and includeActuals to use that path. Next week\'s calendar appears in the feed when that week starts.';
+    log.warning(`Calendar page blocked (403): ${advice}`);
+    await Actor.pushData({
+        range,
+        startDate: startDate || null,
+        endDate: endDate || null,
+        found: false,
+        blocked: true,
+        note: `calendar page returned 403; no rows returned and nothing charged. ${advice}`,
+    });
 }
 
 // ---------- Handlers ----------

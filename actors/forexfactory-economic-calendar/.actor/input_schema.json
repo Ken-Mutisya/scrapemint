@@ -7,7 +7,7 @@
         "range": {
             "title": "Date range",
             "type": "string",
-            "description": "Preset date window. Choose 'custom' to use startDate and endDate. Day and week ranges read ForexFactory's fast JSON feed, which publishes forecast and previous but NOT the released actual, so `actual` is null on those ranges. Month, custom and includeDetail runs read the calendar page itself and do parse the released actual. To get actuals for a past week, pull it as a custom range.",
+            "description": "Preset date window. Choose 'custom' to use startDate and endDate. Every range reads ForexFactory's public weekly JSON feed (current week) or archived copies of it (past weeks), which carry forecast and previous but NOT the released actual, so `actual` is null. Weeks that have not started yet are not published in the feed.",
             "editor": "select",
             "enum": [
                 "today",
@@ -95,7 +95,7 @@
         "includeActuals": {
             "title": "Include released actual values",
             "type": "boolean",
-            "description": "The fast weekly feed has forecast and previous but no actual values. Turn this on to read actuals from the calendar page for ranges that include past days (today, yesterday, this week, last week). Slower: about 30 seconds instead of 3.",
+            "description": "The weekly feed has forecast and previous but no actual values. Turn this on to try the calendar page for released actuals. ForexFactory often blocks that page from cloud IPs; then the run returns the feed rows without actuals and says so.",
             "default": false
         },
         "maxEvents": {

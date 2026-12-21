@@ -2,7 +2,7 @@
 
 > **Price cut, Dec 4 2026:** high-impact events now cost $0.005 (was $0.035), medium $0.002 (was $0.015), low and holiday rows $0.001 (was $0.005). About 85% less. Same data.
 
-Pull the public ForexFactory economic calendar by any date range. No cookies. No login. No ForexFactory account. Each row ships the event date and UTC timestamp, currency, impact rating (high, medium, low, holiday), event title, actual release (on month and custom ranges, see the FAQ), market forecast (consensus), previous reading, revised previous, unit, source agency, and the link to the event detail page. Pay per event.
+Pull the public ForexFactory economic calendar by any date range. No cookies. No login. No ForexFactory account. Each row ships the event date and UTC timestamp, currency, impact rating (high, medium, low, holiday), event title, actual release (only when the calendar page is reachable, see the FAQ), market forecast (consensus), previous reading, revised previous, unit, source agency, and the link to the event detail page. Pay per event.
 
 **Built for** FX traders pricing in NFP and CPI prints, equity desks tracking earnings season alongside macro releases, fixed income analysts modelling rate decisions, fintech newsletter writers shipping a daily macro brief, sentiment quants joining release surprises to candle moves, and crypto desks watching FOMC and SPR data for risk regime shifts.
 
@@ -18,7 +18,7 @@ Pull the public ForexFactory economic calendar by any date range. No cookies. No
 | Lock historical revisions behind a higher tier | Revised previous value on every row by default |
 | Return one HTML blob per day | Date, time UTC, currency, impact, actual, forecast, previous, revised parsed |
 | Drop the source agency tag | Source agency (BLS, ECB, BOE, BOJ, etc.) embedded on every row |
-| Get rate limited at five rows | Reads ForexFactory's own JSON feed for weekly ranges, so runs are fast and cheap |
+| Get rate limited at five rows | Reads ForexFactory's own JSON feed and its public archive, so runs are fast and cheap |
 
 ---
 
@@ -27,15 +27,16 @@ Pull the public ForexFactory economic calendar by any date range. No cookies. No
 ```mermaid
 flowchart LR
     A[Date range or preset] --> B{Weekly range?}
-    B -- "this/next/last week, today, tomorrow, yesterday" --> C[Fetch ForexFactory<br/>official JSON feed]
-    B -- "month, custom, or detail" --> D[Open public HTML calendar<br/>no auth needed]
+    B -- "current week" --> C[Fetch ForexFactory<br/>official JSON feed]
+    B -- "past weeks, months, custom" --> C2[Archived copies of<br/>the same feed]
+    B -- "detail or actuals" --> D[Open public HTML calendar<br/>no auth needed]
     C --> E[Parse impact, currency, time<br/>forecast, previous]
     D --> E
     E --> F[Push one row per event]
     F --> G[(JSON CSV Excel API)]
 ```
 
-For weekly ranges the actor reads ForexFactory's own public JSON feed over plain HTTP, so a typical run needs no browser and no proxy and returns in seconds. For full months, custom multi week spans, or when you ask for per event detail pages, it falls back to parsing the public HTML calendar with a browser. Both paths emit the exact same row schema, so it does not matter which one served your run. Every row carries an ISO 8601 timestamp with the source timezone offset.
+The actor reads ForexFactory's own public weekly JSON feed over plain HTTP. Past weeks (last week, this month, custom spans) come from our archive of that same feed, one copy per week going back to May 2026, so a typical run needs no browser and no proxy and returns in seconds. Only per event detail pages and released actuals need the public HTML calendar page, opened with a browser. Both paths emit the exact same row schema, so it does not matter which one served your run. Every row carries an ISO 8601 timestamp with the source timezone offset.
 
 ---
 
@@ -147,7 +148,7 @@ Pipe straight into a release surprise dashboard, a candle move attribution sheet
 | `includeDetail` | boolean | Fetch each event's detail page for description, source, frequency. Detail is fetched for the first 50 matched events per run; the rest return without detail. Default false. |
 | `maxEvents` | integer | Stop after this many event rows. Default 1000. |
 | `concurrency` | integer | Pages processed in parallel. Three is the safe default. |
-| `proxyConfiguration` | object | Apify proxy. Residential required at any meaningful volume. |
+| `proxyConfiguration` | object | Optional Apify datacenter proxy or your own proxy URLs. Residential and SERP groups are ignored. |
 
 ---
 
@@ -178,13 +179,13 @@ The first 2 event rows per run are free so you can validate output before paying
 
 The `time` and `timestamp` fields use ForexFactory's display timezone, which defaults to America/New_York (Eastern Time) for unauthenticated visitors. The exact zone in effect is returned on every row as `displayTimezone`. Convert downstream with the IANA zone string and a date library if your pipeline needs UTC.
 
-### A month or custom run returned no rows. Why?
+### Does a month or custom range work?
 
-ForexFactory blocks the calendar page from datacenter IPs intermittently. When that happens the run returns a single free row with `blocked: true` and an explanatory note rather than finishing silently empty, and nothing is charged. Retrying the same input usually clears it. If it keeps failing, set `proxyConfiguration.apifyProxyGroups` to `["RESIDENTIAL"]`, which measured about twice the run cost for the same rows. Day and week ranges are never affected, because they read a JSON feed that sits behind no block.
+Yes. Since December 2026 past weeks are served from our archive of ForexFactory's weekly feed (back to May 2026), so last week, this month and custom ranges return the scheduled events with forecast and previous values. Weeks that have not started yet are not in the feed; the run says so in a free note row and charges only for the rows it returns.
 
 ### How accurate is the actual value?
 
-For month, custom, and detail runs the browser path parses the released `actual` straight from the calendar page at pull time, so it reflects what ForexFactory shows that moment. The fast weekly JSON feed carries only forecast and previous, not the released actual, so for weekly ranges `actual` is null. If you need released actuals for a past week, pull it as a custom range covering those dates.
+The weekly feed carries forecast and previous, not the released actual, so `actual` is null on feed and archive rows. With `includeActuals` or `includeDetail` the actor tries the calendar page, which ForexFactory often blocks from cloud IPs; if it is blocked the run falls back to the feed rows and says so, and nothing extra is charged. For released actuals with history, use [Economic Calendar: Actual vs Forecast](https://apify.com/scrapemint/economic-calendar-scraper).
 
 ### What does revised mean?
 
@@ -200,7 +201,7 @@ The actor sets `isAllDay: true` and leaves `time` and `timestamp` null for event
 
 ### How fresh is the data?
 
-Each run hits the live calendar page, so actual values reflect what ForexFactory shows at pull time. Schedule a run every 30 minutes during high impact event windows for near-live release tracking.
+Each run reads the latest weekly feed, so forecast changes show up as soon as ForexFactory publishes them. For released actuals in near real time, pair it with [Economic Calendar: Actual vs Forecast](https://apify.com/scrapemint/economic-calendar-scraper).
 
 ### Is pulling ForexFactory allowed?
 
