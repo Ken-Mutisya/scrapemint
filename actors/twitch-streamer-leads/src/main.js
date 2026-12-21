@@ -17,7 +17,6 @@
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
-import { ProxyAgent } from 'undici';
 
 const FREE_TIER_ROWS = 2;
 const HARD_CAP = 1000;
@@ -65,18 +64,9 @@ const seenStore = dedupe ? await Actor.openKeyValueStore('twitch-seen') : null;
 const seen = new Set();
 if (seenStore) for (const l of (await seenStore.getValue('seen-logins')) || []) seen.add(String(l));
 
-// The user() enrichment query trips Twitch's integrity check from
-// datacenter IPs (browse and search pass). Route enrichment through
-// residential proxy — responses are a few KB, so bandwidth cost is
-// negligible. Native fetch ignores `agent`; undici dispatcher required.
-let proxyDispatcher = null;
-try {
-    const proxyConf = await Actor.createProxyConfiguration({ groups: ['RESIDENTIAL'] });
-    const proxyUrl = proxyConf ? await proxyConf.newUrl() : null;
-    if (proxyUrl) proxyDispatcher = new ProxyAgent(proxyUrl);
-} catch { /* local run without proxy access */ }
-
-async function gql(query, { proxied = false } = {}) {
+// Twitch's integrity check is bot protection. When a query trips it we stop
+// there: no residential-proxy retry around it.
+async function gql(query) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
     try {
@@ -85,14 +75,11 @@ async function gql(query, { proxied = false } = {}) {
             signal: controller.signal,
             headers: { 'Client-Id': CLIENT_ID, 'Content-Type': 'application/json' },
             body: JSON.stringify({ query }),
-            ...(proxied && proxyDispatcher ? { dispatcher: proxyDispatcher } : {}),
         });
         if (!res.ok) { log.warning(`Twitch GQL HTTP ${res.status}`); return null; }
         const d = await res.json();
         if (d.errors?.length) {
             const msg = d.errors[0]?.message;
-            // Retry integrity failures once through residential proxy.
-            if (!proxied && proxyDispatcher && /integrity/i.test(String(msg))) return gql(query, { proxied: true });
             log.warning(`Twitch GQL: ${msg}`);
             return null;
         }
@@ -185,7 +172,7 @@ for (const l of directLogins) {
 log.info(`${candidates.size} candidate streamer(s), enriching up to ${cap}.`);
 
 async function enrich(login) {
-    const d = await gql(`query { user(login: "${esc(login)}") { login displayName description createdAt followers { totalCount } roles { isPartner isAffiliate } channel { socialMedias { name title url } } lastBroadcast { startedAt game { name } } } }`, { proxied: true });
+    const d = await gql(`query { user(login: "${esc(login)}") { login displayName description createdAt followers { totalCount } roles { isPartner isAffiliate } channel { socialMedias { name title url } } lastBroadcast { startedAt game { name } } } }`);
     return d?.user || null;
 }
 

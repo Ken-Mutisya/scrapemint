@@ -6,7 +6,7 @@ Live market data from Kalshi, the CFTC-regulated US event contract exchange. Eve
 >
 > **Dec 10 2026:** turn on `includeOrderbook` for full order book depth and `includePriceHistory` for daily or hourly price candles on every traded market. No extra charge.
 >
-> **Price cut, Nov 28 2026:** traded markets now cost $0.003 (was $0.01) and untraded markets $0.001 (was $0.004).
+> **Price change, Jan 5 2027:** traded markets go from $0.003 to $0.006 and untraded markets from $0.001 to $0.002, still well under the pre-November price ($0.01 / $0.004).
 
 ## What you get
 
@@ -41,7 +41,7 @@ One row per market:
 
 ## Pricing
 
-Since Nov 28 2026: **$0.003 per traded market** (`liquid_market_row`, any volume or open interest; was $0.01) and **$0.001 per untraded market** (`market_row`; was $0.004). The first 2 rows of every run are free. Unknown tickers and searches with no matches cost nothing.
+Until Jan 4 2027: **$0.003 per traded market** (`liquid_market_row`, any volume or open interest) and **$0.001 per untraded market** (`market_row`). From Jan 5 2027: **$0.006 per traded market** and **$0.002 per untraded market**. Paid Apify plans get the store discount (up to 20% off). The first 2 rows of every run are free. Unknown tickers and searches with no matches cost nothing.
 
 ## Input example
 
