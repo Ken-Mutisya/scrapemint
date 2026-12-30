@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **326** actors live right now, and a new one ships every few days.
+There are **324** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -232,7 +232,6 @@ There are **326** actors live right now, and a new one ships every few days.
 
 - [LinkedIn Jobs Scraper: Salaries, Tech Stack & Seniority](https://apify.com/scrapemint/linkedin-jobs-scraper)
 - [LinkedIn Job Counts by Role & Location: Hiring Trends](https://apify.com/scrapemint/linkedin-job-market-trend-scraper)
-- [Indeed Jobs Scraper: Salaries, Skills & Company Info](https://apify.com/scrapemint/indeed-jobs-scraper)
 - [Google Jobs Scraper: Salaries, Apply Links, Full Descriptions](https://apify.com/scrapemint/google-jobs-scraper)
 - [Dice Jobs Scraper: Tech Jobs, Salary & Skills](https://apify.com/scrapemint/dice-jobs-scraper)
 - [Welcome to the Jungle Jobs Scraper (WTTJ)](https://apify.com/scrapemint/welcome-to-the-jungle-jobs-scraper)
@@ -256,7 +255,6 @@ There are **326** actors live right now, and a new one ships every few days.
 ### Social, news & content
 
 - [Pinterest Scraper: Pins, Saves, Boards & Profiles](https://apify.com/scrapemint/pinterest-scraper)
-- [Instagram Influencer Analyzer & Sponsored Post Tracker](https://apify.com/scrapemint/instagram-scraper)
 - [YouTube Channel Intelligence Pro: Videos, Comments, Transcripts](https://apify.com/scrapemint/youtube-scraper)
 - [YouTube Video & Channel Scraper](https://apify.com/scrapemint/youtube-video-scraper)
 - [Bluesky Scraper: Profiles, Posts & Followers](https://apify.com/scrapemint/bluesky-scraper)

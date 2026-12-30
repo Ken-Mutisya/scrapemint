@@ -95,7 +95,6 @@ SECTIONS = [
         "lottery-results-scraper",
     ]),
     ("Jobs & hiring", [
-        "linkedin-jobs-scraper", "linkedin-job-market-trend-scraper", "indeed-jobs-scraper", "google-jobs-scraper",
         "dice-jobs-scraper", "welcome-to-the-jungle-jobs-scraper", "xing-jobs-scraper", "reed-jobs-scraper",
         "layoff-warn-tracker", "ats-jobs-search", "seek-jobs-scraper", "jobstreet-jobsdb-scraper", "workday-jobs-scraper", "company-job-openings-scraper", "remote-jobs-scraper", "startup-jobs-search",
         "h1b-salary-data",
@@ -106,7 +105,6 @@ SECTIONS = [
     ]),
     ("Social, news & content", [
         "pinterest-scraper",
-        "instagram-scraper", "youtube-scraper", "youtube-video-scraper", "bluesky-scraper",
         "telegram-channel-scraper",
         "substack-newsletter-intelligence", "medium-scraper", "twitch-scraper", "username-checker", "producthunt-launch-tracker", "hacker-news-scraper",
         "google-news-scraper", "bloomberg-headlines-feed", "global-news-media-monitor", "rss-feed-scraper",
