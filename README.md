@@ -32,7 +32,7 @@ Full endpoint URLs: [official MCP Registry](https://registry.modelcontextprotoco
 
 <!-- CATALOG:START -->
 
-There are **325** actors live right now, and a new one ships every few days.
+There are **326** actors live right now, and a new one ships every few days.
 
 ### Lead generation
 
@@ -41,9 +41,9 @@ There are **325** actors live right now, and a new one ships every few days.
 - [Google Play Developer Lead Scraper](https://apify.com/scrapemint/google-play-developer-leads)
 - [Apple App Store Developer Leads](https://apify.com/scrapemint/apple-app-developer-leads)
 - [WordPress Plugin & Theme Developer Leads](https://apify.com/scrapemint/wordpress-plugin-developer-leads)
-- [Shopify App Store Developer Leads](https://apify.com/scrapemint/shopify-app-developer-leads)
+- [Shopify App Store Scraper: Apps, Reviews & Leads](https://apify.com/scrapemint/shopify-app-developer-leads)
 - [Amazon Seller Leads: Business Name, Address & Ratings](https://apify.com/scrapemint/amazon-seller-leads)
-- [Chrome Extension Developer Leads: Publisher Contacts](https://apify.com/scrapemint/chrome-extension-developer-leads)
+- [Chrome Web Store Scraper: Extensions, Reviews & Leads](https://apify.com/scrapemint/chrome-extension-developer-leads)
 - [VS Code Extension Developer Leads: Publisher Contacts](https://apify.com/scrapemint/vscode-extension-developer-leads)
 - [Steam Game Studio Lead Scraper](https://apify.com/scrapemint/steam-game-studio-leads)
 - [Twitch Streamer Leads Scraper: Contacts by Game & Followers](https://apify.com/scrapemint/twitch-streamer-leads)
@@ -265,7 +265,7 @@ There are **325** actors live right now, and a new one ships every few days.
 - [Medium Scraper: Articles, Claps & Full Text](https://apify.com/scrapemint/medium-scraper)
 - [Twitch Scraper: Channels, Streams, Clips & VODs](https://apify.com/scrapemint/twitch-scraper)
 - [Username Checker: Availability on 50 Sites](https://apify.com/scrapemint/username-checker)
-- [Product Hunt Launch Tracker: New Launches and Topic Alerts](https://apify.com/scrapemint/producthunt-launch-tracker)
+- [Product Hunt Scraper: Daily Launches & Topic Alerts](https://apify.com/scrapemint/producthunt-launch-tracker)
 - [Hacker News Scraper: Stories, Comments & Search](https://apify.com/scrapemint/hacker-news-scraper)
 - [Google News Scraper (No Login)](https://apify.com/scrapemint/google-news-scraper)
 - [Bloomberg Headlines Feed: Latest News by Keyword](https://apify.com/scrapemint/bloomberg-headlines-feed)
@@ -298,6 +298,7 @@ There are **325** actors live right now, and a new one ships every few days.
 
 ### Government, legal & company records
 
+- [USPTO Trademark Search & New Filings with Contacts](https://apify.com/scrapemint/uspto-trademark-search)
 - [Federal Register Monitor: New Rules & Notices](https://apify.com/scrapemint/federal-register-monitor)
 - [Government Tenders Scraper: EU TED, UK & World Bank](https://apify.com/scrapemint/government-tender-finder)
 - [World Bank Projects & Tenders: Funded Work by Country](https://apify.com/scrapemint/world-bank-projects-tenders)
@@ -347,7 +348,7 @@ There are **325** actors live right now, and a new one ships every few days.
 - [Amazon Product Scraper: Search, Best Sellers & ASINs](https://apify.com/scrapemint/amazon-product-scraper)
 - [Flipkart Scraper: Prices, Ratings & Specs](https://apify.com/scrapemint/flipkart-scraper)
 - [AliExpress Scraper: Products, Prices & Units Sold](https://apify.com/scrapemint/aliexpress-scraper)
-- [Vinted Scraper: Prices, Brands & Sellers](https://apify.com/scrapemint/vinted-scraper)
+- [Vinted & Poshmark Scraper: Prices, Sold Comps](https://apify.com/scrapemint/vinted-scraper)
 - [Craigslist Scraper: Listings, Housing, Jobs & Cars](https://apify.com/scrapemint/craigslist-scraper)
 - [Kleinanzeigen Scraper: Listings, Prices & Sellers](https://apify.com/scrapemint/kleinanzeigen-scraper)
 - [AutoScout24 Scraper: Cars, Prices & Dealer Phones](https://apify.com/scrapemint/autoscout24-scraper)
@@ -377,7 +378,7 @@ There are **325** actors live right now, and a new one ships every few days.
 ### SEO & marketing
 
 - [Google Trends Scraper: Interest, Regions, Rising Queries](https://apify.com/scrapemint/google-trends-scraper)
-- [Google Autocomplete Scraper: Keyword Suggestions](https://apify.com/scrapemint/google-keyword-suggestions-scraper)
+- [Google People Also Ask & Autocomplete Scraper](https://apify.com/scrapemint/google-keyword-suggestions-scraper)
 - [Amazon Autocomplete Keyword Scraper: 20 Marketplaces](https://apify.com/scrapemint/amazon-keyword-suggestions)
 - [Bulk Domain Authority Checker: Rank, Backlinks & Age](https://apify.com/scrapemint/domain-authority-checker)
 - [Google AI Overview Tracker: Brand Mentions & Citations](https://apify.com/scrapemint/ai-overview-brand-tracker)

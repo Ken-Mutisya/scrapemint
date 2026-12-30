@@ -121,6 +121,7 @@ SECTIONS = [
         "us-college-finder", "satellite-tracking-data", "book-data-scraper",
     ]),
     ("Government, legal & company records", [
+        "uspto-trademark-search",
         "federal-register-monitor", "government-tender-finder", "world-bank-projects-tenders",
         "lobbying-disclosure-scraper", "court-records-scraper", "crime-data-scraper",
         "sanctions-watchlist-scraper", "import-duty-tariff-calculator", "customs-ruling-finder",
