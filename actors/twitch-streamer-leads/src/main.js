@@ -17,6 +17,7 @@
 
 import { Actor, log } from 'apify';
 import { installResume } from './resume.js';
+import { helixConfigured, gameId, streamPages, searchPages, usersBy, followerTotal, mapLimit } from './helix.js';
 
 const FREE_TIER_ROWS = 2;
 const HARD_CAP = 1000;
@@ -59,6 +60,11 @@ if (!cats.length && !queries.length && !directLogins.length) {
     log.warning('Provide at least one of "categories", "searchQueries", or "logins".');
     await Actor.exit();
 }
+
+// Official Helix API when the actor has Twitch app credentials; the keyless
+// web GraphQL path otherwise (first page per category only).
+const useHelix = helixConfigured();
+log.info(useHelix ? 'Using the official Twitch Helix API.' : 'No Twitch app credentials; using the keyless web endpoint (first page per category only).');
 
 const seenStore = dedupe ? await Actor.openKeyValueStore('twitch-seen') : null;
 const seen = new Set();
@@ -114,7 +120,7 @@ function addCandidate(c) {
 // Candidates beyond the cap are wasted enrichment calls; collect a small buffer only.
 const collectTarget = Math.min(HARD_CAP, cap * 2);
 
-for (const cat of cats) {
+for (const cat of (useHelix ? [] : cats)) {
     let cursor = null;
     for (let page = 0; page < MAX_PAGES_PER_CATEGORY && candidates.size < collectTarget; page++) {
         if (deadlineMs && Date.now() > deadlineMs) break;
@@ -143,7 +149,7 @@ for (const cat of cats) {
     log.info(`Category "${cat}": ${candidates.size} candidate(s) so far.`);
 }
 
-for (const q of queries) {
+for (const q of (useHelix ? [] : queries)) {
     if (candidates.size >= collectTarget) break;
     if (deadlineMs && Date.now() > deadlineMs) break;
     const d = await gql(`query { searchFor(userQuery: "${esc(q)}", platform: "web") { channels { edges { item { ... on User { login displayName followers { totalCount } description } } } } } }`);
@@ -165,7 +171,7 @@ for (const q of queries) {
     log.info(`Search "${q}": ${edges.length} channel(s), ${candidates.size} candidate(s) total.`);
 }
 
-for (const l of directLogins) {
+for (const l of (useHelix ? [] : directLogins)) {
     addCandidate({ login: l, displayName: null, followers: null, description: null, language: null, liveViewers: null, matchedCategory: null, matchedQuery: null });
 }
 
@@ -187,6 +193,73 @@ async function flushRow(row, eventName) {
         } catch (err) {
             log.warning(`charge failed: ${err?.message}`);
         }
+    }
+}
+
+if (useHelix) await runHelix();
+
+// ---------- Helix path ----------
+async function runHelix() {
+    const target = requireEmail ? Math.min(HARD_CAP * 3, cap * 6) : collectTarget;
+    const hc = new Map(); // login -> candidate with id
+    const consider = async (rows, toCand) => {
+        const fresh = rows.map(toCand).filter((c) => c.login && !seen.has(c.login) && !hc.has(c.login));
+        const totals = await mapLimit(fresh, 10, (c) => followerTotal(c.id));
+        fresh.forEach((c, k) => { c.followers = totals[k]; if (followerBandOk(c.followers) && hc.size < target) hc.set(c.login, c); });
+    };
+    const late = () => deadlineMs && Date.now() > deadlineMs;
+    for (const cat of cats) {
+        if (hc.size >= target || late()) break;
+        const id = await gameId(cat);
+        if (!id) { log.warning(`Category "${cat}" not found. Use the exact name shown on Twitch.`); continue; }
+        for await (const page of streamPages(id, 100)) {
+            await consider(page, (st) => ({ id: st.user_id, login: String(st.user_login || '').toLowerCase(), displayName: st.user_name || null, language: st.language || null, liveViewers: st.viewer_count ?? null, lastStreamedAt: st.started_at || null, lastGame: st.game_name || cat, matchedCategory: cat, matchedQuery: null }));
+            if (hc.size >= target || late()) break;
+        }
+        log.info(`Category "${cat}": ${hc.size} candidate(s) so far.`);
+    }
+    for (const q of queries) {
+        if (hc.size >= target || late()) break;
+        for await (const page of searchPages(q, 20)) {
+            await consider(page, (ch) => ({ id: ch.id, login: String(ch.broadcaster_login || '').toLowerCase(), displayName: ch.display_name || null, language: ch.broadcaster_language || null, liveViewers: null, lastStreamedAt: ch.is_live ? (ch.started_at || null) : null, lastGame: ch.game_name || null, matchedCategory: null, matchedQuery: q }));
+            if (hc.size >= target || late()) break;
+        }
+        log.info(`Search "${q}": ${hc.size} candidate(s) total.`);
+    }
+    if (directLogins.length) {
+        const found = await usersBy('login', directLogins);
+        for (const l of directLogins) if (!found.has(l)) log.warning(`Login "${l}" not found on Twitch.`);
+        await consider([...found.values()], (u) => ({ id: u.id, login: String(u.login).toLowerCase(), displayName: u.display_name || null, language: null, liveViewers: null, lastStreamedAt: null, lastGame: null, matchedCategory: null, matchedQuery: null }));
+    }
+    log.info(`${hc.size} candidate streamer(s), returning up to ${cap}.`);
+    const cands = [...hc.values()];
+    const users = await usersBy('id', cands.map((c) => c.id));
+    for (const c of cands) {
+        if (rowsPushed >= cap || late()) break;
+        const u = users.get(c.login) || {};
+        const description = u.description || null;
+        const businessEmail = description?.match(EMAIL_RE)?.[0] || null;
+        if (requireEmail && !businessEmail) continue;
+        seen.add(c.login);
+        await flushRow({
+            login: c.login,
+            url: `https://www.twitch.tv/${c.login}`,
+            displayName: u.display_name || c.displayName,
+            followers: c.followers,
+            description,
+            businessEmail,
+            isPartner: u.broadcaster_type ? u.broadcaster_type === 'partner' : null,
+            isAffiliate: u.broadcaster_type ? u.broadcaster_type === 'affiliate' : null,
+            language: c.language,
+            liveViewers: c.liveViewers,
+            socialLinks: null,
+            accountCreatedAt: u.created_at || null,
+            lastStreamedAt: c.lastStreamedAt,
+            lastGame: c.lastGame,
+            matchedCategory: c.matchedCategory,
+            matchedQuery: c.matchedQuery,
+            scrapedAt: new Date().toISOString(),
+        }, businessEmail ? 'streamer_contact_row' : 'streamer_row');
     }
 }
 
