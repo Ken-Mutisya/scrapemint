@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Central Bank Interest Rates: Policy Rates and Rate Changes",
+    "description": "Keyless policy interest rates for the Federal Reserve, ECB, Bank of England, Bank of Canada and Reserve Bank of Australia, plus Japan as a labelled proxy.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

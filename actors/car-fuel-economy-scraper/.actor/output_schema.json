@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Car Fuel Economy Scraper: MPG, EV Range & CO2 by Model",
+    "description": "Look up official US EPA fuel economy for any car, 1984 to today.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

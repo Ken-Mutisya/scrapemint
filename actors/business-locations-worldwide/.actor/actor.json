@@ -5,6 +5,7 @@
     "description": "Keyless business listings anywhere on earth. Name a city, or pass a bounding box or a radius around a point, and get every restaurant, hotel, pharmacy, supermarket, bank, gym or charging point mapped there, with brand, address, phone, website, email and opening hours. No browser and no proxy.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "SOFR & Money Market Rates: Benchmarks and Fed Operations",
+    "description": "Keyless daily money market data. Official secured and unsecured overnight benchmarks with the volume behind each and the percentile distribution, a daily spread view showing SOFR against the policy…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

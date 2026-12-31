@@ -5,6 +5,7 @@
     "description": "Check any car for known safety problems and get its full details: make, model, year, engine, gearbox, where it was built. Paste one car ID number (VIN) or thousands at once, or just enter make, model and year. Official US government data. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

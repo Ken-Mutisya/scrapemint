@@ -5,6 +5,7 @@
     "description": "Check whether a product is under a US antidumping or countervailing duty order, keyless. Search by product, country or case number, get the current status of each case with the notice that set it, and track orders, reviews, revocations and sunset determinations as they publish.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

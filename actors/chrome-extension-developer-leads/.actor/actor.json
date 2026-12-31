@@ -5,6 +5,7 @@
     "description": "Chrome Web Store extensions by link, keyword or category: users, rating, version, last update, permissions, description and reviews, or one lead row per publisher with email, phone, address and website. No login, no proxy.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

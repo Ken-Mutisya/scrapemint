@@ -5,6 +5,7 @@
     "description": "Track LinkedIn hiring in real time. Every job row ships parsed salary range, tech stack, seniority tier, and remote type. Filter by keyword, location, experience, and post date. For comp researchers, recruiters, and M&A scouts. JSON. Pay per job.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

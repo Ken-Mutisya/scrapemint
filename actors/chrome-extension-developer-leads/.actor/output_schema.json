@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Chrome Web Store Scraper: Extensions, Reviews & Leads",
+    "description": "Chrome Web Store extensions by link, keyword or category: users, rating, version, last update, permissions, description and reviews, or one lead row per publisher with email, phone, address and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

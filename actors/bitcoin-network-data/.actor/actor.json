@@ -5,6 +5,7 @@
     "description": "Keyless Bitcoin network state as clean rows: recommended fee rates and what a typical transaction costs, mempool backlog, the countdown to the next difficulty adjustment, network hashrate, mining pool share of blocks, and recent blocks with fees, reward and miner.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

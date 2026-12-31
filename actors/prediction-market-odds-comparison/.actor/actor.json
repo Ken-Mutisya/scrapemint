@@ -5,6 +5,7 @@
     "description": "Find risk-free arbitrage between Kalshi, Polymarket and PredictIt: the same question where YES on one venue plus NO on the other costs under $1 after fees. Matched markets, both hedge prices, net profit and return, plus the YES-price gap. Keyless.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

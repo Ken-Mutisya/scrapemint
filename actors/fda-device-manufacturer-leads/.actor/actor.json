@@ -5,6 +5,7 @@
     "description": "Lead lists of FDA-registered medical device establishments: filter by state, product code, and establishment type, and get one row per firm with address, the official correspondent's name and phone, and the devices it makes. Keyless official FDA API, no browser. Pay per manufacturer.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

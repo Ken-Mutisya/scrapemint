@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Google News Scraper (No Login)",
+    "description": "Scrape Google News for any topic. One row per article with headline, source, link, and publish date. Filter by language, country, and recency window. No login, no API key. Pay per row.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

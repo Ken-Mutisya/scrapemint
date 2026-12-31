@@ -5,6 +5,7 @@
     "description": "Scrape every open job from any company on Greenhouse, Lever, Ashby or SmartRecruiters. Type company names, get one row per opening: title, department, location, remote flag, posted date and apply link. Filter by keyword, location or remote. No login, no API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

@@ -5,6 +5,7 @@
     "description": "Query the keyless WordPress.org directory by keyword and turn plugins and themes into B2B leads: author, company website, active installs, rating, downloads, maintenance signals, and a scraped contact email. One lead per plugin or theme.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

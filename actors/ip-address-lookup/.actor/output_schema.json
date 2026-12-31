@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "IP Address Lookup: Location, Company & Proxy Check",
+    "description": "Find out where an IP address is and who owns it. For each IP: country, region, city, timezone, the internet company behind it, and flags for proxy, hosting and mobile. Paste one IP or thousands.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

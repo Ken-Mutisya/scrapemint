@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "CFTC Commitments of Traders (COT) Tracker",
+    "description": "Weekly CFTC Commitments of Traders positioning for every US futures market: how commercials, large speculators, managed money, and leveraged funds are long/short in FX, gold, crude, indices, and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

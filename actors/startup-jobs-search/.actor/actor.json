@@ -5,6 +5,7 @@
     "description": "Search live job openings across hundreds of top tech and startup job boards at once, by keyword, location and remote. One row per matching job: title, company, location, department, posted date and a direct apply link. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

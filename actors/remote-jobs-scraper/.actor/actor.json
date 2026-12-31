@@ -5,6 +5,7 @@
     "description": "Pull remote job listings from RemoteOK, Remotive, WeWorkRemotely and Himalayas in one normalized JSON feed: title, company, salary, tags, location limits, posted date and apply URL. Filter by keyword and freshness. No login, no API key. Pay per job row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

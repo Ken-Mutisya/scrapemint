@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Aircraft Owner Leads: FAA Registration Lookup",
+    "description": "Registered aircraft owners from the official FAA registry, updated daily: owner name and mailing address, aircraft make, model, year, engine, and registration status.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

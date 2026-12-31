@@ -5,6 +5,7 @@
     "description": "Keyless daily money market data. Official secured and unsecured overnight benchmarks with the volume behind each and the percentile distribution, a daily spread view showing SOFR against the policy target range, and central bank repo and reverse repo operation results.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

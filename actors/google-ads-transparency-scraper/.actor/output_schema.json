@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Google Ads Transparency Scraper (No Login)",
+    "description": "See every Google ad any brand is running. Search advertisers by name, pull their ad creatives from the Ads Transparency Center with format, preview asset, first and last shown dates, and filter by…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

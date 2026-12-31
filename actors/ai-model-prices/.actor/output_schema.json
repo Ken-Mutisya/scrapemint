@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "AI Model Prices: Cost, Speed and Uptime by Provider",
+    "description": "Keyless pricing for hundreds of large language models: cost per million tokens in and out, cache rates, the cost of a realistic request, context window and modalities, plus every company hosting…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

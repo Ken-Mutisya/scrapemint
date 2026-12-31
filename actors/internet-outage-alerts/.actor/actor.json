@@ -5,6 +5,7 @@
     "description": "Keyless global internet outage detection. Alerts when a country, region or individual network loses connectivity, with the operator name, how many addresses are affected, how far traffic fell against that network's own history, and how many independent measurement systems corroborate the event.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

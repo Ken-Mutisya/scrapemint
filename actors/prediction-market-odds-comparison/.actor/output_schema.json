@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Prediction Market Arbitrage: Kalshi vs Polymarket vs PredictIt",
+    "description": "Find risk-free arbitrage between Kalshi, Polymarket and PredictIt: the same question where YES on one venue plus NO on the other costs under $1 after fees.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

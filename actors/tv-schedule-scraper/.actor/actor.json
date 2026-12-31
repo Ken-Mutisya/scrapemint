@@ -5,6 +5,7 @@
     "description": "Get TV schedules as clean rows: what airs on which network and when, for any country and date. Also streaming release dates and show details with ratings, genres and status. One row per episode or show. Great for TV guides, newsletters and bots. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

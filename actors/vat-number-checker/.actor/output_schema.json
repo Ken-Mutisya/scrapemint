@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "EU VAT Number Checker: Validate & Get Company Details",
+    "description": "Check EU VAT numbers in bulk against VIES, the European Commission's official registry. For each number: valid or not, plus the registered company name and address where the country discloses them.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

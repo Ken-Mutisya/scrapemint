@@ -5,8 +5,12 @@
     "description": "Search Steam by keyword and turn games into B2B leads: studio, publisher, website, scraped contact email, genres, release date, price, and review count. One lead per game. Keyless.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",
-    "categories": ["BUSINESS", "LEAD_GENERATION"]
+    "categories": [
+        "BUSINESS",
+        "LEAD_GENERATION"
+    ]
 }

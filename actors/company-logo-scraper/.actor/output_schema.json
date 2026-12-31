@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Company Logo & Brand Asset Scraper",
+    "description": "Bulk domain-to-logo: give it company domains and get each site's logo, icon set, og image, theme color and site name, with the best logo verified as reachable.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

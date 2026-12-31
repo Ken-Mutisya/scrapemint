@@ -1,16 +1,17 @@
 {
-  "actorSpecification": 1,
-  "name": "zillow-home-price-scraper",
-  "title": "Zillow Home Price Intelligence: Sale History, Rentals",
-  "description": "Pull Zillow listings by city or URL. Returns price, beds, baths, sqft, Zestimate, rent Zestimate, days on market, agent. For-sale, for-rent, sold. Filter by price, beds, sqft, type. JSON. Pay per item.",
-  "version": "0.1",
-  "buildTag": "latest",
-  "input": "./input_schema.json",
-  "dockerfile": "./Dockerfile",
-  "readme": "../README.md",
-  "categories": [
-    "REAL_ESTATE",
-    "DEVELOPER_TOOLS",
-    "ECOMMERCE"
-  ]
+    "actorSpecification": 1,
+    "name": "zillow-home-price-scraper",
+    "title": "Zillow Home Price Intelligence: Sale History, Rentals",
+    "description": "Pull Zillow listings by city or URL. Returns price, beds, baths, sqft, Zestimate, rent Zestimate, days on market, agent. For-sale, for-rent, sold. Filter by price, beds, sqft, type. JSON. Pay per item.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "output": "./output_schema.json",
+    "input": "./input_schema.json",
+    "dockerfile": "./Dockerfile",
+    "readme": "../README.md",
+    "categories": [
+        "REAL_ESTATE",
+        "DEVELOPER_TOOLS",
+        "ECOMMERCE"
+    ]
 }

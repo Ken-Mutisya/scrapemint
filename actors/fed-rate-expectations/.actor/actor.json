@@ -5,7 +5,11 @@
     "description": "What the market expects the Federal Reserve to do, priced from 30 Day Federal Funds futures: the odds of a hike, hold or cut at each upcoming FOMC meeting, the implied rate path by month, and how those expectations have moved. Keyless, no proxy.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
-    "categories": ["BUSINESS", "NEWS"]
+    "categories": [
+        "BUSINESS",
+        "NEWS"
+    ]
 }

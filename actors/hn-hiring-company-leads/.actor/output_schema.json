@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Hacker News Who is Hiring Company Leads",
+    "description": "Parse the monthly Hacker News Who is Hiring thread into B2B leads: company, role, location, remote flag, salary, apply email, apply URL, and website. One lead per post. Keyless HN API.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

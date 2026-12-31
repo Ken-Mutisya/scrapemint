@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Telegram Channel Scraper (No Login)",
+    "description": "Scrape public Telegram channels: messages with text, date, views, links, media and forward info, plus channel title, description and subscriber count. Paginate as deep as you need.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

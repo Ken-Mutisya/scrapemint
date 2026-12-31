@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Stock Market Price History Scraper",
+    "description": "Daily open, high, low, close and volume for any stock-market or ETF ticker over a date range. Returns clean JSON from a keyless public API, no browser and no proxy.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

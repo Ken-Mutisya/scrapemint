@@ -5,6 +5,7 @@
     "description": "See every Google ad any brand is running. Search advertisers by name, pull their ad creatives from the Ads Transparency Center with format, preview asset, first and last shown dates, and filter by country. Search, Display, YouTube. No login, no API key. Pay per ad.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

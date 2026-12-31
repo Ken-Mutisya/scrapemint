@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Consumer Complaints Scraper (CFPB)",
+    "description": "Search the US government's Consumer Financial Protection Bureau complaint database: complaints against banks, lenders and fintechs by company, product, issue, state and date, with the consumer…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -5,6 +5,7 @@
     "description": "Google keyword research: People Also Ask questions (up to 3 layers deep), related searches and hundreds of autocomplete suggestions (a-z, questions, prepositions) per seed, deduped, one row each. Google or YouTube. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

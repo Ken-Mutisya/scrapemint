@@ -5,6 +5,7 @@
     "description": "Track Apple App Store top charts (free, paid, grossing) by country and category. One row per ranked app with rank movement vs your previous run. Official keyless feeds, no browser, no API key. Pay per rank row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

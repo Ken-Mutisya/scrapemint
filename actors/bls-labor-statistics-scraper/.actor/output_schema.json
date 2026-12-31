@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Labor Statistics Scraper (BLS): Inflation, Jobs & Wages",
+    "description": "Get official US economic data from the Bureau of Labor Statistics: inflation (CPI), unemployment, wages, job openings and more. Pick a metric or paste BLS series IDs and get a clean time series.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

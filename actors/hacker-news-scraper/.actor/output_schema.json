@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Hacker News Scraper: Stories, Comments & Search",
+    "description": "Search and scrape Hacker News: stories and comments by keyword, author, points, date or category (front page, Ask HN, Show HN).",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

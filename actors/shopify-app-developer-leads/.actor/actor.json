@@ -5,6 +5,7 @@
     "description": "Shopify App Store apps and merchant reviews: rating, review count, pricing, developer support email and website, plus every review's stars, date, text, store, country and developer reply. Keyword or app URL. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

@@ -5,6 +5,7 @@
     "description": "Live US weather alerts from the official National Weather Service: tornado, flood, winter storm, heat, and marine warnings and advisories with severity, urgency, area, timing, and instructions. Filter by state, point, zone, event, and severity. Schedule with dedupe for a new-alerts feed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

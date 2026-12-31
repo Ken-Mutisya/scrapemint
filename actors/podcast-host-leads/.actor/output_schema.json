@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Podcast Host Lead Scraper",
+    "description": "Search the podcast directory by keyword and turn shows into B2B leads: the host's public email, show name, author, website, category, episode count, and last-episode date. One lead per podcast.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Stock Analyst Ratings: Price Targets, Upgrades & Downgrades",
+    "description": "Wall Street analyst data for any US stock, keyless: consensus rating (Buy/Hold/Sell), mean/high/low price target, the analyst buy-hold-sell split, the upside percent analysts imply vs the current…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

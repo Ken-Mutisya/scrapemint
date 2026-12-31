@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Lottery Results Scraper: Powerball, Mega Millions & More",
+    "description": "Official winning numbers from state open data: Powerball (with Double Play), Mega Millions, NY Lotto, Cash4Life, Take 5, and Pick 10.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

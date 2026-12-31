@@ -5,7 +5,11 @@
     "description": "Per player betting markets from a sportsbook: strikeouts, hits, goals, assists, points and more, with the line, both prices and the implied probability. One row per player per market, filterable by player name or stat. Keyless, no proxy.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
-    "categories": ["BUSINESS", "NEWS"]
+    "categories": [
+        "BUSINESS",
+        "NEWS"
+    ]
 }

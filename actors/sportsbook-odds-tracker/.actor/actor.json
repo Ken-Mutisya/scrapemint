@@ -5,7 +5,11 @@
     "description": "Live sportsbook prices for football, soccer, basketball, tennis and more: moneyline, spread and totals in American and decimal odds, with the line, the implied probability and the book's margin on every market. Movement mode returns only what moved since your last run. Keyless, no proxy.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
-    "categories": ["BUSINESS", "NEWS"]
+    "categories": [
+        "BUSINESS",
+        "NEWS"
+    ]
 }

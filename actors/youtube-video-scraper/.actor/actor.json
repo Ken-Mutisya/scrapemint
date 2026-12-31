@@ -5,6 +5,7 @@
     "description": "Get YouTube data as clean rows: search results for any keyword, all recent videos from any channel, and full details for any video. Views, upload dates, durations, thumbnails, channel names and subscriber counts. No API quota, no API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

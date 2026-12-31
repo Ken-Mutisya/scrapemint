@@ -5,6 +5,7 @@
     "description": "Get exchange rates for 160+ world currencies as clean rows: live rates for any base currency, plus daily historical rates back to 1999 for 30 major currencies. Perfect for pricing tools, invoicing, dashboards and backtesting. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

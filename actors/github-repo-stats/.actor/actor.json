@@ -5,6 +5,7 @@
     "description": "Get the key numbers for any public GitHub project in bulk. For each repo: stars, forks, watchers, open issues, main language, license, topics, size, and the created and last updated dates. Paste repo names or links. Official GitHub API. No API key needed for small runs.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

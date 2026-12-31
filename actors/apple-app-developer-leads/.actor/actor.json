@@ -5,8 +5,12 @@
     "description": "Search the iOS App Store by keyword via the keyless iTunes API and turn apps into B2B leads: seller, developer website, scraped contact email, category, rating, review count, and price. One lead per app. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",
-    "categories": ["BUSINESS", "LEAD_GENERATION"]
+    "categories": [
+        "BUSINESS",
+        "LEAD_GENERATION"
+    ]
 }

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Food Product Data Scraper: Barcode & Name Lookup",
+    "description": "Look up food products in bulk by barcode (EAN/UPC) or by name. For each product: name, brand, quantity, ingredients, allergens, Nutri-Score, NOVA group, nutrition per 100g and a photo URL.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

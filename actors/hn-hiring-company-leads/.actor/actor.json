@@ -5,8 +5,12 @@
     "description": "Parse the monthly Hacker News Who is Hiring thread into B2B leads: company, role, location, remote flag, salary, apply email, apply URL, and website. One lead per post. Keyless HN API.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",
-    "categories": ["BUSINESS", "LEAD_GENERATION"]
+    "categories": [
+        "BUSINESS",
+        "LEAD_GENERATION"
+    ]
 }

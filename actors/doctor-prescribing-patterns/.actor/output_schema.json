@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Doctor Prescribing Patterns (Medicare Part D)",
+    "description": "Which doctors prescribe which drugs, and what Medicare paid: official CMS Part D prescriber data by drug, specialty, state or NPI, ranked by spend or claim volume, plus per-prescriber totals and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

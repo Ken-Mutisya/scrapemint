@@ -5,6 +5,7 @@
     "description": "Keyless policy interest rates for the Federal Reserve, ECB, Bank of England, Bank of Canada and Reserve Bank of Australia, plus Japan as a labelled proxy. Includes the derived decision history: every change with its date, size in basis points and direction.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

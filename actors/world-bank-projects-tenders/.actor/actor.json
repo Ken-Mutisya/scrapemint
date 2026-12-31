@@ -5,6 +5,7 @@
     "description": "Keyless development finance data for every borrowing country. Live procurement notices with the submission deadline, procurement method and contact name, organisation, email and phone, plus the funded projects behind them with commitments, approval dates, borrower and implementing agency.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

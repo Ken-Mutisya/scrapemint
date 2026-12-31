@@ -5,8 +5,12 @@
     "description": "Filter the Y Combinator company directory by keyword, batch, industry, or hiring status and turn startups into B2B leads: company, website, scraped contact email, one-liner, industry, team size, location, and batch. One lead per startup. Keyless.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",
-    "categories": ["BUSINESS", "LEAD_GENERATION"]
+    "categories": [
+        "BUSINESS",
+        "LEAD_GENERATION"
+    ]
 }

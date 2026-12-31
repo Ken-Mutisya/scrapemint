@@ -5,6 +5,7 @@
     "description": "Fresh restaurant health inspections from official city open data, normalized across NYC, Chicago, Boston, Austin, and King County: one row per inspection with business name, address, phone where published, result, score, and violations. Filter by keyword. Keyless, no browser. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

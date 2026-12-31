@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "TV Schedule & Shows Scraper",
+    "description": "Get TV schedules as clean rows: what airs on which network and when, for any country and date. Also streaming release dates and show details with ratings, genres and status.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

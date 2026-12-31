@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Sportsbook Odds Tracker: Moneyline, Spread and Totals",
+    "description": "Live sportsbook prices for football, soccer, basketball, tennis and more: moneyline, spread and totals in American and decimal odds, with the line, the implied probability and the book's margin on…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

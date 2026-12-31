@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Public Holidays Finder: 187 Countries, Any Year",
+    "description": "Get public holidays for any country and year as clean rows: date, holiday name in English and the local language, type, and whether it applies nationwide or only in certain regions.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

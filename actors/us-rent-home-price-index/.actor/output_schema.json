@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "US Rent and Home Price Index by Metro, City and Zip",
+    "description": "Typical home value and typical rent for any US state, metro, city or zip from Zillow's published research indexes, with monthly and yearly change and gross rental yield. Monthly history back to 2000.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

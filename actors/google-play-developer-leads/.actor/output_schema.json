@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Google Play Developer Lead Scraper",
+    "description": "Search the Google Play store by keyword or category and turn app listings into B2B leads: developer contact email, website, name, category, install band, rating, and monetization flags.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

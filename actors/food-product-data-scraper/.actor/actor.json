@@ -5,6 +5,7 @@
     "description": "Look up food products in bulk by barcode (EAN/UPC) or by name. For each product: name, brand, quantity, ingredients, allergens, Nutri-Score, NOVA group, nutrition per 100g and a photo URL. For grocery apps, e-commerce listings and nutrition tools. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "GitHub Repo Stats: Stars, Forks, Issues & More",
+    "description": "Get the key numbers for any public GitHub project in bulk. For each repo: stars, forks, watchers, open issues, main language, license, topics, size, and the created and last updated dates.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

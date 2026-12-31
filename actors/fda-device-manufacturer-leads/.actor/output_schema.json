@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "FDA Medical Device Manufacturer Leads: Registered Firms",
+    "description": "Lead lists of FDA-registered medical device establishments: filter by state, product code, and establishment type, and get one row per firm with address, the official correspondent's name and phone,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

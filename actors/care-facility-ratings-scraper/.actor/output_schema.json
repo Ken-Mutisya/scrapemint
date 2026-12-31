@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Care Facility Ratings Scraper (CMS)",
+    "description": "Medicare Care Compare quality ratings for US care facilities: nursing homes, hospitals and home health agencies by name, state or city, with overall star rating, health-inspection, staffing and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

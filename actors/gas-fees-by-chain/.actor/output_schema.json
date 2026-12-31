@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Ethereum & Layer 2 Gas Fees: Transaction Cost by Chain",
+    "description": "Keyless live gas fees for Ethereum, Base, Arbitrum, Optimism, Polygon and BNB Chain, converted into the dollar cost of what users actually do: send coins, send tokens, swap or mint.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

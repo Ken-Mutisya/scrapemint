@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "VS Code Extension Developer Leads: Publisher Contacts",
+    "description": "Lead lists of VS Code Marketplace extension publishers: search by keyword or category and get one row per publisher with verified domain, website, GitHub repo, scraped contact emails, install…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

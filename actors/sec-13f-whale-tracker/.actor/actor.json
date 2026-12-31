@@ -5,6 +5,7 @@
     "description": "Track institutional fund managers' SEC 13F holdings from EDGAR and diff them quarter over quarter. Surfaces new positions, adds, trims, and full exits per manager with position value and portfolio weight. Resolve managers by name or CIK. Official EDGAR APIs, no API keys.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

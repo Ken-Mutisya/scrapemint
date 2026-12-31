@@ -5,6 +5,7 @@
     "description": "Detect what any list of websites runs: CMS, ecommerce platform, analytics, marketing tools, chat widgets, frameworks, CDN, hosting and payments. One row per domain with evidence. No login, no API key. Pay only for detections.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

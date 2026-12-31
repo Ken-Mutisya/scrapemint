@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Greenhouse, Lever & Ashby Jobs Scraper: Any Company",
+    "description": "Scrape every open job from any company on Greenhouse, Lever, Ashby or SmartRecruiters.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

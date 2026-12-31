@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Shopify App Store Scraper: Apps, Reviews & Leads",
+    "description": "Shopify App Store apps and merchant reviews: rating, review count, pricing, developer support email and website, plus every review's stars, date, text, store, country and developer reply.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

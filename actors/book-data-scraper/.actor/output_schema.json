@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Book Data Scraper: ISBN & Title Lookup",
+    "description": "Look up books in bulk by ISBN or by title and author. For each book: title, author, first publish year, pages, publisher, subjects, languages, reader rating and cover image URL.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

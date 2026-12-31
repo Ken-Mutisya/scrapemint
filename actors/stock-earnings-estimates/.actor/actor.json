@@ -5,7 +5,11 @@
     "description": "Keyless earnings data for any US stock from NASDAQ: what analysts expect the company to earn next quarter, what it actually earned in past quarters, the percentage it beat or missed by, how often it has beaten, and whether analysts raised or cut their forecast in the last four weeks. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
-    "categories": ["BUSINESS", "NEWS"]
+    "categories": [
+        "BUSINESS",
+        "NEWS"
+    ]
 }

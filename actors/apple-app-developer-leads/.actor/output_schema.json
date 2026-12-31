@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Apple App Store Developer Leads",
+    "description": "Search the iOS App Store by keyword via the keyless iTunes API and turn apps into B2B leads: seller, developer website, scraped contact email, category, rating, review count, and price.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

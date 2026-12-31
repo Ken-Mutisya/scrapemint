@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Federal Register Monitor: New Rules & Notices",
+    "description": "Track new US federal rules, proposed rules, notices and presidential documents from the official Federal Register API. Filter by keyword, agency, document type and date.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

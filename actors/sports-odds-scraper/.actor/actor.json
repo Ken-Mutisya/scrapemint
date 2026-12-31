@@ -5,6 +5,7 @@
     "description": "Sports betting odds from DraftKings, Pinnacle and Bovada on one line per game, with best price and arbitrage, plus UFC, MMA and boxing at 7 sportsbooks, golf winner and matchup odds, and optional betting splits. NFL, NBA, MLB, NHL, college, soccer. Keyless. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

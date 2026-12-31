@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Sanctions & Watchlist Screening Scraper: OFAC + UK",
+    "description": "Download and screen official government sanctions lists: OFAC SDN and Consolidated (US Treasury) and UK HMT.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

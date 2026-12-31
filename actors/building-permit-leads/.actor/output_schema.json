@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Building Permit Leads Scraper: New Permits by City & Trade",
+    "description": "Fresh building permits from official city open data, normalized across Chicago, NYC, Austin, San Francisco, Seattle, Philadelphia, and Boston: one row per permit with work description, address,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -5,6 +5,7 @@
     "description": "Get official US economic data from the Bureau of Labor Statistics: inflation (CPI), unemployment, wages, job openings and more. Pick a metric or paste BLS series IDs and get a clean time series. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

@@ -5,6 +5,7 @@
     "description": "Verify US financial advisors, brokers and brokerage firms against FINRA BrokerCheck: registration status, licenses, employment history, disciplinary disclosures, sanctions and permanent bars, by name or CRD number. Pay only for records found. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

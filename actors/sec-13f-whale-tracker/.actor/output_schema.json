@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "SEC 13F Whale Tracker: New Buys, Adds, Trims, Exits",
+    "description": "Track institutional fund managers' SEC 13F holdings from EDGAR and diff them quarter over quarter.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

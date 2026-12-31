@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Sports Odds Scraper: DraftKings, Pinnacle & Bovada",
+    "description": "Sports betting odds from DraftKings, Pinnacle and Bovada on one line per game, with best price and arbitrage, plus UFC, MMA and boxing at 7 sportsbooks, golf winner and matchup odds, and optional…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

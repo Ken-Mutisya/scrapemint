@@ -5,6 +5,7 @@
     "description": "Find software products gaining real traction now. Chains GitHub trending velocity with Hacker News attention (optional Product Hunt), joins them per project, and scores momentum 0-100 into breakout / momentum / mention tiers. Core sources are token-free and antibot-free. Pay per scored project.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

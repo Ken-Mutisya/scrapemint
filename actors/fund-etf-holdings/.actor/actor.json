@@ -5,7 +5,11 @@
     "description": "Keyless SEC NPORT-P data: give it a fund ticker such as VOO or ARKK and get every position it holds, with share count, dollar value and percent of portfolio, plus asset category and long or short. Quarterly filings, published about 60 days in arrears. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
-    "categories": ["BUSINESS", "NEWS"]
+    "categories": [
+        "BUSINESS",
+        "NEWS"
+    ]
 }

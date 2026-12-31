@@ -5,6 +5,7 @@
     "description": "Generate hundreds of QR codes in one run: paste URLs, text, WiFi logins, or vCards, get a PNG or SVG per line with a direct download link. Custom size, colors, and error correction. Runs fully offline, works for any language and country. Pay per code, first 2 free.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

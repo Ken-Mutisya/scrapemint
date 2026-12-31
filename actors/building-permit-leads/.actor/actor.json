@@ -5,6 +5,7 @@
     "description": "Fresh building permits from official city open data, normalized across Chicago, NYC, Austin, San Francisco, Seattle, Philadelphia, and Boston: one row per permit with work description, address, valuation, and contractor. Filter by trade keyword and value. Keyless, no browser. Pay per permit.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

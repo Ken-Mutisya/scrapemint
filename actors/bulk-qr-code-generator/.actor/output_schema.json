@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Bulk QR Code Generator: URLs & Text to PNG or SVG",
+    "description": "Generate hundreds of QR codes in one run: paste URLs, text, WiFi logins, or vCards, get a PNG or SVG per line with a direct download link. Custom size, colors, and error correction.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

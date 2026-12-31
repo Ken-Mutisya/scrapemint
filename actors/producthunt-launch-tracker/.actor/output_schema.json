@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Product Hunt Scraper: Daily Launches & Topic Alerts",
+    "description": "Track new Product Hunt launches with name, tagline, product link and hunter — no signup, works immediately. Add a free developer token for vote counts, comment counts, topics and makers.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

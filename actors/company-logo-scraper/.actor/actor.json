@@ -5,6 +5,7 @@
     "description": "Bulk domain-to-logo: give it company domains and get each site's logo, icon set, og image, theme color and site name, with the best logo verified as reachable. The keyless replacement for the retired Clearbit Logo API. Pay only for domains where a logo is found.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

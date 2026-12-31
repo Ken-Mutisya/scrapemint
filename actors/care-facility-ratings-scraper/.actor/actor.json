@@ -5,6 +5,7 @@
     "description": "Medicare Care Compare quality ratings for US care facilities: nursing homes, hospitals and home health agencies by name, state or city, with overall star rating, health-inspection, staffing and quality ratings, deficiencies, fines and ownership. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

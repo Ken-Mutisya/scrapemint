@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Premarket & After-Hours Stock Prices: Gaps Before the Open",
+    "description": "Keyless US extended session prices. Scan a universe you define for the biggest premarket or after-hours gaps, or track a watchlist.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

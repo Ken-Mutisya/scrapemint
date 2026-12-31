@@ -5,6 +5,7 @@
     "description": "Daily short volume and twice monthly short interest from FINRA's official files. Track a watchlist, see the build or cover against the previous settlement with days to cover, or screen the whole US tape. Covers NYSE, Nasdaq and OTC. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

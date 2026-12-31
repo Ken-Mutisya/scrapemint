@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Weather Scraper: Forecast, Current & History",
+    "description": "Get weather for any place on Earth by city name or coordinates: live conditions, a multi-day forecast, and decades of historical daily weather.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

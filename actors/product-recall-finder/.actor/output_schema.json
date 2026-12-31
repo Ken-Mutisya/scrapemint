@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Product Recall Finder: Unsafe Food, Drugs, Toys & More",
+    "description": "Find products pulled from shelves for safety problems: consumer products, food, drugs and medical devices in one place.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

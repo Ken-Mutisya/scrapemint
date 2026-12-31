@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "New Business Registration Leads: Fresh LLC & Corp Filings",
+    "description": "Fresh LLC and corporation registrations from official state records (CO, CT, NY), updated daily: name, address, entity type, agent, plus email and NAICS where published.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

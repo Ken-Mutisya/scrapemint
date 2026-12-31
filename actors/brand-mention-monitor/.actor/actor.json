@@ -5,6 +5,7 @@
     "description": "Track any brand, product or name across Google News, Reddit, Hacker News and Telegram channels in one run. Scheduled runs remember what they saw and emit only NEW mentions: a pay-per-mention alert feed. Quiet days cost nothing. No API keys, no subscription.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

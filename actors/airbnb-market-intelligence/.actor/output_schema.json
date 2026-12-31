@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Airbnb Revenue Estimator: Prices, Occupancy & Comps",
+    "description": "For short term rental investors and property managers. Scans Airbnb markets, benchmarks comparable properties, and returns pricing, ratings, and occupancy signals.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

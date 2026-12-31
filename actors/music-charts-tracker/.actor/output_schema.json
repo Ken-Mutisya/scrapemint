@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Music Charts Tracker: Apple Music Ranks by Country",
+    "description": "Apple Music top songs and albums charts for any country, up to 100 ranks per chart, from Apple's official feeds.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

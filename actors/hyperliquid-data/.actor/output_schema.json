@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Hyperliquid Data: Futures Prices, Funding Rates and Positions",
+    "description": "Keyless Hyperliquid market data: every live futures market with price, 24 hour volume, open interest and funding rate, the hourly funding history, and the open positions of any wallet address,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

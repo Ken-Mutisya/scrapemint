@@ -5,6 +5,7 @@
     "description": "See all the DNS records for any domain in one report: the website address records, mail servers, name servers, text records like SPF and DMARC, and more. Paste one domain or many. Great for setup checks and troubleshooting. No API key needed.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

@@ -5,8 +5,12 @@
     "description": "Search npm and PyPI by keyword and turn packages into B2B leads: the maintainer's public email, repository, homepage, monthly downloads, and last publish date. One lead per package. Keyless registries, no API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",
-    "categories": ["BUSINESS", "LEAD_GENERATION"]
+    "categories": [
+        "BUSINESS",
+        "LEAD_GENERATION"
+    ]
 }

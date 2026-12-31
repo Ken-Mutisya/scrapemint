@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Crime Data Scraper (US Cities)",
+    "description": "Official police incident data from US city open-data portals - Chicago, NYC, San Francisco, Seattle, Austin, Dallas - normalized to one row shape: date, offense, address, neighborhood, coordinates,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

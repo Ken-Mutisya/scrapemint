@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Sports Futures Odds: Who Is Favored to Win the Title & Awards",
+    "description": "Keyless season long betting odds for the NFL, NBA, MLB, NHL and college sports: championship, conference, division, win total and award markets, with every team or player in the field.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

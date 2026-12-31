@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "US Loan and Mortgage Rates: Current and History",
+    "description": "What Americans borrow at: 30 and 15 year mortgage rates, bank prime, credit card APR, new car loans and personal loans from the Federal Reserve, with weekly, monthly and yearly changes and where…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

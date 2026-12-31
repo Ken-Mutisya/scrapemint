@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Domain WHOIS & Age Checker: Bulk RDAP Registration Data",
+    "description": "Check domain registration data in bulk: registrar, creation and expiry dates, age, status locks, nameservers, DNSSEC, and whether a domain is registered at all.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

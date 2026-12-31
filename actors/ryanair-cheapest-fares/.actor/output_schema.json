@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Cheapest Flight Fares: Ryanair One-Way & Round-Trip Prices",
+    "description": "Live cheapest fares from Ryanair, Europe's largest low-cost airline. Explore where you can fly cheapest from any origin, price a route one-way or round-trip, or pull a month's price calendar.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

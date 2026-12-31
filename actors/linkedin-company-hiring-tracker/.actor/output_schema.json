@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "LinkedIn Open Roles by Company: Hiring Count & Change",
+    "description": "One row per company per run: total open roles on LinkedIn, broken down by seniority, function, and location, plus the change since the last run.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

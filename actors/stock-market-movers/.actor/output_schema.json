@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "US Stock Market Movers & Screener",
+    "description": "Daily US stock market movers from official NASDAQ data: top gainers, losers, and most-active stocks with price, percent change, volume, market cap, and sector.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

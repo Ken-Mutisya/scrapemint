@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "LinkedIn Job Counts by Role & Location: Hiring Trends",
+    "description": "One row per job market query per run: total open roles on LinkedIn for a keyword, location, and filter set, with a seniority and function breakdown and the change since the last run.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

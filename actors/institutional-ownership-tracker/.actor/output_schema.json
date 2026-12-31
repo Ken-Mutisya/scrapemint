@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Institutional Ownership Tracker: Who Owns a Stock",
+    "description": "Keyless institutional ownership data for any US stock from NASDAQ: what percent is held by institutions, how many holders increased versus decreased their positions, new and sold-out positions, and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Research vs Patent Trends: Scholar Papers + Patent Filings",
+    "description": "For each technology topic, correlates academic research momentum from Google Scholar with patent filing activity from Google Patents, scores convergence 0 to 100, and tiers topics commercializing,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

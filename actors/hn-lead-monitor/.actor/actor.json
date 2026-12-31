@@ -1,16 +1,17 @@
 {
-  "actorSpecification": 1,
-  "name": "hn-lead-monitor",
-  "title": "Hacker News Keyword Alert Monitor and Lead Feed",
-  "description": "Watches Hacker News new, top, Ask HN, Show HN, and jobs feeds plus Algolia search for stories and comments matching your keywords, score floor, and age window. Dedupes across runs. For founders, devtool marketers, and recruiters tracking mentions, launches, and hiring signals on HN.",
-  "version": "0.1",
-  "buildTag": "latest",
-  "input": "./input_schema.json",
-  "dockerfile": "./Dockerfile",
-  "readme": "../README.md",
-  "categories": [
-    "DEVELOPER_TOOLS",
-    "LEAD_GENERATION",
-    "AUTOMATION"
-  ]
+    "actorSpecification": 1,
+    "name": "hn-lead-monitor",
+    "title": "Hacker News Keyword Alert Monitor and Lead Feed",
+    "description": "Watches Hacker News new, top, Ask HN, Show HN, and jobs feeds plus Algolia search for stories and comments matching your keywords, score floor, and age window. Dedupes across runs. For founders, devtool marketers, and recruiters tracking mentions, launches, and hiring signals on HN.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "output": "./output_schema.json",
+    "input": "./input_schema.json",
+    "dockerfile": "./Dockerfile",
+    "readme": "../README.md",
+    "categories": [
+        "DEVELOPER_TOOLS",
+        "LEAD_GENERATION",
+        "AUTOMATION"
+    ]
 }

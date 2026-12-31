@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Shopify Price & Stock Monitor: Change Alerts Any Store",
+    "description": "Watch any Shopify store and get one row per change: price up or down with percent, back in stock, sold out, new and removed products, variant level.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

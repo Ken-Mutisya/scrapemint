@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website Technology Stack Detector (BuiltWith Alternative)",
+    "description": "Detect what any list of websites runs: CMS, ecommerce platform, analytics, marketing tools, chat widgets, frameworks, CDN, hosting and payments. One row per domain with evidence.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Government Contract Winner Leads: New Federal Contract Awards",
+    "description": "Companies that just won federal contracts, as sales leads. Filter new awards by keyword, NAICS, agency and amount, with winner enrichment: address, UEI, business types, lifetime award total.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Environmental Violations Scraper (EPA ECHO)",
+    "description": "Facility-level US environmental compliance from EPA ECHO: search regulated sites by company, state or industry and get compliance status, quarters in violation, inspections, enforcement actions and…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

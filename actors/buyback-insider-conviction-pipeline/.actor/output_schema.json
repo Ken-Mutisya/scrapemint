@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Stock Buyback Alerts: Share Repurchases + Insider Buying",
+    "description": "For each ticker, finds 8-K share repurchase announcements and correlates them with insider open-market buying around the filing, scores conviction 0 to 100, and tiers each as conviction_buyback,…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

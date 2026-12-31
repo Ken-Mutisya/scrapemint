@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Lobbying Disclosure Scraper (US Senate)",
+    "description": "Who lobbies whom, on what, for how much: official US Senate lobbying disclosure filings by client, lobbying firm, lobbyist or issue, with reported income/expenses, issue areas and named lobbyists…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

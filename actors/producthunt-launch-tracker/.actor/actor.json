@@ -5,6 +5,7 @@
     "description": "Track new Product Hunt launches with name, tagline, product link and hunter — no signup, works immediately. Add a free developer token for vote counts, comment counts, topics and makers. Filter by keyword and age, dedupe across runs for a clean alert feed. Pay per launch.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "readme": "../README.md",

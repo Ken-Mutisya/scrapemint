@@ -5,6 +5,7 @@
     "description": "Keyless institutional ownership data for any US stock from NASDAQ: what percent is held by institutions, how many holders increased versus decreased their positions, new and sold-out positions, and every institution's shares held, share change and position value. Pay per row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

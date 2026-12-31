@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Bitcoin Network Data: Fees, Hashrate, Mining Pools and Blocks",
+    "description": "Keyless Bitcoin network state as clean rows: recommended fee rates and what a typical transaction costs, mempool backlog, the countdown to the next difficulty adjustment, network hashrate, mining…",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "All rows written by the run, in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

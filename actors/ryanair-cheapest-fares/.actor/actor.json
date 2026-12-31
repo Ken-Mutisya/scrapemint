@@ -5,6 +5,7 @@
     "description": "Live cheapest fares from Ryanair, Europe's largest low-cost airline. Explore where you can fly cheapest from any origin, price a route one-way or round-trip, or pull a month's price calendar. Route, dates, price, and booking link. Keyless, no browser. Pay per fare row.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [

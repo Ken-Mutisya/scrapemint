@@ -5,6 +5,7 @@
     "description": "Search the US government's Consumer Financial Protection Bureau complaint database: complaints against banks, lenders and fintechs by company, product, issue, state and date, with the consumer narrative and company response. Monitor mode for new complaints. No API key.",
     "version": "0.1",
     "buildTag": "latest",
+    "output": "./output_schema.json",
     "input": "./input_schema.json",
     "dockerfile": "./Dockerfile",
     "categories": [
